@@ -38,6 +38,8 @@ Specify it before building:
 
 Limit the site to one signature moment, or two at most. Everything else should support it rather than compete with it.
 
+Start from the [recipe library](recipes/README.md) when a recipe fits: each already handles reduced motion, touch, and failure cases, so you can spend your effort on the idea and the timing instead of the plumbing.
+
 ## 4. Craft details that separate polished from adequate
 
 At Expressive and Experimental levels, check that:

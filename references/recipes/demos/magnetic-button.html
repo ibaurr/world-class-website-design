@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe demo: magnetic button</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 500 1rem/1 system-ui, sans-serif; background: #111; color: #f4efe6; }
+
+/* recipe:css */
+.magnetic {
+  display: inline-block;
+  padding: 1.1rem 2rem;
+  border-radius: 999px;
+  background: #ff4d00;
+  color: #111;
+  text-decoration: none;
+  transition: transform var(--dur-fast, 0.6s) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+.magnetic:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+/* /recipe:css */
+</style>
+</head>
+<body>
+<!-- recipe:html -->
+<a class="magnetic" href="#contact">Start a project</a>
+<!-- /recipe:html -->
+<script>
+/* recipe:js */
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const PULL = 0.25;   // how far the element follows the pointer (0 to 1)
+const REACH = 60;    // px beyond the element's edge where the pull begins
+
+const items = [...document.querySelectorAll('.magnetic')].map((el) => ({ el, x: 0, y: 0 }));
+let pointer = null;
+let queued = false;
+
+function update() {
+  queued = false;
+  const enabled = pointer && finePointer.matches && !calm.matches;
+  for (const item of items) {
+    const rect = item.el.getBoundingClientRect();
+    // Subtract the current offset so the element's own movement cannot feed back into the maths.
+    const cx = rect.left + rect.width / 2 - item.x;
+    const cy = rect.top + rect.height / 2 - item.y;
+    const dx = enabled ? pointer.x - cx : 0;
+    const dy = enabled ? pointer.y - cy : 0;
+    const near = enabled && Math.hypot(dx, dy) < Math.max(rect.width, rect.height) / 2 + REACH;
+    item.x = near ? dx * PULL : 0;
+    item.y = near ? dy * PULL : 0;
+    item.el.style.transform = near ? `translate(${item.x}px, ${item.y}px)` : '';
+  }
+}
+
+function schedule() {
+  if (!queued) { queued = true; requestAnimationFrame(update); }
+}
+
+addEventListener('pointermove', (e) => { pointer = { x: e.clientX, y: e.clientY }; schedule(); }, { passive: true });
+document.addEventListener('pointerleave', () => { pointer = null; schedule(); });
+/* /recipe:js */
+</script>
+</body>
+</html>

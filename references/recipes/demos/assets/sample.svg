@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Abstract gradient sample image">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff4d00"/>
+      <stop offset="1" stop-color="#1a1a2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <circle cx="820" cy="300" r="190" fill="#f4efe6" opacity=".9"/>
+  <rect x="140" y="470" width="560" height="14" fill="#f4efe6" opacity=".6"/>
+  <rect x="140" y="510" width="380" height="14" fill="#f4efe6" opacity=".4"/>
+</svg>

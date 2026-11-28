@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe demo: pinned sequence (GSAP ScrollTrigger)</title>
+<style>
+  body { margin: 0; font: 400 1.25rem/1.5 Georgia, serif; background: #f4efe6; color: #111; }
+  .spacer { min-height: 90vh; display: grid; place-items: center; }
+
+/* recipe:css */
+/* Default layout: the steps are an ordinary stacked section. This is what phones,
+   reduced-motion users, and a page where GSAP failed to load all get. */
+.pin-stage { display: grid; gap: 2rem; padding: 3rem 1.5rem; }
+.pin-step h2 { margin: 0 0 0.5rem; font-size: clamp(2rem, 1rem + 4vw, 4rem); line-height: 1; }
+
+/* Pinned layout: only applied by JavaScript, once the animation is actually running. */
+.pin.is-pinned .pin-stage {
+  min-height: 100vh; padding-block: 0;
+  align-content: center; justify-items: start;
+}
+.pin.is-pinned .pin-step { grid-area: 1 / 1; }
+/* /recipe:css */
+</style>
+</head>
+<body>
+<div class="spacer"><p>Scroll down.</p></div>
+<!-- recipe:html -->
+<section class="pin" data-pin>
+  <div class="pin-stage">
+    <article class="pin-step" data-step><h2>Research</h2><p>Understand the audience first.</p></article>
+    <article class="pin-step" data-step><h2>Design</h2><p>Give it one clear idea.</p></article>
+    <article class="pin-step" data-step><h2>Build</h2><p>Ship it fast and accessible.</p></article>
+  </div>
+</section>
+<!-- /recipe:html -->
+<div class="spacer"><p>After the sequence.</p></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* recipe:js */
+gsap.registerPlugin(ScrollTrigger);
+
+const section = document.querySelector('[data-pin]');
+const steps = gsap.utils.toArray('[data-step]');
+const mm = gsap.matchMedia();
+
+// Pin only on wide screens for people who have not asked for less motion.
+mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+  section.classList.add('is-pinned');
+  // Animate `opacity`, not `autoAlpha`: autoAlpha also sets visibility:hidden, which would
+  // remove the unseen steps from the accessibility tree. These steps have no controls in them.
+  gsap.set(steps.slice(1), { opacity: 0, y: 40 });
+
+  const timeline = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: {
+      trigger: section,
+      start: 'top top',
+      end: () => `+=${steps.length * 70}%`, // 70% of a viewport of scrolling per step
+      pin: true,
+      scrub: 0.6,
+      anticipatePin: 1,
+      invalidateOnRefresh: true,
+    },
+  });
+
+  steps.forEach((step, i) => {
+    if (i === 0) return;
+    timeline
+      .to(steps[i - 1], { opacity: 0, y: -40 }, i)
+      .fromTo(step, { opacity: 0, y: 40 }, { opacity: 1, y: 0 }, i);
+  });
+
+  // Runs when the media query stops matching (resize, or the user changes a setting).
+  return () => section.classList.remove('is-pinned');
+});
+/* /recipe:js */
+</script>
+</body>
+</html>

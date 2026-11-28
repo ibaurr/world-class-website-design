@@ -79,7 +79,33 @@ require("README", readme, [
     ".agents/skills/world-class-website-design",
     "python3 scripts/check_skill.py",
     "verification", "scripts/analyze_site.py", "unittest discover",
+    "references/recipes/README.md", "scripts/sync_recipes.py", "scripts.test_recipes",
 ])
+require("SKILL.md recipes", skill, ["references/recipes/README.md"])
+
+# Recipe library: every recipe has the required sections, appears in the index,
+# has a demo page, and its code blocks match that demo exactly.
+sys.path.insert(0, str(ROOT / "scripts"))
+import sync_recipes  # noqa: E402  (stdlib-only, so this check stays dependency-free)
+
+RECIPE_PARTS = [
+    "## When to use", "## When not to use", "## Code", "## Reduced motion",
+    "## Mobile and touch", "## Performance", "## Pitfalls",
+    "**Demo:**", "**Dependencies:**", "**Verified:**",
+]
+recipes_index = read("references/recipes/README.md")
+recipe_files = [p for p in sorted((ROOT / "references" / "recipes").glob("*.md")) if p.stem != "README"]
+if not recipe_files:
+    errors.append("references/recipes: no recipes found")
+for recipe in recipe_files:
+    rel = recipe.relative_to(ROOT).as_posix()
+    require(rel, recipe.read_text(encoding="utf-8"), RECIPE_PARTS)
+    if f"({recipe.name})" not in recipes_index:
+        errors.append(f"references/recipes/README.md: index does not link {recipe.name}")
+for demo in sorted((ROOT / "references" / "recipes" / "demos").glob("*.html")):
+    if not (ROOT / "references" / "recipes" / f"{demo.stem}.md").is_file():
+        errors.append(f"references/recipes/demos/{demo.name}: demo has no recipe write-up")
+errors += sync_recipes.run(write=False)
 
 # Every Python script must at least compile, and the teardown script must keep
 # its optional dependency lazy so this check and CI stay dependency-free.

@@ -159,6 +159,8 @@ Respect `prefers-reduced-motion`. Provide a reduced-motion experience and ensure
 
 ### Optional section-specific scroll techniques
 
+Before hand-writing an effect, check the [recipe library](references/recipes/README.md): split-text and image reveals, magnetic buttons, marquees, scroll-driven CSS, pinned sequences, view transitions, preloaders, horizontal scroll, and shader backgrounds. Each is browser-tested and ships with reduced-motion, mobile, and failure-mode handling. Use one only when it serves the brief's big idea or signature moment, and adapt its timing to the project's motion tokens.
+
 Use these selectively when they improve storytelling or comprehension:
 
 - **Pinned sections:** Hold a section or visual in place while its content changes.

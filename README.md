@@ -8,6 +8,7 @@ It gives compatible coding agents a repeatable process for understanding a proje
 
 - Design research with a **reference-comparison table** recording observations, adaptations, and rationale.
 - Brand-aware creative direction and an explicit design brief, with an ambition level, a one-sentence big idea, and a specified signature moment.
+- A [recipe library](references/recipes/README.md) of ten browser-tested interaction techniques (split-text and image reveals, magnetic buttons, marquees, scroll-driven CSS, pinned sequences, view transitions, preloaders, horizontal scroll, shader backgrounds), each with reduced-motion, mobile, and failure-mode handling.
 - A site teardown script that measures real reference sites (type scale, colors, spacing, motion timing, libraries, screenshots) so research rests on evidence.
 - Typography: font loading, variable type scales, line length, multilingual scripts, and RTL layouts.
 - Accessibility: keyboard, visible focus, contrast, forms, screen-reader behavior, reflow, and reduced motion.
@@ -85,6 +86,10 @@ world-class-website-design/
 │   ├── motion-and-scrolling.md
 │   ├── design-research.md
 │   ├── creative-ambition.md
+│   ├── recipes/
+│   │   ├── README.md          (index)
+│   │   ├── <recipe>.md        (ten recipes)
+│   │   └── demos/             (runnable pages the recipes are generated from)
 │   ├── typography.md
 │   ├── accessibility.md
 │   ├── content-design.md
@@ -92,6 +97,9 @@ world-class-website-design/
 ├── scripts/
 │   ├── analyze_site.py
 │   ├── test_analyze_site.py
+│   ├── sync_recipes.py
+│   ├── test_sync_recipes.py
+│   ├── test_recipes.py
 │   └── check_skill.py
 └── .github/workflows/
     └── skill-checks.yml
@@ -107,6 +115,25 @@ python3 scripts/analyze_site.py https://example.com --out teardown/example
 ```
 
 It writes `teardown.md`, `teardown.json`, and scroll-depth screenshots. Add `--reduced-motion` to see the reduced-motion rendering, `--viewport 390x844` for mobile, and `--shots N` to change the screenshot count. The output is evidence for the reference-comparison table; it is not a spec to copy. See [design research](references/design-research.md) for what it can and cannot see.
+
+## Recipes
+
+[`references/recipes/`](references/recipes/README.md) holds working implementations of common high-end interactions. Each recipe covers when to use it, when not to, copy-ready code, reduced-motion and mobile behavior, performance, and the pitfalls found while testing.
+
+The code in each recipe is generated from a runnable page in `references/recipes/demos/`, so documentation cannot drift from what was tested:
+
+```bash
+python3 scripts/sync_recipes.py            # check; fails if a recipe differs from its demo
+python3 scripts/sync_recipes.py --write    # regenerate recipe code blocks after editing a demo
+```
+
+To run the browser tests for every recipe (default behavior, reduced motion, phone, and failure paths), install Playwright as above and run:
+
+```bash
+python3 -m unittest scripts.test_recipes -v
+```
+
+These tests run in Chromium only, and the pinned-sequence demo loads GSAP from a CDN, so it needs network access. They do not replace testing in Safari, Firefox, and on real devices.
 
 ## Testing and verification
 
