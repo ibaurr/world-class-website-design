@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe demo: marquee</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; align-content: center; font: 700 clamp(2rem, 1rem + 4vw, 4.5rem)/1.1 Georgia, serif; background: #f4efe6; color: #111; }
+  p { margin: 0 0 1rem 1.5rem; font: 400 1rem/1.4 system-ui, sans-serif; }
+
+/* recipe:css */
+.marquee {
+  --gap: 3rem;
+  display: flex;
+  gap: var(--gap);
+  overflow: hidden;
+  user-select: none;
+}
+.marquee-track {
+  display: flex;
+  flex: none;
+  gap: var(--gap);
+  min-width: 100%;
+  justify-content: space-around;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: marquee var(--marquee-time, 30s) linear infinite; /* constant speed: linear is correct here */
+}
+@keyframes marquee {
+  to { transform: translateX(calc(-100% - var(--gap))); }
+}
+
+/* Let people stop it to read: pause on hover and when anything inside has focus. */
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; }              /* still reachable, by scrolling */
+  .marquee-track { animation: none; }
+  .marquee-track[aria-hidden="true"] { display: none; } /* drop the duplicate */
+}
+/* /recipe:css */
+</style>
+</head>
+<body>
+<p>Selected clients</p>
+<!-- recipe:html -->
+<div class="marquee">
+  <ul class="marquee-track">
+    <li>Northwind</li><li>Halcyon</li><li>Parallel</li><li>Orbit &amp; Co</li><li>Fieldwork</li>
+  </ul>
+  <!-- Duplicate for the seamless loop; hidden from assistive technology. -->
+  <ul class="marquee-track" aria-hidden="true">
+    <li>Northwind</li><li>Halcyon</li><li>Parallel</li><li>Orbit &amp; Co</li><li>Fieldwork</li>
+  </ul>
+</div>
+<!-- /recipe:html -->
+</body>
+</html>

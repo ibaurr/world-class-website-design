@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe demo: horizontal scroll section</title>
+<style>
+  body { margin: 0; font: 400 1.25rem/1.5 Georgia, serif; background: #f4efe6; color: #111; }
+  .spacer { min-height: 80vh; display: grid; place-items: center; }
+
+/* recipe:css */
+/* Default: a native horizontal scroller with snap points. This is what phones,
+   touch devices, and reduced-motion users get, and it is fully usable on its own. */
+.hscroll-track {
+  display: flex; gap: 1rem; margin: 0; padding: 1.5rem; list-style: none;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+}
+.hscroll-track > li {
+  flex: 0 0 min(80vw, 28rem); min-height: 16rem; padding: 1.5rem;
+  scroll-snap-align: start; background: #111; color: #f4efe6;
+}
+
+/* Enhanced: JavaScript adds .is-pinned, makes the section tall, and moves the track. */
+.hscroll.is-pinned .hscroll-sticky {
+  position: sticky; top: 0; height: 100vh; overflow: hidden;
+  display: flex; align-items: center;
+}
+.hscroll.is-pinned .hscroll-track {
+  overflow: visible; scroll-snap-type: none; will-change: transform;
+}
+/* /recipe:css */
+</style>
+</head>
+<body>
+<div class="spacer"><p>Scroll down.</p></div>
+<!-- recipe:html -->
+<section class="hscroll" data-hscroll aria-label="Our process">
+  <div class="hscroll-sticky">
+    <ul class="hscroll-track">
+      <li><h3>01 Listen</h3><p><a href="#s1">Read more</a></p></li>
+      <li><h3>02 Explore</h3><p><a href="#s2">Read more</a></p></li>
+      <li><h3>03 Shape</h3><p><a href="#s3">Read more</a></p></li>
+      <li><h3>04 Build</h3><p><a href="#s4">Read more</a></p></li>
+      <li><h3>05 Launch</h3><p><a href="#s5">Read more</a></p></li>
+    </ul>
+  </div>
+</section>
+<!-- /recipe:html -->
+<div class="spacer"><p>After the section.</p></div>
+<script>
+/* recipe:js */
+const section = document.querySelector('[data-hscroll]');
+const sticky = section.querySelector('.hscroll-sticky');
+const track = section.querySelector('.hscroll-track');
+const wide = matchMedia('(min-width: 768px) and (hover: hover) and (prefers-reduced-motion: no-preference)');
+
+let distance = 0;   // how far the track must travel sideways
+let queued = false;
+
+const clamp = (n) => Math.min(1, Math.max(0, n));
+
+function measure() {
+  distance = Math.max(0, track.scrollWidth - innerWidth);
+  section.style.height = `${distance + innerHeight}px`; // vertical scroll length = sideways distance
+}
+
+function render() {
+  queued = false;
+  const travel = section.offsetHeight - innerHeight;
+  const progress = travel > 0 ? clamp(-section.getBoundingClientRect().top / travel) : 0;
+  track.style.transform = `translate3d(${-progress * distance}px, 0, 0)`;
+}
+
+function onScroll() {
+  if (!queued) { queued = true; requestAnimationFrame(render); }
+}
+
+// Keyboard users tabbing to an off-screen card must be taken there: move the page scroll to match.
+function onFocusIn(event) {
+  const card = event.target.closest('li');
+  sticky.scrollLeft = 0; // the browser may try to scroll the clipped box; undo it
+  if (!card || distance === 0) return;
+  const travel = section.offsetHeight - innerHeight;
+  const wanted = clamp((card.offsetLeft - 24) / distance);
+  scrollTo({ top: section.offsetTop + wanted * travel, behavior: 'instant' });
+}
+
+function onResize() { measure(); render(); }
+
+function enable() {
+  section.classList.add('is-pinned');
+  measure(); render();
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onResize);
+  track.addEventListener('focusin', onFocusIn);
+}
+
+function disable() {
+  section.classList.remove('is-pinned');
+  section.style.height = '';
+  track.style.transform = '';
+  removeEventListener('scroll', onScroll);
+  removeEventListener('resize', onResize);
+  track.removeEventListener('focusin', onFocusIn);
+}
+
+function sync() { wide.matches ? enable() : disable(); }
+wide.addEventListener('change', sync);
+sync();
+/* /recipe:js */
+</script>
+</body>
+</html>

@@ -20,6 +20,8 @@ Do not globally hijack scrolling. Preserve the user's ability to move naturally 
 
 ## Optional techniques
 
+Working, tested implementations of most of these live in the [recipe library](recipes/README.md).
+
 ### Sticky and pinned sections
 Use for a focused sequence where a visual or section remains in view while content progresses. Ensure the pin duration feels reasonable and there is a clear exit.
 

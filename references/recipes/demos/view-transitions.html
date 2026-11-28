@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe demo: View Transitions</title>
+<style>
+  body { margin: 0; padding: 2rem 1.5rem; font: 400 1.125rem/1.5 Georgia, serif; background: #f4efe6; color: #111; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
+  .card { padding: 0; border: 0; background: none; text-align: left; font: inherit; cursor: pointer; }
+  .card img, .detail img { display: block; width: 100%; height: auto; }
+  .detail { max-width: 720px; }
+
+/* recipe:css */
+[hidden] { display: none !important; }
+
+/* The shared image morphs between its two positions. */
+::view-transition-group(hero) {
+  animation-duration: 0.6s;
+  animation-timing-function: var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+/* Everything else crossfades quickly. */
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+/* /recipe:css */
+</style>
+</head>
+<body>
+<!-- recipe:html -->
+<div class="grid" id="grid">
+  <button class="card" type="button" data-title="Project one">
+    <img src="assets/sample.svg" alt="" width="1200" height="800">
+    <span>Project one</span>
+  </button>
+  <button class="card" type="button" data-title="Project two">
+    <img src="assets/sample.svg" alt="" width="1200" height="800">
+    <span>Project two</span>
+  </button>
+</div>
+
+<article class="detail" id="detail" hidden>
+  <button type="button" id="back">Back to projects</button>
+  <img src="assets/sample.svg" alt="" width="1200" height="800">
+  <h1 id="detail-title"></h1>
+</article>
+<!-- /recipe:html -->
+<script>
+/* recipe:js */
+const grid = document.getElementById('grid');
+const detail = document.getElementById('detail');
+const detailImg = detail.querySelector('img');
+const detailTitle = document.getElementById('detail-title');
+const back = document.getElementById('back');
+
+// Run `update` inside a view transition when the browser supports it and the
+// user has not asked for reduced motion; otherwise just run it.
+// Always returns a promise that settles when any animation has finished.
+function transition(update) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!document.startViewTransition || calm) { update(); return Promise.resolve(); }
+  return document.startViewTransition(update).finished;
+}
+
+let opened = null;
+
+grid.addEventListener('click', (event) => {
+  const card = event.target.closest('.card');
+  if (!card) return;
+  opened = card;
+  const img = card.querySelector('img');
+  img.style.viewTransitionName = 'hero'; // the old state captures this element...
+  transition(() => {
+    img.style.viewTransitionName = '';
+    detailTitle.textContent = card.dataset.title;
+    grid.hidden = true;
+    detail.hidden = false;
+    detailImg.style.viewTransitionName = 'hero'; // ...and the new state captures this one
+    back.focus();
+  });
+});
+
+back.addEventListener('click', () => {
+  const img = opened.querySelector('img');
+  transition(() => {
+    detailImg.style.viewTransitionName = '';
+    detail.hidden = true;
+    grid.hidden = false;
+    img.style.viewTransitionName = 'hero';
+    opened.focus();
+  }).then(() => { img.style.viewTransitionName = ''; }); // names must be unique, so clear it afterwards
+});
+/* /recipe:js */
+</script>
+</body>
+</html>
