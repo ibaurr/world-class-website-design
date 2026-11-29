@@ -107,9 +107,26 @@ for demo in sorted((ROOT / "references" / "recipes" / "demos").glob("*.html")):
         errors.append(f"references/recipes/demos/{demo.name}: demo has no recipe write-up")
 errors += sync_recipes.run(write=False)
 
+# Evals: the briefs, rubric, judge prompt, and docs must all be present and consistent.
+BRIEF_PARTS = ["## Provided facts", "## Not provided", "## Prompt", "Use the world-class-website-design skill"]
+brief_files = sorted((ROOT / "evals" / "briefs").glob("*.md"))
+if len(brief_files) < 5:
+    errors.append(f"evals/briefs: expected at least 5 briefs, found {len(brief_files)}")
+for brief in brief_files:
+    require(brief.relative_to(ROOT).as_posix(), brief.read_text(encoding="utf-8"), BRIEF_PARTS)
+require("Eval rubric", read("evals/rubric.md"), [
+    "Design 40%", "Usability 30%", "Creativity 20%", "Content 10%",
+    "awwwards.com/about-evaluation", "interpretation", "critical blockers", "never averaged",
+])
+require("Eval judge prompt", read("evals/judge-prompt.md"), ["do not tell the judge", "unverified", "invented_claims"])
+require("Evals README", read("evals/README.md"), [
+    "check_site.py", "check_report.py", "aggregate.py", "at least **3 runs per cell**", "blind", "could not be measured",
+])
+require("README evals", readme, ["evals/README.md"])
+
 # Every Python script must at least compile, and the teardown script must keep
 # its optional dependency lazy so this check and CI stay dependency-free.
-for script in sorted((ROOT / "scripts").glob("*.py")):
+for script in sorted([*(ROOT / "scripts").glob("*.py"), *(ROOT / "evals").glob("*.py")]):
     try:
         with tempfile.TemporaryDirectory() as tmp:
             py_compile.compile(str(script), cfile=str(Path(tmp) / "out.pyc"), doraise=True)
@@ -118,6 +135,8 @@ for script in sorted((ROOT / "scripts").glob("*.py")):
 analyze = read("scripts/analyze_site.py")
 if re.search(r"^(import|from)\s+playwright", analyze, re.M):
     errors.append("scripts/analyze_site.py: playwright must be imported lazily inside capture()")
+if re.search(r"^(import|from)\s+playwright", read("evals/check_site.py"), re.M):
+    errors.append("evals/check_site.py: playwright must be imported lazily inside main()")
 if not (ROOT / ".github/workflows/skill-checks.yml").is_file():
     errors.append("Missing GitHub Actions regression workflow")
 

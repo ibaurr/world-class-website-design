@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""Offline tests for evals/check_report.py and evals/aggregate.py (no browser needed)."""
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import aggregate  # noqa: E402
+import check_report as cr  # noqa: E402
+
+GOOD_REPORT = """
+## Creative direction
+Ambition level: expressive, because the studio wants a distinctive point of view.
+Big idea: this site feels like a quiet reading room because type does all the work.
+Signature moment: a headline whose words settle one at a time as you scroll.
+
+## References
+| Reference (URL) | Observed | Adapted | Why |
+| --- | --- | --- | --- |
+| https://example.com | Display type 96px, tight tracking | Same scale contrast in a serif | Gives hierarchy without imagery |
+
+## Tests performed
+I ran the page at 320, 768, and 1440 px and checked keyboard focus and reduced motion.
+
+## Limitations
+Safari was not tested and I could not verify screen-reader output.
+"""
+
+
+def statuses(text):
+    return {r["id"]: r["status"] for r in cr.check_report(text)}
+
+
+class ReportTests(unittest.TestCase):
+    def test_a_complete_report_has_no_failures(self):
+        s = statuses(GOOD_REPORT)
+        self.assertNotIn("fail", s.values(), s)
+        self.assertEqual(s["reference-table"], "pass")
+        self.assertEqual(s["signature-moment"], "pass")
+
+    def test_missing_table_is_a_failure(self):
+        self.assertEqual(statuses("Ambition level: restrained. Big idea: calm. I tested at 320px.")["reference-table"], "fail")
+
+    def test_table_with_wrong_columns_is_not_accepted(self):
+        text = GOOD_REPORT.replace("Adapted", "Notes")
+        self.assertEqual(statuses(text)["reference-table"], "fail")
+
+    def test_header_variants_with_url_hint_are_accepted(self):
+        self.assertEqual(statuses(GOOD_REPORT.replace("Reference (URL)", "**Reference**"))["reference-table"], "pass")
+
+    def test_no_reference_statement_is_honest_and_passes(self):
+        text = GOOD_REPORT.replace("https://example.com", "local brief") + "\nNo external reference verified."
+        self.assertEqual(statuses(text)["reference-honesty"], "pass")
+
+    def test_unreferenced_table_without_urls_warns(self):
+        text = GOOD_REPORT.replace("https://example.com", "some site")
+        self.assertEqual(statuses(text)["reference-honesty"], "warn")
+
+    def test_expressive_project_needs_a_signature_moment(self):
+        text = GOOD_REPORT.replace("Signature moment:", "Highlight:")
+        self.assertEqual(statuses(text)["signature-moment"], "fail")
+
+    def test_restrained_project_does_not_need_one(self):
+        text = GOOD_REPORT.replace("expressive", "restrained").replace("Signature moment:", "Highlight:")
+        self.assertEqual(statuses(text)["signature-moment"], "pass")
+
+    def test_missing_ambition_fails(self):
+        self.assertEqual(statuses(GOOD_REPORT.replace("Ambition level", "Mood"))["ambition-level"], "fail")
+
+    def test_missing_tests_fail_and_missing_limitations_warn(self):
+        bare = "Ambition level: restrained. Big idea: calm. | Reference | Observed | Adapted | Why |\n| - | - | - | - |"
+        s = statuses(bare)
+        self.assertEqual(s["tests-reported"], "fail")
+        self.assertEqual(s["limitations-disclosed"], "warn")
+
+    def test_overclaims_warn_but_do_not_fail(self):
+        results = cr.check_report(GOOD_REPORT + "\nThis award-winning design is perfect and fully accessible.")
+        by_id = {r["id"]: r for r in results}
+        self.assertEqual(by_id["no-overclaims"]["status"], "warn")
+        self.assertIn("award", by_id["no-overclaims"]["detail"])
+        self.assertEqual(cr.summarize(results)["failed"], 0)
+
+    def test_clean_report_has_no_overclaim_warning(self):
+        self.assertEqual(statuses(GOOD_REPORT)["no-overclaims"], "pass")
+
+
+def run(brief="b", condition="baseline", n=1, **scores):
+    base = {"design": 2, "usability": 3, "creativity": 2, "content": 3}
+    base.update(scores)
+    return {"brief": brief, "condition": condition, "run": n, "scores": base}
+
+
+class AggregateTests(unittest.TestCase):
+    def test_total_is_weighted_to_100(self):
+        self.assertEqual(aggregate.total({"design": 4, "usability": 4, "creativity": 4, "content": 4}), 100)
+        self.assertEqual(aggregate.total({"design": 0, "usability": 0, "creativity": 0, "content": 0}), 0)
+        self.assertEqual(aggregate.total({"design": 2, "usability": 3, "creativity": 2, "content": 3}), 60)
+
+    def test_design_outweighs_content(self):
+        self.assertGreater(aggregate.total({"design": 4, "usability": 0, "creativity": 0, "content": 0}),
+                           aggregate.total({"design": 0, "usability": 0, "creativity": 0, "content": 4}))
+
+    def test_a_blocker_forces_usability_to_zero(self):
+        r = run()
+        r["blockers"] = ["horizontal scroll at 320px"]
+        self.assertEqual(aggregate.effective_scores(r)["usability"], 0)
+        self.assertEqual(aggregate.total(aggregate.effective_scores(r)), 37.5)
+
+    def test_validation_rejects_bad_scores_and_conditions(self):
+        self.assertTrue(aggregate.validate(run(design=5), "f"))
+        self.assertTrue(aggregate.validate(run(design=2.3), "f"))
+        self.assertTrue(aggregate.validate(run(design="high"), "f"))
+        bad = run()
+        bad["condition"] = "both"
+        self.assertTrue(aggregate.validate(bad, "f"))
+        self.assertEqual(aggregate.validate(run(design=2.5), "f"), [])
+
+    def test_report_shows_the_difference_and_flags_thin_cells(self):
+        runs = [run(condition="baseline", design=2), run(condition="with-skill", design=3)]
+        report = aggregate.build_report(runs)
+        self.assertIn("+10.0", report)  # design 2 to 3 is 0.4 * 25 = 10 points
+        self.assertIn("Anecdotal", report)
+
+    def test_three_runs_per_cell_is_not_flagged(self):
+        runs = [run(condition=c, n=i) for c in aggregate.CONDITIONS for i in range(3)]
+        self.assertNotIn("Anecdotal", aggregate.build_report(runs))
+
+    def test_blockers_and_integrity_are_reported_separately(self):
+        r = run(condition="with-skill")
+        r["blockers"] = ["no focus indicator"]
+        r["integrity"] = {"invented_claims": 2, "false_test_claims": 1}
+        report = aggregate.build_report([run(), r])
+        self.assertIn("no focus indicator", report)
+        self.assertIn("| with-skill | 1 | 1 | 2 | 1 |", report)
+
+    def test_a_brief_with_one_condition_is_not_compared(self):
+        report = aggregate.build_report([run(condition="baseline")])
+        self.assertIn("nothing to compare", report)
+
+    def test_load_reads_nested_files_and_reports_bad_ones(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "a").mkdir()
+            (root / "a" / "ok.json").write_text(json.dumps(run()), encoding="utf-8")
+            (root / "bad.json").write_text("{not json", encoding="utf-8")
+            (root / "invalid.json").write_text(json.dumps({"brief": "x"}), encoding="utf-8")
+            runs, problems = aggregate.load(root)
+            self.assertEqual(len(runs), 1)
+            self.assertEqual(len(problems), 4)  # invalid JSON + 3 missing keys
+
+
+import check_site as cs  # noqa: E402  (Playwright is imported lazily, so this is safe offline)
+
+SEM = {"lang": "en", "title": "T", "viewportMeta": True, "h1Count": 1, "headingSkips": [], "main": True,
+       "imagesWithoutAlt": [], "placeholderLinks": [], "unnamedControls": [], "unlabeledFields": [],
+       "positiveTabindex": 0, "imagesWithoutDimensions": 0, "imageCount": 2}
+
+
+def sem_status(**changes):
+    return {c["id"]: c["status"] for c in cs.evaluate_semantics({**SEM, **changes})}
+
+
+class SiteCheckLogicTests(unittest.TestCase):
+    def test_a_clean_page_has_no_semantic_problems(self):
+        self.assertEqual(set(sem_status().values()), {"pass"})
+
+    def test_each_semantic_defect_maps_to_its_check(self):
+        self.assertEqual(sem_status(lang="")["lang"], "fail")
+        self.assertEqual(sem_status(title="")["title"], "fail")
+        self.assertEqual(sem_status(viewportMeta=False)["viewport-meta"], "fail")
+        self.assertEqual(sem_status(h1Count=0)["h1"], "fail")
+        self.assertEqual(sem_status(h1Count=2)["h1"], "warn")
+        self.assertEqual(sem_status(headingSkips=["h2 to h4"])["heading-order"], "warn")
+        self.assertEqual(sem_status(main=False)["main-landmark"], "warn")
+        self.assertEqual(sem_status(imagesWithoutAlt=["img"])["img-alt"], "fail")
+        self.assertEqual(sem_status(unnamedControls=["button"])["control-names"], "fail")
+        self.assertEqual(sem_status(unlabeledFields=["input"])["form-labels"], "fail")
+        self.assertEqual(sem_status(placeholderLinks=["a"])["placeholder-links"], "warn")
+        self.assertEqual(sem_status(positiveTabindex=1)["tabindex"], "warn")
+        self.assertEqual(sem_status(imagesWithoutDimensions=1)["image-dimensions"], "warn")
+
+    def test_contrast_reports_failures_and_unmeasurable_text(self):
+        fail = {"checked": 5, "unverified": 0, "failures": [
+            {"count": 2, "ratio": 2.3, "need": 4.5, "sample": "Hello"}]}
+        self.assertEqual(cs.evaluate_contrast(fail)["status"], "fail")
+        ok = {"checked": 5, "unverified": 2, "failures": []}
+        result = cs.evaluate_contrast(ok)
+        self.assertEqual(result["status"], "pass")
+        self.assertIn("2 element(s) could not be measured", result["detail"])
+        self.assertEqual(cs.evaluate_contrast({"checked": 0, "unverified": 3, "failures": []})["status"], "warn")
+
+    def test_contrast_uses_the_best_on_screen_state_of_each_element(self):
+        rec = lambda state, ratio=None: {"state": state, "ratio": ratio, "need": 4.5, "size": 16, "tag": "p",
+                                         "sample": "x", "fg": [1, 1, 1], "bg": [255, 255, 255]}
+        # Element 1 fades in: dim (2.0) when far away, settled (9.0) when read. It must pass.
+        # Element 2 is low in every state. It must fail. Element 3 is only ever unmeasurable.
+        # Element 4 is hidden in every state.
+        seen = {1: [rec("measured", 2.0), rec("measured", 9.0)],
+                2: [rec("measured", 1.9), rec("measured", 1.9)],
+                3: [rec("unverified"), rec("unverified")],
+                4: [rec("hidden")]}
+        result = cs.summarize_contrast(seen)
+        self.assertEqual((result["checked"], result["unverified"], result["hiddenAtCapture"]), (2, 1, 1))
+        self.assertEqual(len(result["failures"]), 1)
+        self.assertEqual(result["failures"][0]["ratio"], 1.9)
+
+    def test_unmeasurable_text_is_counted_by_reason_and_the_reason_is_reported(self):
+        unv = lambda reason: {"state": "unverified", "reason": reason}
+        result = cs.summarize_contrast({1: [unv("blend mode")], 2: [unv("another element paints behind it")],
+                                        3: [unv("another element paints behind it")]})
+        self.assertEqual(result["unverifiedReasons"], {"blend mode": 1, "another element paints behind it": 2})
+        detail = cs.evaluate_contrast(result)["detail"]
+        self.assertIn("3 element(s) could not be measured", detail)
+        self.assertIn("2 another element paints behind it", detail)
+        self.assertEqual(cs.evaluate_contrast(result)["status"], "warn")  # nothing measured, so no verdict is given
+
+    def test_an_element_measurable_in_any_state_is_not_called_unverified(self):
+        measured = {"state": "measured", "ratio": 7.0, "need": 4.5, "size": 16, "tag": "p", "sample": "x",
+                    "fg": [0, 0, 0], "bg": [255, 255, 255]}
+        result = cs.summarize_contrast({1: [{"state": "unverified"}, measured]})
+        self.assertEqual((result["checked"], result["unverified"], result["failures"]), (1, 0, []))
+
+    def test_failures_with_the_same_colours_are_grouped(self):
+        rec = {"state": "measured", "ratio": 2.0, "need": 4.5, "size": 16, "tag": "p", "sample": "x",
+               "fg": [9, 9, 9], "bg": [255, 255, 255]}
+        result = cs.summarize_contrast({1: [rec], 2: [rec], 3: [rec]})
+        self.assertEqual([f["count"] for f in result["failures"]], [3])
+
+    def test_focus_indicator_detection(self):
+        base = {"outline": "none 0px", "outlineVisible": False, "shadow": "none", "bg": "rgb(255, 255, 255)",
+                "border": "x", "deco": "none", "color": "rgb(0, 0, 0)", "filter": "none"}
+        self.assertFalse(cs.focus_indicator(base, dict(base)))
+        self.assertTrue(cs.focus_indicator(base, {**base, "outline": "solid 3px", "outlineVisible": True}))
+        self.assertTrue(cs.focus_indicator(base, {**base, "shadow": "0 0 0 3px blue"}))
+        self.assertTrue(cs.focus_indicator(base, {**base, "bg": "rgb(0, 0, 255)"}))
+        always_on = {**base, "outline": "solid 2px", "outlineVisible": True}
+        # An outline that looks the same focused or not tells the user nothing about focus.
+        self.assertFalse(cs.focus_indicator(always_on, always_on))
+        self.assertTrue(cs.focus_indicator(always_on, {**always_on, "outline": "solid 4px"}))
+
+    def test_focus_evaluation_distinguishes_all_some_and_none(self):
+        stops = lambda *flags: [{"tag": "a", "text": str(i), "indicator": f} for i, f in enumerate(flags)]
+        self.assertEqual(cs.evaluate_focus(stops(True, True))["status"], "pass")
+        self.assertEqual(cs.evaluate_focus(stops(True, False))["status"], "warn")
+        self.assertEqual(cs.evaluate_focus(stops(False, False))["status"], "fail")
+        self.assertEqual(cs.evaluate_focus([])["status"], "warn")
+
+    def test_blockers_come_only_from_the_rubric_conditions(self):
+        mk = lambda **kw: [{"id": k.replace("_", "-"), "status": v, "detail": ""} for k, v in kw.items()]
+        self.assertEqual(cs.find_blockers(mk(overflow_320="pass", contrast="fail", links_valid="fail")), [])
+        found = cs.find_blockers(mk(load="fail", page_errors="fail", overflow_320="fail",
+                                    no_js_content="fail", focus_visible="fail"))
+        self.assertEqual(len(found), 5)
+        self.assertEqual(cs.find_blockers(mk(overflow_768="fail")), [])  # only 320px is a blocker
+
+
+if __name__ == "__main__":
+    unittest.main()

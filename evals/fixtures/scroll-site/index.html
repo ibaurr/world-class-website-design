@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll fixture</title>
+<style>
+  /* Reproduces two patterns seen on real sites:
+     1. Text that fades in as it scrolls into view (dim while far away, fully visible when read).
+     2. A button whose fill is drawn by ::before, invisible to the DOM tree.
+     The pale grey card is genuinely low contrast and must still be reported. */
+  body { margin: 0; background: #000; color: #eeeeee; font: 1.125rem/1.6 Georgia, serif; }
+  main { max-width: 40rem; margin: 0 auto; padding: 0 1.25rem; }
+  .spacer { height: 120vh; }
+  .card { background: #ffffff; color: #111111; padding: 1.5rem; margin: 0; }
+  .card.low { color: #bbbbbb; }
+  .cta { position: relative; isolation: isolate; display: inline-block; padding: 0.75rem 1.5rem; color: #000000; text-decoration: none; }
+  .cta::before { content: ""; position: absolute; inset: 0; background: #ff98a2; z-index: -1; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Light text on the page background</h1>
+  <div class="spacer"></div>
+  <section class="card"><p class="fade">This dark text on white fades in as it reaches the middle of the screen.</p></section>
+  <div class="spacer"></div>
+  <p><a class="cta" href="#end">Start now</a></p>
+  <div class="spacer"></div>
+  <section class="card low"><p>This pale grey text on a white card really does fail contrast.</p></section>
+  <div class="spacer" id="end"></div>
+</main>
+<script>
+  const fades = document.querySelectorAll('.fade');
+  function update() {
+    const middle = innerHeight / 2;
+    fades.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const distance = Math.abs(r.top + r.height / 2 - middle);
+      el.style.opacity = Math.max(0.15, 1 - distance / (innerHeight * 1.2));
+    });
+  }
+  addEventListener('scroll', update, { passive: true });
+  update();
+</script>
+</body>
+</html>
