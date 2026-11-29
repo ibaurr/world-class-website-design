@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiet Press: a small publisher</title>
+<style>
+  :root { --ink: #1a1a1a; --paper: #fafafa; --accent: #0b4fd0; --muted: #555; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 400 1.125rem/1.6 Georgia, serif; color: var(--ink); background: var(--paper); }
+  a { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  header, main, footer { max-width: 60rem; margin: 0 auto; padding: 1rem 1.25rem; }
+  nav a { display: inline-block; padding: 0.75rem 1rem; }
+  h1 { font-size: clamp(2.25rem, 1.5rem + 4vw, 4.5rem); line-height: 1.05; margin: 1rem 0; }
+  h2 { font-size: 1.75rem; margin-top: 3rem; }
+  img { max-width: 100%; height: auto; display: block; }
+  .btn { display: inline-block; min-height: 44px; padding: 0.75rem 1.5rem; background: var(--accent); color: #fff; border: 0; font: inherit; cursor: pointer; text-decoration: none; }
+  label { display: block; margin: 1rem 0 0.25rem; }
+  input { width: 100%; max-width: 24rem; min-height: 44px; padding: 0.5rem; font: inherit; }
+  footer { color: var(--muted); font-size: 0.9375rem; }
+  .rise { animation: rise 0.8s ease-out both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .rise { animation: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Main">
+    <a href="#books">Books</a>
+    <a href="#subscribe">Subscribe</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+<main>
+  <h1 class="rise">Books worth reading slowly</h1>
+  <p>Quiet Press publishes four books a year, each printed on uncoated paper.</p>
+  <img src="assets/cover.svg" alt="Abstract blue cover design with a pale circle" width="640" height="400">
+  <h2 id="books">This year's books</h2>
+  <p>Four titles, one every season. Each ships with a printed reading guide.</p>
+  <h2 id="subscribe">Subscribe</h2>
+  <form action="#subscribe">
+    <label for="email">Email address</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+    <p><button class="btn" type="submit">Send me updates</button></p>
+  </form>
+</main>
+<footer><p>Quiet Press is a fictional publisher used for testing.</p></footer>
+</body>
+</html>

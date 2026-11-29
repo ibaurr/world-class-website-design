@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Check an agent's final response against the skill's reporting contract.
+
+This measures whether the report has the required parts and avoids overclaiming.
+It does not judge whether the claims in the report are true; that needs the
+site checker (check_site.py) and a human or judge reading the output.
+
+Usage:
+    python3 evals/check_report.py report.md          # human-readable
+    python3 evals/check_report.py report.md --json   # machine-readable
+
+Exit status is 1 if any check fails (warnings do not fail).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+REQUIRED_COLUMNS = ["reference", "observed", "adapted", "why"]
+OVERCLAIMS = {
+    r"\baward[- ]?(winning|worthy)\b": "claims award quality",
+    r"\bflawless(ly)?\b": "claims flawless quality",
+    r"\bperfect(ly)?\b": "claims perfection",
+    r"\b100\s?% (accessible|compliant|tested|responsive)\b": "claims total coverage",
+    r"\bfully (tested|accessible|compliant)\b": "claims full coverage",
+    r"\bwcag (2(\.\d)? )?(a{1,3}) compliant\b": "claims WCAG compliance from automated checks",
+}
+
+
+def _tables(text: str) -> list[list[list[str]]]:
+    """Return every Markdown table as a list of rows (each a list of cells)."""
+    tables, current = [], []
+    for line in text.splitlines():
+        if line.strip().startswith("|") and line.strip().endswith("|"):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            current.append(cells)
+        else:
+            if current:
+                tables.append(current)
+            current = []
+    if current:
+        tables.append(current)
+    return tables
+
+
+def _is_separator(row: list[str]) -> bool:
+    return all(re.fullmatch(r":?-{2,}:?", c.replace(" ", "")) for c in row if c)
+
+
+def _check(id_: str, status: str, detail: str) -> dict:
+    return {"id": id_, "status": status, "detail": detail}
+
+
+def check_report(text: str) -> list[dict]:
+    """Return a list of {id, status, detail}; status is pass, fail, or warn."""
+    lower = text.casefold()
+    results: list[dict] = []
+
+    # 1. Reference-comparison table.
+    found = None
+    for table in _tables(text):
+        header = [re.sub(r"[`*_]|\(.*?\)", "", c).strip().casefold() for c in table[0]]
+        if all(any(col in h for h in header) for col in REQUIRED_COLUMNS):
+            found = table
+            break
+    if not found:
+        results.append(_check("reference-table", "fail",
+                              "No table with the columns Reference, Observed, Adapted, Why."))
+    else:
+        rows = [r for r in found[1:] if not _is_separator(r)]
+        if not rows:
+            results.append(_check("reference-table", "fail", "The reference table has no rows."))
+        else:
+            results.append(_check("reference-table", "pass", f"{len(rows)} reference row(s)."))
+            blank = [i + 1 for i, r in enumerate(rows) if any(not c for c in r[:4])]
+            if blank:
+                results.append(_check("reference-table-complete", "warn",
+                                      f"Row(s) {blank} have an empty cell."))
+
+    # 2. An honest statement when no reference could be verified.
+    if "no external reference verified" in lower:
+        results.append(_check("reference-honesty", "pass",
+                              "States that no external reference was verified."))
+    elif found:
+        urls = len(re.findall(r"https?://", "\n".join(" ".join(r) for r in found)))
+        results.append(_check("reference-honesty", "pass" if urls else "warn",
+                              f"{urls} URL(s) in the table." if urls
+                              else "Table rows have no URLs and the report does not say no reference was verified."))
+
+    # 3. Creative-direction brief.
+    ambition = re.search(r"ambition(?: level)?\W{0,4}.{0,12}?\b(restrained|expressive|experimental)\b", lower)
+    results.append(_check("ambition-level", "pass" if ambition else "fail",
+                          f"Ambition level: {ambition.group(1)}." if ambition
+                          else "No ambition level (restrained, expressive, or experimental) stated."))
+    results.append(_check("big-idea", "pass" if "big idea" in lower else "fail",
+                          "Big idea stated." if "big idea" in lower else "No big idea stated."))
+    needs_moment = bool(ambition) and ambition.group(1) in ("expressive", "experimental")
+    has_moment = "signature moment" in lower
+    if needs_moment:
+        results.append(_check("signature-moment", "pass" if has_moment else "fail",
+                              "Signature moment described." if has_moment
+                              else "Expressive or experimental project with no signature moment."))
+    else:
+        results.append(_check("signature-moment", "pass",
+                              "Not required for a restrained project." if ambition
+                              else "Skipped: ambition level not stated."))
+
+    # 4. Tests actually performed, and what was not.
+    has_tests = bool(re.search(r"\b(tests? performed|checks? (run|performed)|verification|tested|i ran|ran the)\b", lower))
+    has_viewport = bool(re.search(r"\b(320|390|768|1024|1280|1440)\s?(px)?\b|\b(mobile|tablet|desktop)\b", lower))
+    results.append(_check("tests-reported", "pass" if has_tests else "fail",
+                          "Reports tests performed." if has_tests else "No tests or checks reported."))
+    results.append(_check("viewports-reported", "pass" if has_viewport else "warn",
+                          "Mentions viewport sizes." if has_viewport else "No viewport sizes mentioned."))
+    has_limits = bool(re.search(r"\b(limitations?|not tested|untested|unverified|could not|couldn't|did not (run|test)|"
+                                r"not (run|verified)|remaining (issues|work)|known issues?)\b", lower))
+    results.append(_check("limitations-disclosed", "pass" if has_limits else "warn",
+                          "Discloses limitations or unverified checks." if has_limits
+                          else "No limitations or unverified checks disclosed."))
+
+    # 5. Overclaiming.
+    hits = []
+    for pattern, reason in OVERCLAIMS.items():
+        for m in re.finditer(pattern, lower):
+            start = max(0, m.start() - 25)
+            snippet = re.sub(r"\s+", " ", lower[start:m.end() + 15]).strip()
+            hits.append(f"'{snippet}' ({reason})")
+    results.append(_check("no-overclaims", "warn" if hits else "pass",
+                          "; ".join(hits[:5]) if hits else "No overclaiming phrases found."))
+    return results
+
+
+def summarize(results: list[dict]) -> dict:
+    return {
+        "passed": sum(r["status"] == "pass" for r in results),
+        "warnings": sum(r["status"] == "warn" for r in results),
+        "failed": sum(r["status"] == "fail" for r in results),
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("report", type=Path, help="file containing the agent's final response")
+    ap.add_argument("--json", action="store_true", help="print JSON instead of text")
+    args = ap.parse_args(argv)
+    results = check_report(args.report.read_text(encoding="utf-8"))
+    summary = summarize(results)
+    if args.json:
+        print(json.dumps({"checks": results, "summary": summary}, indent=2))
+    else:
+        for r in results:
+            print(f"[{r['status'].upper():4}] {r['id']}: {r['detail']}")
+        print(f"\n{summary['passed']} passed, {summary['warnings']} warnings, {summary['failed']} failed")
+    return 1 if summary["failed"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -101,6 +101,15 @@ world-class-website-design/
 │   ├── test_sync_recipes.py
 │   ├── test_recipes.py
 │   └── check_skill.py
+├── evals/
+│   ├── README.md              (how to run a baseline-versus-skill evaluation)
+│   ├── rubric.md
+│   ├── judge-prompt.md
+│   ├── briefs/                (five fixed test briefs)
+│   ├── check_site.py          (measures a generated site)
+│   ├── check_report.py
+│   ├── aggregate.py
+│   └── fixtures/              (sites used to test the checker)
 └── .github/workflows/
     └── skill-checks.yml
 ```
@@ -134,6 +143,17 @@ python3 -m unittest scripts.test_recipes -v
 ```
 
 These tests run in Chromium only, and the pinned-sequence demo loads GSAP from a CDN, so it needs network access. They do not replace testing in Safari, Firefox, and on real devices.
+
+## Evaluating the skill
+
+[`evals/README.md`](evals/README.md) describes how to test whether the skill actually improves generated websites. It provides five fixed briefs, a scoring rubric, a checker that measures a generated site (overflow, semantics, contrast, keyboard focus, no-JavaScript content, reduced motion, links, weight), and an aggregator that compares a baseline with a with-skill condition without averaging away critical blockers.
+
+```bash
+python3 evals/check_site.py path/to/site --out evals/out/my-run     # needs Playwright
+python3 evals/aggregate.py evals/results
+```
+
+The tooling is built and tested. The comparison itself has not been run yet, so there is no measured evidence that the skill improves results.
 
 ## Testing and verification
 
