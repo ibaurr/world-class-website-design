@@ -15,6 +15,7 @@ One single-run pilot has been done ([`pilots/studio-portfolio`](pilots/studio-po
 | [`judge-prompt.md`](judge-prompt.md) | Instructions for a model or human judge. |
 | [`blind_copy.py`](blind_copy.py) | Builds the blinded copies a judge sees: anonymous shuffled folders, comments stripped from the source, `target` removed from `site-check.json`, the brief's Prompt section removed, a leak scan, and the answer key kept outside the judged folder. |
 | [`aggregate.py`](aggregate.py) | Combines scored runs into a baseline-versus-skill table. |
+| [`convergence.py`](convergence.py) | Measures how much a set of built sites resemble each other, with no judge: fonts, accent colour, ground, and the order and layout of sections, within each brief and condition, against the baseline, and across briefs. Saves annotated screenshots so its classification can be checked by eye. |
 | [`fixtures/`](fixtures/) | Small sites used to test the tooling: one clean, one broken in every way the checker detects, two for the hard contrast cases, one for words split mid-word, and one full of tricky comments for the stripper. |
 
 ## How to run an evaluation
@@ -33,6 +34,11 @@ One single-run pilot has been done ([`pilots/studio-portfolio`](pilots/studio-po
    python3 evals/check_report.py runs/saas-landing/baseline-1/report.md
    ```
    A site that needs a CDN (for a library) needs network access during the check.
+   Then measure how alike the builds are, which needs no judge and is the cheap test of whether the skill moves builds off their defaults:
+   ```bash
+   python3 evals/convergence.py manifest.json --out evals/out/convergence      # one entry per run: brief, condition, run, site
+   ```
+   Open the annotated screenshots in `evals/out/convergence/screens/` and confirm the section tokens match what you see before trusting the numbers.
 5. **Score it, blind.** List every run in a manifest and build the judge's copies with [`blind_copy.py`](blind_copy.py):
    ```bash
    python3 evals/blind_copy.py manifest.json --out judging/
@@ -75,11 +81,23 @@ It is not an accessibility audit, and several results are heuristics (each says 
 - **Reduced motion** detects infinite CSS animations and elements that move on their own. It cannot see motion produced by a canvas or WebGL scene.
 - **Not detected automatically:** broken forms, scroll or focus traps, screen-reader behavior, and whether the design is any good. Those need a human or the rubric.
 
+## What the convergence metric can and cannot tell you
+
+It measures one thing, **similarity between builds**, on one page load at a desktop viewport. It is not a quality score and not a Creativity score: builds can differ and all be poor, or resemble each other and all be right.
+
+- **What it reads.** The display font (the largest text) and the text font, whether each is among the 100 most popular Google Fonts families; the ground (the dominant background, light or dark); the accent (the most prominent saturated colour, as an OKLCH hue, and whether it falls in the peach/orange or indigo/violet bands generated sites default to); and the page structure as an ordered list of section tokens such as `hero:statement`, `section:rows-split`, `section:grid3`, `section:index`.
+- **How it reads sections.** Rules over measured geometry, not a model: columns where items side by side span half the section, the repeated group that covers the most of the section, whether members share a row, row height against the viewport, sticky sidebars, full-width bands. It scrolls the page first, so content that reveals on scroll is counted.
+- **What it validated against.** It flags the pilot's known convergence (same fonts, same peach accent, similar structure), and the section tokens for both pilot pages and for every composition skeleton were checked against annotated screenshots. The tests pin those results.
+- **What it cannot separate.** Patterns with the same geometry get the same token, so they are indistinguishable to it: a plain form, a timeline and an index list are all compact stacked rows; ruled columns and big numbers are both three across; a type hero and a statement hero are both a large headline; a margin-notes layout and a two-column layout are both a split. About eleven kinds of section are told apart, not twenty. Two sites can share a token sequence and look unlike each other.
+- **Other limits.** Fonts are the names the CSS declares, not what finally rendered. The accent is usually, not always, the colour the designer meant. Phone widths are not meaningful, because layouts stack there. Content that appears only after interaction is not seen. With fewer than three builds in a cell the numbers are marked anecdotal.
+- **How to read it.** Compare conditions on the same briefs. The question it answers is whether the with-skill builds still land where the baseline builds land (the matches in the "Against the baseline" table), and whether one font keeps turning up across unrelated briefs.
+
 ## Tests
 
 ```bash
 python3 -m unittest evals.test_evals               # offline: report, aggregation, checker logic
 python3 -m unittest evals.test_check_site          # needs Playwright: runs the checker on the fixtures
+python3 -m unittest evals.test_convergence         # metrics offline; fingerprints, pattern table, and pilot sites need Playwright
 ```
 
 The fixture tests assert that the clean site produces no failure, that every defect planted in the broken site is detected, and that the hard contrast cases (a scroll-driven fade, a pseudo-element button fill, text over a backdrop) are neither falsely failed nor allowed to hide a genuinely failing element.

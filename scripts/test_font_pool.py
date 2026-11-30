@@ -11,6 +11,7 @@ import refresh_font_pool as rf  # noqa: E402
 DATA = Path(__file__).resolve().parent / "data"
 SOURCE = json.loads((DATA / "font-pairs-source.json").read_text(encoding="utf-8"))
 POOL = json.loads((DATA / "font-pool.json").read_text(encoding="utf-8"))
+POPULAR = json.loads((DATA / "popular-fonts.json").read_text(encoding="utf-8"))
 
 
 def family(name, popularity, category="Sans Serif", subsets=("latin",), axes=(), fonts=("400", "700")):
@@ -100,6 +101,46 @@ class PureLogic(unittest.TestCase):
         b = rf.build_pool(source(pair("x", "Alpha", "Beta")), FAKE, DIRS, today="2030-06-06")
         self.assertNotEqual(a, b)
         self.assertEqual(rf.comparable(a), rf.comparable(b))
+
+
+class PopularList(unittest.TestCase):
+    def test_it_lists_the_most_popular_families_in_rank_order(self):
+        meta = fake_metadata(*[family(f"F{i}", 100 - i) for i in range(10)])  # F9 is the most popular
+        out = rf.build_popular(meta, count=3, today="2000-01-01")
+        self.assertEqual([(f["family"], f["rank"]) for f in out["families"]], [("F9", 1), ("F8", 2), ("F7", 3)])
+        self.assertEqual(out["catalogue_size"], 10)
+        self.assertEqual(out["common_rank_cutoff"], rf.COMMON_RANK)
+
+    def test_a_short_catalogue_returns_what_it_has(self):
+        self.assertEqual(len(rf.build_popular(fake_metadata(family("A", 1), family("B", 2)), count=50)["families"]), 2)
+
+    def test_the_comparison_ignores_the_date(self):
+        meta = fake_metadata(family("A", 1))
+        self.assertEqual(rf.comparable(rf.build_popular(meta, today="2000-01-01")), rf.comparable(rf.build_popular(meta, today="2031-01-01")))
+
+
+class CheckedInPopularList(unittest.TestCase):
+    def test_ranks_run_from_one_without_gaps(self):
+        self.assertEqual([f["rank"] for f in POPULAR["families"]], list(range(1, len(POPULAR["families"]) + 1)))
+        self.assertEqual(len(POPULAR["families"]), rf.POPULAR_COUNT)
+
+    def test_it_agrees_with_the_pool_about_rank(self):
+        ranks = {f["family"]: f["rank"] for f in POPULAR["families"]}
+        faces = [f for p in POOL["pairs"] for f in (p["display"], p["text"])] + POOL["annotation"]
+        shared = [f for f in faces if f["family"] in ranks]
+        self.assertTrue(shared)
+        for f in shared:
+            self.assertEqual(ranks[f["family"]], f["rank"], f["family"])
+        for f in faces:  # a pool face inside the popular list must not be missing from it by accident
+            if f["rank"] <= rf.POPULAR_COUNT:
+                self.assertIn(f["family"], ranks, f["family"])
+
+    def test_it_holds_the_tier_the_pilot_builds_converged_on(self):
+        ranks = {f["family"]: f["rank"] for f in POPULAR["families"]}
+        for name in ("Fraunces", "Instrument Sans", "Caveat", "Geist"):
+            self.assertIn(name, ranks)
+            self.assertIsInstance(ranks[name], int)
+        self.assertLessEqual(max(ranks[n] for n in ("Fraunces", "Instrument Sans", "Caveat")), rf.POPULAR_COUNT)
 
 
 class CheckedInPool(unittest.TestCase):

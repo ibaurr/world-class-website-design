@@ -49,4 +49,4 @@ It does not guarantee that a direction is tasteful, that it fits your brand, or 
 - The pool is a small, hand-picked set. It widens the draw. It does not make the result unbounded, and the tone tags are this repository's judgement, to be tested in a brief and not facts about the fonts.
 - Popularity ranks drift. Run `python3 scripts/refresh_font_pool.py --check` to see whether the pool still matches Google Fonts, and without `--check` to rewrite it.
 - Popularity is a proxy for what builds converge on, not a measurement of it. The pilot is the evidence, and it is small.
-- It has not yet been measured whether this raises the Creativity score. Treat it as a hypothesis that the evaluation can confirm or refute.
+- It has not yet been measured whether this raises the Creativity score. Treat it as a hypothesis. [`evals/convergence.py`](../evals/convergence.py) is the cheap way to test it: it measures, without a judge, whether builds made with this step still land on the fonts, accent, and page structure that baseline builds converge on. Its limits are in the [evals README](../evals/README.md).

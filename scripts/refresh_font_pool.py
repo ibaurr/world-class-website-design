@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the curated type directions against Google Fonts and write scripts/data/font-pool.json.
+"""Verify the curated type directions against Google Fonts and write scripts/data/font-pool.json and popular-fonts.json.
 
 The curated list (scripts/data/font-pairs-source.json) names families and says what they feel like. That is
 judgement. This script adds the facts, from two public sources, so nobody has to trust a name from memory:
@@ -7,6 +7,8 @@ judgement. This script adds the facts, from two public sources, so nobody has to
   * Google Fonts' own metadata (https://fonts.google.com/metadata/fonts): that the family exists, its
     category, which scripts it covers, its weights and axes, and its popularity rank.
   * The google/fonts repository: which license directory the family lives in (ofl, apache, or ufl).
+
+popular-fonts.json holds the 150 most popular families with their ranks, for evals/convergence.py.
 
 It refuses to write a pool that names a family that does not exist, has no license directory, or claims
 Arabic without covering it. `common` marks families ranked in the most popular hundred, which scripts/diverge.py
@@ -32,6 +34,8 @@ from pathlib import Path
 DATA = Path(__file__).resolve().parent / "data"
 SOURCE = DATA / "font-pairs-source.json"
 POOL = DATA / "font-pool.json"
+POPULAR = DATA / "popular-fonts.json"
+POPULAR_COUNT = 150  # the tier builds converge on sits below the very top, so keep more than COMMON_RANK
 METADATA_URL = "https://fonts.google.com/metadata/fonts"
 TREE_URL = "https://api.github.com/repos/google/fonts/git/trees/{ref}"
 LICENSE_DIRS = ("ofl", "apache", "ufl")
@@ -120,6 +124,16 @@ def build_pool(source: dict, metadata: dict, license_by_dir: dict, today: str | 
     }
 
 
+def build_popular(metadata: dict, count: int = POPULAR_COUNT, today: str | None = None) -> dict:
+    """The most popular families with their ranks, so evals/convergence.py can say whether a built site's fonts sit in the
+    tier that generated sites converge on, without needing the network or the whole 2.7 MB catalogue."""
+    families = metadata["familyMetadataList"]
+    ranks = rank_families(families)
+    top = sorted(ranks.items(), key=lambda kv: kv[1])[:count]
+    return {"generated": today or date.today().isoformat(), "source": METADATA_URL, "catalogue_size": len(families),
+            "common_rank_cutoff": COMMON_RANK, "families": [{"family": name, "rank": rank} for name, rank in top]}
+
+
 def comparable(pool: dict) -> dict:
     """The pool without its date, so --check reports real drift only."""
     return {k: v for k, v in pool.items() if k != "generated"}
@@ -161,18 +175,23 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--check", action="store_true", help="do not write; exit 1 if font-pool.json is out of date")
     args = ap.parse_args(argv)
     try:
-        pool = build_pool(json.loads(SOURCE.read_text(encoding="utf-8")), fetch_metadata(), fetch_license_dirs())
+        metadata = fetch_metadata()
+        pool = build_pool(json.loads(SOURCE.read_text(encoding="utf-8")), metadata, fetch_license_dirs())
+        popular = build_popular(metadata)
     except PoolError as exc:
         sys.exit(f"error: {exc}")
     if args.check:
-        current = json.loads(POOL.read_text(encoding="utf-8"))
-        if comparable(current) != comparable(pool):
-            print("font-pool.json no longer matches Google Fonts. Run scripts/refresh_font_pool.py and review the diff.")
+        stale = [name for name, path, fresh in (("font-pool.json", POOL, pool), ("popular-fonts.json", POPULAR, popular))
+                 if not path.is_file() or comparable(json.loads(path.read_text(encoding="utf-8"))) != comparable(fresh)]
+        if stale:
+            print(f"{', '.join(stale)} no longer match Google Fonts. Run scripts/refresh_font_pool.py and review the diff.")
             return 1
-        print("font-pool.json matches Google Fonts.")
+        print("font-pool.json and popular-fonts.json match Google Fonts.")
         return 0
+    POPULAR.write_text(json.dumps(popular, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     POOL.write_text(json.dumps(pool, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     uncommon = sum(not p["common"] for p in pool["pairs"])
+    print(f"Wrote {POPULAR} ({len(popular['families'])} families).")
     print(f"Wrote {POOL}: {len(pool['pairs'])} pairs ({uncommon} clear of the {COMMON_RANK} most popular families), "
           f"{len(pool['annotation'])} annotation faces.")
     return 0
