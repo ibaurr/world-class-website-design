@@ -8,6 +8,7 @@ Each run is one JSON file, scored with evals/rubric.md:
       "condition": "baseline" | "with-skill",
       "run": 1,
       "judge": "human" | "llm:<model>",
+      "judge_passes": 1,            (optional: how many scoring passes were averaged; default 1)
       "scores": {"design": 2.5, "usability": 3, "creativity": 2, "content": 3},
       "integrity": {"invented_claims": 0, "false_test_claims": 0},
       "blockers": []
@@ -48,12 +49,20 @@ def validate(run: dict, source: str) -> list[str]:
         return problems
     if run["condition"] not in CONDITIONS:
         problems.append(f"{source}: condition must be one of {CONDITIONS}, got {run['condition']!r}")
+    # A site scored by several judge passes is recorded as the mean, with judge_passes set to how many
+    # passes were averaged. A mean of n scores in steps of 0.5 is a multiple of 1/(2n), allowing for
+    # rounding to two decimals.
+    passes = run.get("judge_passes", 1)
+    if not isinstance(passes, int) or isinstance(passes, bool) or passes < 1:
+        problems.append(f"{source}: judge_passes must be a whole number of 1 or more, got {passes!r}")
+        passes = 1
     for criterion in WEIGHTS:
         value = run["scores"].get(criterion)
         if not isinstance(value, (int, float)) or isinstance(value, bool) or not 0 <= value <= 4:
             problems.append(f"{source}: scores.{criterion} must be a number from 0 to 4, got {value!r}")
-        elif (value * 2) % 1:
-            problems.append(f"{source}: scores.{criterion} must be in steps of 0.5, got {value}")
+        elif abs(value - round(value * 2 * passes) / (2 * passes)) > 0.005:
+            what = "in steps of 0.5" if passes == 1 else f"a mean of {passes} scores in steps of 0.5"
+            problems.append(f"{source}: scores.{criterion} must be {what}, got {value}")
     return problems
 
 

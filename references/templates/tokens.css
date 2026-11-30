@@ -1,0 +1,138 @@
+/*
+  Design tokens: starter file.
+
+  Copy this into the project, then REPLACE THE VALUES with the brand's own. The names are
+  stable: the recipes in references/recipes read --ease-*, --dur-*, and --stagger, and fall
+  back to sensible defaults when a token is missing.
+
+  The placeholder palette is neutral on purpose. It meets WCAG contrast (text 4.5:1, non-text
+  3:1) in both modes; re-check any color you change. Fluid sizes use clamp() with rem, so they
+  respect the user's font-size setting and browser zoom.
+*/
+
+:root {
+  /* ---------- Type ---------- */
+  --font-display: Georgia, "Times New Roman", serif;           /* swap for the display face */
+  --font-text: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Fluid steps, roughly a 1.25 ratio at small sizes widening toward 1.33. 320px to about 1160px. */
+  --step--1: clamp(0.8rem, 0.77rem + 0.15vw, 0.875rem);
+  --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --step-2: clamp(1.5625rem, 1.35rem + 1.05vw, 2.125rem);
+  --step-3: clamp(1.95rem, 1.55rem + 2vw, 3rem);
+  --step-4: clamp(2.44rem, 1.75rem + 3.4vw, 4.25rem);
+  --step-5: clamp(3.05rem, 1.9rem + 5.7vw, 6rem);
+  --step-display: clamp(3.5rem, 1.2rem + 11vw, 9rem);          /* oversized, type-as-hero */
+
+  --leading-tight: 0.95;     /* display headings */
+  --leading-heading: 1.1;
+  --leading-body: 1.55;
+  --tracking-display: -0.03em;   /* tighten large type */
+  --tracking-label: 0.08em;      /* open up small uppercase labels */
+  --measure: 65ch;               /* comfortable line length for body copy */
+
+  /* ---------- Space (fluid from the medium step up) ---------- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  --space-l: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
+  --space-xl: clamp(3rem, 2rem + 5vw, 6rem);
+  --space-2xl: clamp(4rem, 2.5rem + 7.5vw, 9rem);
+  --space-3xl: clamp(6rem, 3rem + 15vw, 14rem);
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --content-max: 80rem;
+
+  /* ---------- Shape ---------- */
+  --radius-s: 0.25rem;
+  --radius-m: 0.5rem;
+  --radius-l: 1rem;
+  --radius-pill: 999px;
+  --border: 1px solid var(--color-line);
+  --shadow-s: 0 1px 2px rgb(0 0 0 / 0.08);
+  --shadow-m: 0 8px 24px rgb(0 0 0 / 0.12);
+
+  /* ---------- Motion ----------
+     Use ONE easing family and a small set of durations so everything feels related.
+     Out-easing for things arriving, in-out for big moves, standard for small UI changes. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);         /* entrances, settling: fast start, long soft landing */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);    /* wipes, curtains, large transitions */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);     /* small state changes */
+  --dur-micro: 0.15s;     /* hover, press */
+  --dur-ui: 0.3s;         /* menus, toggles, small state changes */
+  --dur-settle: 0.6s;     /* following a pointer, settling into place */
+  --dur-reveal: 0.9s;     /* entrances of text and blocks */
+  --dur-scene: 1.2s;      /* large wipes and section transitions */
+  --stagger: 60ms;        /* delay step between items in a sequence; cap the total near 0.5s */
+
+  /* ---------- Color (light) ----------
+     Roles, not hues. Components use the role, so a re-brand changes only this block. */
+  color-scheme: light;
+  --color-bg: #f6f3ee;
+  --color-surface: #ffffff;
+  --color-ink: #15130f;
+  --color-ink-muted: #5b5750;
+  --color-line: #d9d4ca;          /* decorative dividers only (about 1.3:1) */
+  --color-line-strong: #857f74;   /* borders that are the only cue, such as form fields (3:1 or more) */
+  --color-accent: #b83a0a;
+  --color-on-accent: #ffffff;
+  --focus-ring: 3px solid var(--color-accent);
+  --focus-offset: 3px;
+}
+
+/* Dark: follow the system unless the page sets data-theme="light". */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-bg: #12110f;
+    --color-surface: #1c1a17;
+    --color-ink: #f2eee6;
+    --color-ink-muted: #a9a39a;
+    --color-line: #2e2b26;
+    --color-line-strong: #7a746b;
+    --color-accent: #ff7a45;
+    --color-on-accent: #12110f;
+  }
+}
+
+/* Dark: an explicit choice made on the page wins over the system setting. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #12110f;
+  --color-surface: #1c1a17;
+  --color-ink: #f2eee6;
+  --color-ink-muted: #a9a39a;
+  --color-line: #2e2b26;
+  --color-line-strong: #7a746b;
+  --color-accent: #ff7a45;
+  --color-on-accent: #12110f;
+}
+
+/* Reduced motion: every tokenised transition becomes effectively instant.
+   Do not rely on transitionend or animationend in code that uses these tokens, because
+   an event may fire immediately or not at all. If you want short fades to remain, raise
+   --dur-ui here to about 0.15s. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-micro: 0.01ms;
+    --dur-ui: 0.01ms;
+    --dur-settle: 0.01ms;
+    --dur-reveal: 0.01ms;
+    --dur-scene: 0.01ms;
+    --stagger: 0ms;
+  }
+}
+
+/* Minimal base that applies the tokens. Remove or adapt freely. */
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font: 400 var(--step-0) / var(--leading-body) var(--font-text);
+}
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}

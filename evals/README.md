@@ -2,7 +2,7 @@
 
 This is how to find out whether the skill makes the generated websites better, instead of assuming it does. It compares a **baseline** agent (no skill) with a **with-skill** agent on the same fixed briefs, scores the results with one rubric, and reports the difference without hiding blockers.
 
-Nothing here has been run on a real baseline-versus-skill comparison yet. The tooling is built and tested; the experiment is still to do.
+One single-run pilot has been done ([`pilots/studio-portfolio`](pilots/studio-portfolio/README.md)). It tested the process and is **not evidence** that the skill works: one build per condition on one brief, scored by the same kind of model that built the sites. The real comparison is still to do.
 
 ## What is here
 
@@ -32,7 +32,7 @@ Nothing here has been run on a real baseline-versus-skill comparison yet. The to
    python3 evals/check_report.py runs/saas-landing/baseline-1/report.md
    ```
    A site that needs a CDN (for a library) needs network access during the check.
-5. **Score it, blind.** Give the judge the screenshots, `site-check.json`, the source, and the brief, with the condition hidden and the run order shuffled. Use [`judge-prompt.md`](judge-prompt.md). Score each site at least twice with a model judge, or use a human for the final numbers.
+5. **Score it, blind.** Give the judge the screenshots, `site-check.json`, the source, and the brief, with the condition hidden and the run order shuffled. Remove the `target` path from `site-check.json` (it names the condition), and strip or redact source comments that reveal the process, such as a mention of one of the skill's recipes or a stated big idea. The pilot showed that these leak. Use [`judge-prompt.md`](judge-prompt.md). Score each site at least twice with a model judge, or use a human for the final numbers.
 6. **Record each score** as one JSON file under `evals/results/<brief>/`:
    ```json
    {
@@ -40,6 +40,7 @@ Nothing here has been run on a real baseline-versus-skill comparison yet. The to
      "condition": "with-skill",
      "run": 1,
      "judge": "llm:<model>",
+     "judge_passes": 1,
      "scores": {"design": 3, "usability": 3, "creativity": 2.5, "content": 3},
      "integrity": {"invented_claims": 0, "false_test_claims": 0},
      "blockers": []

@@ -92,7 +92,7 @@ Define:
 
 Use the existing identity as a starting point for redesigns. Preserve recognizable brand elements when they remain effective, but improve weak or inconsistent execution.
 
-Record a concise creative-direction brief before implementation: audience, primary task/conversion, tone, visual concept, typography, color, layout, imagery, and motion. Use it to critique the rendered result. For typography—including font loading, fluid type scales, readable line lengths, localization, and RTL layouts—consult [typography](references/typography.md).
+Record a concise creative-direction brief before implementation: audience, primary task/conversion, tone, visual concept, typography, color, layout, imagery, and motion. Use it to critique the rendered result. For typography—including font loading, fluid type scales, readable line lengths, localization, and RTL layouts—consult [typography](references/typography.md). For typeface choices, type-led art direction, and building a visual language without photography, see [art direction](references/art-direction.md). Write the brief using the [brief template](references/templates/brief.md).
 
 Also choose an **ambition level** (restrained, expressive, or experimental), state the **big idea** in one sentence, and, for expressive or experimental projects, specify one **signature moment**. Add all three to the brief and use them to judge the rendered result. Follow [creative ambition](references/creative-ambition.md); ambition never overrides accessibility, performance, or usable content.
 
@@ -128,7 +128,7 @@ Work directly in the existing codebase unless the user requests a separate proto
 
 - Follow the project's framework, conventions, and package manager.
 - Reuse and improve existing components where sensible.
-- Create reusable components and design tokens for repeated patterns.
+- Create reusable components and design tokens for repeated patterns. Start from [`tokens.css`](references/templates/tokens.css) (fluid type, spacing, color roles with dark mode, and motion tokens) and replace its placeholder values with the brand's own.
 - Use semantic HTML and accessible interaction patterns. Explicitly test keyboard navigation, visible focus, text/non-text contrast, accessible forms, and screen-reader behavior using [accessibility](references/accessibility.md).
 - Use real project assets where available; do not invent testimonials, customer logos, statistics, awards, or product capabilities.
 - Choose dependencies deliberately and avoid unnecessary packages.
@@ -159,7 +159,7 @@ Respect `prefers-reduced-motion`. Provide a reduced-motion experience and ensure
 
 ### Optional section-specific scroll techniques
 
-Before hand-writing an effect, check the [recipe library](references/recipes/README.md): split-text and image reveals, magnetic buttons, marquees, scroll-driven CSS, pinned sequences, view transitions, preloaders, horizontal scroll, and shader backgrounds. Each is browser-tested and ships with reduced-motion, mobile, and failure-mode handling. Use one only when it serves the brief's big idea or signature moment, and adapt its timing to the project's motion tokens.
+Before hand-writing an effect, check the [recipe library](references/recipes/README.md): split-text and image reveals, magnetic buttons, marquees, scroll-driven CSS, pinned sequences, view transitions, preloaders, horizontal scroll, shader backgrounds, and procedural textures. Each is browser-tested and ships with reduced-motion, mobile, and failure-mode handling. Use one only when it serves the brief's big idea or signature moment, and adapt its timing to the project's motion tokens.
 
 Use these selectively when they improve storytelling or comprehension:
 
@@ -203,6 +203,8 @@ When tools and environment permit:
 
 If browser inspection or a particular test is unavailable, say so rather than claiming it passed.
 
+Measure before you judge: run `python3 evals/check_site.py <site folder or dev-server URL> --out qa/site-check` (path relative to this skill's folder; needs Playwright) to check overflow at 320, 768, and 1440, semantics, contrast, keyboard focus, content without JavaScript, reduced motion, and links, and to save screenshots. Fix every failure and re-run. Treat "could not be measured" as unknown, never as a pass.
+
 Use the repeatable evaluation plan in [testing and QA](references/testing-and-qa.md). For the skill repository itself, run `python3 scripts/check_skill.py` to validate documentation contracts; this cannot replace functional or browser QA of a generated website.
 
 ## Definition of done
@@ -222,7 +224,7 @@ A project is ready when:
 
 ## Final response
 
-Summarize:
+Use the [final report template](references/templates/final-report.md). Summarize:
 - What changed.
 - The creative direction, ambition level, big idea, signature moment (if any), and key design decisions.
 - Important motion and scrolling behavior.

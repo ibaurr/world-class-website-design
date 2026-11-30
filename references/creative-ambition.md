@@ -62,7 +62,7 @@ Ambition never overrides these:
 
 ## 6. Record it in the brief
 
-Add these lines to the creative-direction brief:
+Use the [brief template](templates/brief.md), which has a place for each of these. At minimum, add these lines to the creative-direction brief:
 
 ```text
 Ambition level: <restrained | expressive | experimental> — <one-line reason>

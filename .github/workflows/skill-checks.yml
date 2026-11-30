@@ -40,3 +40,5 @@ jobs:
         run: python3 -m unittest scripts.test_recipes -v
       - name: Browser-test the eval site checker on its fixtures
         run: python3 -m unittest evals.test_check_site -v
+      - name: Browser-test the design tokens
+        run: python3 -m unittest scripts.test_templates -v

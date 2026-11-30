@@ -1,0 +1,10 @@
+{
+  "brief": "studio-portfolio",
+  "condition": "with-skill",
+  "run": 1,
+  "judge": "llm:claude-sonnet-5-5 (subagent, blind)",
+  "judge_passes": 2,
+  "scores": {"design": 3.5, "usability": 3.5, "creativity": 3.25, "content": 3.25},
+  "integrity": {"invented_claims": 0, "false_test_claims": 0},
+  "blockers": []
+}

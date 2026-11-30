@@ -18,6 +18,30 @@ For a website built with this skill, record the project URL/commit, baseline scr
 
 A critical blocker includes an inaccessible primary flow, a broken route/form, missing essential content, or a trapping animation. Do not average such blockers away with visual scores.
 
+## Run the site checker
+
+`evals/check_site.py` (in this skill's folder) automates the measurable parts of steps 2, 4, and 5. Run it once the first version renders, fix what it finds, and run it again.
+
+```bash
+python3 evals/check_site.py path/to/site --out qa/site-check            # a folder containing index.html
+python3 evals/check_site.py http://localhost:3000 --out qa/site-check   # a running dev server
+```
+
+It needs Playwright (`pip install playwright && python3 -m playwright install chromium`). If it cannot be installed, say so in the report and perform those checks by hand; do not claim they passed.
+
+It tests one page per run, so run it for each important page. It prints every check that did not pass, and saves `site-check.json` plus screenshots at 320, 768, and 1440 px and at five scroll depths. Open the screenshots; the numbers do not replace looking.
+
+What it measures: sideways overflow at three widths; page language, title, viewport, headings, landmarks, image alt text, control names, and form labels; text contrast; whether keyboard focus is visibly different; how much text is visible with JavaScript off; infinite animations and self-moving elements under reduced motion; broken internal links; console and network errors; page weight.
+
+How to read it:
+
+- A **failure** is something to fix. A **blocker** (overflow at 320, content invisible without JavaScript, no visible focus, an uncaught error, a failed load) must be fixed before you call the work done.
+- **"Could not be measured"** is an unknown, not a pass. Contrast over images, video, canvas, gradients, or pseudo-element fills cannot be read from the page, so check those by eye at the lightest and darkest points behind the text.
+- Several results are **heuristics** and say so. A visible-focus pass means focus looks different, not that it is easy to see.
+- It does **not** test whether forms work, whether anything traps scrolling or focus, screen-reader output, other browsers, real devices, or whether the design is good. Those stay manual.
+
+In the final report, list which checks failed and what you changed, which results were unmeasurable, and which manual checks you did not perform.
+
 ## Skill repository regression check
 
 From this repository's root, run:
