@@ -15,6 +15,7 @@ One single-run pilot has been done ([`pilots/studio-portfolio`](pilots/studio-po
 | [`judge-prompt.md`](judge-prompt.md) | Instructions for a model or human judge. |
 | [`blind_copy.py`](blind_copy.py) | Builds the blinded copies a judge sees: anonymous shuffled folders, comments stripped from the source, `target` removed from `site-check.json`, the brief's Prompt section removed, a leak scan, and the answer key kept outside the judged folder. |
 | [`aggregate.py`](aggregate.py) | Combines scored runs into a baseline-versus-skill table. |
+| [`run_builds.py`](run_builds.py) | Runs the builds headless with `claude -p`: one isolated folder per run, the skill installed from a git commit for with-skill runs, the same prompt apart from its first sentence, a spending cap per run, and an interleaved order. Records each build's cost, time, tokens, and denied commands, and writes the manifests the other tools take. See [Running the builds](#running-the-builds). |
 | [`convergence.py`](convergence.py) | Measures how much a set of built sites resemble each other, with no judge: fonts, accent colour, ground, and the order and layout of sections, within each brief and condition, against the baseline, and across briefs. Saves annotated screenshots so its classification can be checked by eye. |
 | [`fixtures/`](fixtures/) | Small sites used to test the tooling: one clean, one broken in every way the checker detects, two for the hard contrast cases, one for words split mid-word, and one full of tricky comments for the stripper. |
 
@@ -26,6 +27,7 @@ One single-run pilot has been done ([`pilots/studio-portfolio`](pilots/studio-po
    - With-skill: the skill is installed in the project (see the main README) and the prompt starts with `Use the world-class-website-design skill.`
    - Baseline: no skill installed and no mention of it. The rest of the prompt is identical.
    - Start every run from an empty folder, and record the skill's commit hash.
+   [`run_builds.py`](run_builds.py) does steps 2 and 3 for you; see [Running the builds](#running-the-builds).
 3. **Collect the output.** For each run, keep the `site/` folder and the agent's final response.
 4. **Measure it.**
    ```bash
@@ -64,6 +66,39 @@ One single-run pilot has been done ([`pilots/studio-portfolio`](pilots/studio-po
    python3 evals/aggregate.py evals/results
    ```
 
+## Running the builds
+
+[`run_builds.py`](run_builds.py) runs Claude Code headless in each run folder and keeps everything else the same. Its defaults are the smallest run the convergence metric does not call anecdotal: three briefs with unlike tones (`studio-portfolio`, `local-business`, `docs-product`), three runs of each, in two conditions, so eighteen builds.
+
+```bash
+python3 evals/run_builds.py prepare ../wcwd-runs/plan-a              # spends nothing; prints the most it could spend
+python3 evals/run_builds.py run ../wcwd-runs/plan-a --dry-run        # the exact commands
+python3 evals/run_builds.py run ../wcwd-runs/plan-a --limit 2        # smoke test: one build of each condition
+python3 evals/run_builds.py collect ../wcwd-runs/plan-a              # read costs.md and both report.md files before going on
+python3 evals/run_builds.py run ../wcwd-runs/plan-a --jobs 3         # the rest; finished runs are skipped
+python3 evals/run_builds.py collect ../wcwd-runs/plan-a --check-sites
+python3 evals/convergence.py ../wcwd-runs/plan-a/manifest.json --out ../wcwd-runs/plan-a/convergence
+```
+
+**What it holds equal.**
+- **Prompt.** Both conditions get the brief's prompt followed by the brief itself, without its Prompt section. With-skill runs add `Use the world-class-website-design skill.` in front; the tests check that nothing else differs.
+- **Model and cap.** The same model (default `claude-sonnet-5-5`, the pilot's) and the same spending cap per run, `--max-budget-usd` (default $5).
+- **Order.** Run order is shuffled within rounds, so the conditions interleave and any drift during the batch falls on both.
+- **Tools.** The same allowed commands for both: Python, Node, and file and read-only shell commands, plus web search and fetch. Nobody is there to approve anything else, so other commands are denied and counted in `costs.md`. If one condition was denied much more often, the comparison is skewed.
+- **Settings.** Your user settings file and every MCP server are switched off for both conditions.
+
+**What it isolates.**
+- **The builder's folder.** Each builder works in an empty `work/` folder, and the prompt, results, and notes live beside it.
+- **The skill copy.** For with-skill runs, the skill is installed at `work/.claude/skills/world-class-website-design/`, the way the main README's installation does it. It comes from a git commit, recorded in `plan.json` (uncommitted changes are not included). The copy leaves out `evals/` except `check_site.py`, so the builder cannot read the rubric, the briefs, the judge prompt, or the pilot's sites. The skill's links to the pilot are dead in that copy.
+- **The batch folder.** `prepare` refuses a batch folder inside this repository, or one with a `CLAUDE.md`, `AGENTS.md`, or project skills in any folder above it.
+
+**What it cannot control.**
+- **Your user-level setup.** Your `~/.claude/CLAUDE.md`, user skills, and plugins reach both conditions alike. That is fair between them, but it is not a clean machine. For that, run the batch in a fresh user account or container.
+- **Python for the with-skill builder.** The skill tells it to run `python3 evals/check_site.py`, so it needs a `python3` with Playwright on PATH. `prepare` warns if there is none, and a with-skill builder without its checker is not the skill as designed.
+- **Windows shells.** The allowed commands are written as Bash rules. A builder that uses another shell on Windows will have those commands denied. Run the batch from WSL, Linux, or macOS, or check the denied count after the smoke test.
+- **The cost figure.** It is what Claude Code reports at API prices (`total_cost_usd`). On a subscription the real cost is usage limits. Fields the output does not contain show as blank, so check the smoke test's `costs.md` before running the rest.
+- **The cap.** A build stopped by the cap, or by the time limit (`--timeout-min`, default 60), is marked unfinished and left out of the manifests. Re-run it or count it as a failure. Dropping it quietly favours whichever condition failed more.
+
 ## Reading the results honestly
 
 - The score is 0 to 100 and weights the four criteria 40/30/20/10. It does **not** predict an Awwwards score.
@@ -98,6 +133,7 @@ It measures one thing, **similarity between builds**, on one page load at a desk
 python3 -m unittest evals.test_evals               # offline: report, aggregation, checker logic
 python3 -m unittest evals.test_check_site          # needs Playwright: runs the checker on the fixtures
 python3 -m unittest evals.test_convergence         # metrics offline; fingerprints, pattern table, and pilot sites need Playwright
+python3 -m unittest evals.test_run_builds          # offline, needs git; runs against a fake claude, so nothing is billed
 ```
 
 The fixture tests assert that the clean site produces no failure, that every defect planted in the broken site is detected, and that the hard contrast cases (a scroll-driven fade, a pseudo-element button fill, text over a backdrop) are neither falsely failed nor allowed to hide a genuinely failing element.

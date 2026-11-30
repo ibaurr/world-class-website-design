@@ -126,6 +126,7 @@ world-class-website-design/
 │   ├── check_report.py
 │   ├── blind_copy.py          (blinded judge copies and answer key)
 │   ├── convergence.py         (how alike builds are, with no judge)
+│   ├── run_builds.py          (runs the builds headless and records their cost)
 │   ├── aggregate.py
 │   └── fixtures/              (sites used to test the tooling)
 └── .github/workflows/
@@ -177,7 +178,7 @@ These tests run in Chromium only, and the pinned-sequence demo loads GSAP from a
 
 ## Evaluating the skill
 
-[`evals/README.md`](evals/README.md) describes how to test whether the skill actually improves generated websites. It provides five fixed briefs, a scoring rubric, a checker that measures a generated site (overflow, words split mid-word, semantics, contrast, keyboard focus, no-JavaScript content, reduced motion, links, weight), a tool that builds blinded copies for judges, a convergence metric that measures how alike builds are without a judge, and an aggregator that compares a baseline with a with-skill condition without averaging away critical blockers.
+[`evals/README.md`](evals/README.md) describes how to test whether the skill actually improves generated websites. It provides five fixed briefs, a scoring rubric, a checker that measures a generated site (overflow, words split mid-word, semantics, contrast, keyboard focus, no-JavaScript content, reduced motion, links, weight), a runner that does the builds headless in isolated folders and records what each one cost, a tool that builds blinded copies for judges, a convergence metric that measures how alike builds are without a judge, and an aggregator that compares a baseline with a with-skill condition without averaging away critical blockers.
 
 ```bash
 python3 evals/check_site.py path/to/site --out evals/out/my-run     # needs Playwright
