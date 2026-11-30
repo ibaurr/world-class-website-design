@@ -1,0 +1,2393 @@
+{
+  "generated": "2026-11-30",
+  "sources": {
+    "metadata": "https://fonts.google.com/metadata/fonts",
+    "licenses": "https://github.com/google/fonts (directory names: ofl, apache, ufl)"
+  },
+  "common_rank_cutoff": 100,
+  "catalogue_size": 1961,
+  "pairs": [
+    {
+      "id": "gloock-hanken",
+      "display": {
+        "family": "Gloock",
+        "category": "Serif",
+        "rank": 397,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "cyrillic-ext",
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [],
+        "variable": false,
+        "variants": [
+          "400"
+        ],
+        "has_italic": false
+      },
+      "text": {
+        "family": "Hanken Grotesk",
+        "category": "Sans Serif",
+        "rank": 118,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "cyrillic-ext",
+          "latin",
+          "latin-ext",
+          "vietnamese"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "100",
+          "100i",
+          "200",
+          "200i",
+          "300",
+          "300i",
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i",
+          "800",
+          "800i",
+          "900",
+          "900i"
+        ],
+        "has_italic": true
+      },
+      "feel": [
+        "literary",
+        "luxe",
+        "calm"
+      ],
+      "suits": "studios, publishers, galleries",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": false,
+      "common": false
+    },
+    {
+      "id": "young-serif-schibsted",
+      "display": {
+        "family": "Young Serif",
+        "category": "Serif",
+        "rank": 480,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [],
+        "variable": false,
+        "variants": [
+          "400"
+        ],
+        "has_italic": false
+      },
+      "text": {
+        "family": "Schibsted Grotesk",
+        "category": "Sans Serif",
+        "rank": 82,
+        "common": true,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i",
+          "800",
+          "800i",
+          "900",
+          "900i"
+        ],
+        "has_italic": true
+      },
+      "feel": [
+        "warm",
+        "craft",
+        "literary"
+      ],
+      "suits": "food, hospitality, craft, nonprofits",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": false,
+      "common": true
+    },
+    {
+      "id": "bodoni-onest",
+      "display": {
+        "family": "Bodoni Moda",
+        "category": "Serif",
+        "rank": 103,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext",
+          "math",
+          "symbols"
+        ],
+        "axes": [
+          "opsz",
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i",
+          "800",
+          "800i",
+          "900",
+          "900i"
+        ],
+        "has_italic": true
+      },
+      "text": {
+        "family": "Onest",
+        "category": "Sans Serif",
+        "rank": 109,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "cyrillic",
+          "cyrillic-ext",
+          "latin",
+          "latin-ext",
+          "math",
+          "symbols",
+          "vietnamese"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "100",
+          "200",
+          "300",
+          "400",
+          "500",
+          "600",
+          "700",
+          "800",
+          "900"
+        ],
+        "has_italic": false
+      },
+      "feel": [
+        "luxe",
+        "exact"
+      ],
+      "suits": "fashion, galleries, high-end services",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": false,
+      "common": false
+    },
+    {
+      "id": "caslon-single",
+      "display": {
+        "family": "Libre Caslon Display",
+        "category": "Serif",
+        "rank": 419,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [],
+        "variable": false,
+        "variants": [
+          "400"
+        ],
+        "has_italic": false
+      },
+      "text": {
+        "family": "Libre Caslon Text",
+        "category": "Serif",
+        "rank": 225,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [],
+        "variable": false,
+        "variants": [
+          "400",
+          "400i",
+          "700"
+        ],
+        "has_italic": true
+      },
+      "feel": [
+        "literary",
+        "calm",
+        "classical"
+      ],
+      "suits": "essays, books, archives",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": false,
+      "common": false
+    },
+    {
+      "id": "cormorant-karla",
+      "display": {
+        "family": "Cormorant Garamond",
+        "category": "Serif",
+        "rank": 43,
+        "common": true,
+        "license_dir": "ofl",
+        "subsets": [
+          "cyrillic",
+          "cyrillic-ext",
+          "latin",
+          "latin-ext",
+          "vietnamese"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "300",
+          "300i",
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i"
+        ],
+        "has_italic": true
+      },
+      "text": {
+        "family": "Karla",
+        "category": "Sans Serif",
+        "rank": 52,
+        "common": true,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "200",
+          "200i",
+          "300",
+          "300i",
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i",
+          "800",
+          "800i"
+        ],
+        "has_italic": true
+      },
+      "feel": [
+        "calm",
+        "luxe",
+        "literary"
+      ],
+      "suits": "wellness, hospitality, editorial",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": false,
+      "common": true
+    },
+    {
+      "id": "italiana-albert",
+      "display": {
+        "family": "Italiana",
+        "category": "Sans Serif",
+        "rank": 385,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin"
+        ],
+        "axes": [],
+        "variable": false,
+        "variants": [
+          "400"
+        ],
+        "has_italic": false
+      },
+      "text": {
+        "family": "Albert Sans",
+        "category": "Sans Serif",
+        "rank": 145,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "100",
+          "100i",
+          "200",
+          "200i",
+          "300",
+          "300i",
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i",
+          "800",
+          "800i",
+          "900",
+          "900i"
+        ],
+        "has_italic": true
+      },
+      "feel": [
+        "luxe",
+        "calm"
+      ],
+      "suits": "beauty, interiors, boutique brands",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": false,
+      "common": false
+    },
+    {
+      "id": "rufina-commissioner",
+      "display": {
+        "family": "Rufina",
+        "category": "Serif",
+        "rank": 509,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [],
+        "variable": false,
+        "variants": [
+          "400",
+          "700"
+        ],
+        "has_italic": false
+      },
+      "text": {
+        "family": "Commissioner",
+        "category": "Sans Serif",
+        "rank": 266,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "cyrillic",
+          "cyrillic-ext",
+          "greek",
+          "latin",
+          "latin-ext",
+          "vietnamese"
+        ],
+        "axes": [
+          "FLAR",
+          "VOLM",
+          "slnt",
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "100",
+          "200",
+          "300",
+          "400",
+          "500",
+          "600",
+          "700",
+          "800",
+          "900"
+        ],
+        "has_italic": false
+      },
+      "feel": [
+        "civic",
+        "warm"
+      ],
+      "suits": "institutions, nonprofits, community",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": false,
+      "common": false
+    },
+    {
+      "id": "literata-public",
+      "display": {
+        "family": "Literata",
+        "category": "Serif",
+        "rank": 197,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "cyrillic",
+          "cyrillic-ext",
+          "greek",
+          "greek-ext",
+          "latin",
+          "latin-ext",
+          "vietnamese"
+        ],
+        "axes": [
+          "opsz",
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "200",
+          "200i",
+          "300",
+          "300i",
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i",
+          "800",
+          "800i",
+          "900",
+          "900i"
+        ],
+        "has_italic": true
+      },
+      "text": {
+        "family": "Public Sans",
+        "category": "Sans Serif",
+        "rank": 71,
+        "common": true,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext",
+          "vietnamese"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "100",
+          "100i",
+          "200",
+          "200i",
+          "300",
+          "300i",
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i",
+          "800",
+          "800i",
+          "900",
+          "900i"
+        ],
+        "has_italic": true
+      },
+      "feel": [
+        "civic",
+        "calm",
+        "exact"
+      ],
+      "suits": "public services, reading-heavy sites, reports",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": false,
+      "common": true
+    },
+    {
+      "id": "besley-geologica",
+      "display": {
+        "family": "Besley",
+        "category": "Serif",
+        "rank": 373,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i",
+          "800",
+          "800i",
+          "900",
+          "900i"
+        ],
+        "has_italic": true
+      },
+      "text": {
+        "family": "Geologica",
+        "category": "Sans Serif",
+        "rank": 165,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "cyrillic",
+          "cyrillic-ext",
+          "greek",
+          "latin",
+          "latin-ext",
+          "vietnamese"
+        ],
+        "axes": [
+          "CRSV",
+          "SHRP",
+          "slnt",
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "100",
+          "200",
+          "300",
+          "400",
+          "500",
+          "600",
+          "700",
+          "800",
+          "900"
+        ],
+        "has_italic": false
+      },
+      "feel": [
+        "warm",
+        "craft",
+        "civic"
+      ],
+      "suits": "local business, makers, schools",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": false,
+      "common": false
+    },
+    {
+      "id": "prata-wix",
+      "display": {
+        "family": "Prata",
+        "category": "Serif",
+        "rank": 222,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "cyrillic",
+          "cyrillic-ext",
+          "latin",
+          "vietnamese"
+        ],
+        "axes": [],
+        "variable": false,
+        "variants": [
+          "400"
+        ],
+        "has_italic": false
+      },
+      "text": {
+        "family": "Wix Madefor Text",
+        "category": "Sans Serif",
+        "rank": 468,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "cyrillic",
+          "cyrillic-ext",
+          "latin",
+          "latin-ext",
+          "vietnamese"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i",
+          "800",
+          "800i"
+        ],
+        "has_italic": true
+      },
+      "feel": [
+        "luxe",
+        "classical"
+      ],
+      "suits": "law, finance, private clubs",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": false,
+      "common": false
+    },
+    {
+      "id": "fanwood-single",
+      "display": {
+        "family": "Fanwood Text",
+        "category": "Serif",
+        "rank": 792,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [],
+        "variable": false,
+        "variants": [
+          "400",
+          "400i"
+        ],
+        "has_italic": true
+      },
+      "text": {
+        "family": "Fanwood Text",
+        "category": "Serif",
+        "rank": 792,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [],
+        "variable": false,
+        "variants": [
+          "400",
+          "400i"
+        ],
+        "has_italic": true
+      },
+      "feel": [
+        "literary",
+        "classical",
+        "calm"
+      ],
+      "suits": "poetry, small presses, long reading",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": true,
+      "common": false
+    },
+    {
+      "id": "big-shoulders-familjen",
+      "display": {
+        "family": "Big Shoulders",
+        "category": "Display",
+        "rank": 482,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext",
+          "vietnamese"
+        ],
+        "axes": [
+          "opsz",
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "100",
+          "200",
+          "300",
+          "400",
+          "500",
+          "600",
+          "700",
+          "800",
+          "900"
+        ],
+        "has_italic": false
+      },
+      "text": {
+        "family": "Familjen Grotesk",
+        "category": "Sans Serif",
+        "rank": 434,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext",
+          "vietnamese"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i"
+        ],
+        "has_italic": true
+      },
+      "feel": [
+        "loud",
+        "raw",
+        "industrial"
+      ],
+      "suits": "events, sport, manufacturing, campaigns",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": false,
+      "common": false
+    },
+    {
+      "id": "unbounded-golos",
+      "display": {
+        "family": "Unbounded",
+        "category": "Sans Serif",
+        "rank": 149,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "cyrillic",
+          "cyrillic-ext",
+          "latin",
+          "latin-ext",
+          "vietnamese"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "200",
+          "300",
+          "400",
+          "500",
+          "600",
+          "700",
+          "800",
+          "900"
+        ],
+        "has_italic": false
+      },
+      "text": {
+        "family": "Golos Text",
+        "category": "Sans Serif",
+        "rank": 247,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "cyrillic",
+          "cyrillic-ext",
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "400",
+          "500",
+          "600",
+          "700",
+          "800",
+          "900"
+        ],
+        "has_italic": false
+      },
+      "feel": [
+        "futuristic",
+        "loud"
+      ],
+      "suits": "web3-free tech, music, launches",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": false,
+      "common": false
+    },
+    {
+      "id": "syne-epilogue",
+      "display": {
+        "family": "Syne",
+        "category": "Sans Serif",
+        "rank": 173,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "greek",
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "400",
+          "500",
+          "600",
+          "700",
+          "800"
+        ],
+        "has_italic": false
+      },
+      "text": {
+        "family": "Epilogue",
+        "category": "Sans Serif",
+        "rank": 119,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext",
+          "vietnamese"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "100",
+          "100i",
+          "200",
+          "200i",
+          "300",
+          "300i",
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i",
+          "800",
+          "800i",
+          "900",
+          "900i"
+        ],
+        "has_italic": true
+      },
+      "feel": [
+        "raw",
+        "art",
+        "loud"
+      ],
+      "suits": "creative studios, festivals, culture",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": false,
+      "common": false
+    },
+    {
+      "id": "anybody-reddit",
+      "display": {
+        "family": "Anybody",
+        "category": "Display",
+        "rank": 636,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext",
+          "vietnamese"
+        ],
+        "axes": [
+          "wdth",
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "100",
+          "100i",
+          "200",
+          "200i",
+          "300",
+          "300i",
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i",
+          "800",
+          "800i",
+          "900",
+          "900i"
+        ],
+        "has_italic": true
+      },
+      "text": {
+        "family": "Reddit Sans",
+        "category": "Sans Serif",
+        "rank": 430,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext",
+          "vietnamese"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "200",
+          "200i",
+          "300",
+          "300i",
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i",
+          "800",
+          "800i",
+          "900",
+          "900i"
+        ],
+        "has_italic": true
+      },
+      "feel": [
+        "playful",
+        "loud"
+      ],
+      "suits": "youth brands, games, community platforms",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": false,
+      "common": false
+    },
+    {
+      "id": "familjen-spectral",
+      "display": {
+        "family": "Familjen Grotesk",
+        "category": "Sans Serif",
+        "rank": 434,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext",
+          "vietnamese"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i"
+        ],
+        "has_italic": true
+      },
+      "text": {
+        "family": "Spectral",
+        "category": "Serif",
+        "rank": 158,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "cyrillic",
+          "cyrillic-ext",
+          "latin",
+          "latin-ext",
+          "vietnamese"
+        ],
+        "axes": [],
+        "variable": false,
+        "variants": [
+          "200",
+          "200i",
+          "300",
+          "300i",
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i",
+          "800",
+          "800i"
+        ],
+        "has_italic": true
+      },
+      "feel": [
+        "exact",
+        "literary"
+      ],
+      "suits": "research, journalism, consultancies",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": false,
+      "common": false
+    },
+    {
+      "id": "funnel-single",
+      "display": {
+        "family": "Funnel Display",
+        "category": "Display",
+        "rank": 444,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "300",
+          "400",
+          "500",
+          "600",
+          "700",
+          "800"
+        ],
+        "has_italic": false
+      },
+      "text": {
+        "family": "Funnel Sans",
+        "category": "Sans Serif",
+        "rank": 345,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "300",
+          "300i",
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i",
+          "800",
+          "800i"
+        ],
+        "has_italic": true
+      },
+      "feel": [
+        "futuristic",
+        "exact"
+      ],
+      "suits": "software, hardware, developer tools",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": false,
+      "common": false
+    },
+    {
+      "id": "host-single",
+      "display": {
+        "family": "Host Grotesk",
+        "category": "Sans Serif",
+        "rank": 302,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "300",
+          "300i",
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i",
+          "800",
+          "800i"
+        ],
+        "has_italic": true
+      },
+      "text": {
+        "family": "Host Grotesk",
+        "category": "Sans Serif",
+        "rank": 302,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "300",
+          "300i",
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i",
+          "800",
+          "800i"
+        ],
+        "has_italic": true
+      },
+      "feel": [
+        "exact",
+        "calm"
+      ],
+      "suits": "products, restrained brands",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": true,
+      "common": false
+    },
+    {
+      "id": "geologica-single",
+      "display": {
+        "family": "Geologica",
+        "category": "Sans Serif",
+        "rank": 165,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "cyrillic",
+          "cyrillic-ext",
+          "greek",
+          "latin",
+          "latin-ext",
+          "vietnamese"
+        ],
+        "axes": [
+          "CRSV",
+          "SHRP",
+          "slnt",
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "100",
+          "200",
+          "300",
+          "400",
+          "500",
+          "600",
+          "700",
+          "800",
+          "900"
+        ],
+        "has_italic": false
+      },
+      "text": {
+        "family": "Geologica",
+        "category": "Sans Serif",
+        "rank": 165,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "cyrillic",
+          "cyrillic-ext",
+          "greek",
+          "latin",
+          "latin-ext",
+          "vietnamese"
+        ],
+        "axes": [
+          "CRSV",
+          "SHRP",
+          "slnt",
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "100",
+          "200",
+          "300",
+          "400",
+          "500",
+          "600",
+          "700",
+          "800",
+          "900"
+        ],
+        "has_italic": false
+      },
+      "feel": [
+        "technical",
+        "exact",
+        "civic"
+      ],
+      "suits": "infrastructure, utilities, documentation",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": true,
+      "common": false
+    },
+    {
+      "id": "martian-hanken",
+      "display": {
+        "family": "Martian Mono",
+        "category": "Monospace",
+        "rank": 559,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "cyrillic",
+          "cyrillic-ext",
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [
+          "wdth",
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "100",
+          "200",
+          "300",
+          "400",
+          "500",
+          "600",
+          "700",
+          "800"
+        ],
+        "has_italic": false
+      },
+      "text": {
+        "family": "Hanken Grotesk",
+        "category": "Sans Serif",
+        "rank": 118,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "cyrillic-ext",
+          "latin",
+          "latin-ext",
+          "vietnamese"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "100",
+          "100i",
+          "200",
+          "200i",
+          "300",
+          "300i",
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i",
+          "800",
+          "800i",
+          "900",
+          "900i"
+        ],
+        "has_italic": true
+      },
+      "feel": [
+        "technical",
+        "raw"
+      ],
+      "suits": "developer tools, labs, engineering teams",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": false,
+      "common": false
+    },
+    {
+      "id": "azeret-literata",
+      "display": {
+        "family": "Azeret Mono",
+        "category": "Monospace",
+        "rank": 451,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "100",
+          "100i",
+          "200",
+          "200i",
+          "300",
+          "300i",
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i",
+          "800",
+          "800i",
+          "900",
+          "900i"
+        ],
+        "has_italic": true
+      },
+      "text": {
+        "family": "Literata",
+        "category": "Serif",
+        "rank": 197,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "cyrillic",
+          "cyrillic-ext",
+          "greek",
+          "greek-ext",
+          "latin",
+          "latin-ext",
+          "vietnamese"
+        ],
+        "axes": [
+          "opsz",
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "200",
+          "200i",
+          "300",
+          "300i",
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i",
+          "800",
+          "800i",
+          "900",
+          "900i"
+        ],
+        "has_italic": true
+      },
+      "feel": [
+        "technical",
+        "literary"
+      ],
+      "suits": "research tools, data journalism",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": false,
+      "common": false
+    },
+    {
+      "id": "fragment-mono-rethink",
+      "display": {
+        "family": "Fragment Mono",
+        "category": "Monospace",
+        "rank": 333,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "cyrillic-ext",
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [],
+        "variable": false,
+        "variants": [
+          "400",
+          "400i"
+        ],
+        "has_italic": true
+      },
+      "text": {
+        "family": "Rethink Sans",
+        "category": "Sans Serif",
+        "rank": 214,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i",
+          "800",
+          "800i"
+        ],
+        "has_italic": true
+      },
+      "feel": [
+        "technical",
+        "exact",
+        "calm"
+      ],
+      "suits": "APIs, observability, quiet products",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": false,
+      "common": false
+    },
+    {
+      "id": "caprasimo-albert",
+      "display": {
+        "family": "Caprasimo",
+        "category": "Display",
+        "rank": 405,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [],
+        "variable": false,
+        "variants": [
+          "400"
+        ],
+        "has_italic": false
+      },
+      "text": {
+        "family": "Albert Sans",
+        "category": "Sans Serif",
+        "rank": 145,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "100",
+          "100i",
+          "200",
+          "200i",
+          "300",
+          "300i",
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i",
+          "800",
+          "800i",
+          "900",
+          "900i"
+        ],
+        "has_italic": true
+      },
+      "feel": [
+        "playful",
+        "warm",
+        "loud"
+      ],
+      "suits": "food, drink, family brands",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": false,
+      "common": false
+    },
+    {
+      "id": "bagel-onest",
+      "display": {
+        "family": "Bagel Fat One",
+        "category": "Display",
+        "rank": 917,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "korean",
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [],
+        "variable": false,
+        "variants": [
+          "400"
+        ],
+        "has_italic": false
+      },
+      "text": {
+        "family": "Onest",
+        "category": "Sans Serif",
+        "rank": 109,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "cyrillic",
+          "cyrillic-ext",
+          "latin",
+          "latin-ext",
+          "math",
+          "symbols",
+          "vietnamese"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "100",
+          "200",
+          "300",
+          "400",
+          "500",
+          "600",
+          "700",
+          "800",
+          "900"
+        ],
+        "has_italic": false
+      },
+      "feel": [
+        "playful",
+        "loud"
+      ],
+      "suits": "kids, snacks, games",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": false,
+      "common": false
+    },
+    {
+      "id": "shrikhand-karla",
+      "display": {
+        "family": "Shrikhand",
+        "category": "Display",
+        "rank": 543,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "gujarati",
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [],
+        "variable": false,
+        "variants": [
+          "400"
+        ],
+        "has_italic": false
+      },
+      "text": {
+        "family": "Karla",
+        "category": "Sans Serif",
+        "rank": 52,
+        "common": true,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "200",
+          "200i",
+          "300",
+          "300i",
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i",
+          "800",
+          "800i"
+        ],
+        "has_italic": true
+      },
+      "feel": [
+        "playful",
+        "retro",
+        "warm"
+      ],
+      "suits": "cafes, music, retro-leaning brands",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": false,
+      "common": true
+    },
+    {
+      "id": "marcellus-single",
+      "display": {
+        "family": "Marcellus",
+        "category": "Serif",
+        "rank": 150,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [],
+        "variable": false,
+        "variants": [
+          "400"
+        ],
+        "has_italic": false
+      },
+      "text": {
+        "family": "Marcellus",
+        "category": "Serif",
+        "rank": 150,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [],
+        "variable": false,
+        "variants": [
+          "400"
+        ],
+        "has_italic": false
+      },
+      "feel": [
+        "classical",
+        "calm",
+        "luxe"
+      ],
+      "suits": "heritage, architecture, ceremony",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": true,
+      "common": false
+    },
+    {
+      "id": "atkinson-single",
+      "display": {
+        "family": "Atkinson Hyperlegible Next",
+        "category": "Sans Serif",
+        "rank": 389,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "200",
+          "200i",
+          "300",
+          "300i",
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i",
+          "800",
+          "800i"
+        ],
+        "has_italic": true
+      },
+      "text": {
+        "family": "Atkinson Hyperlegible Next",
+        "category": "Sans Serif",
+        "rank": 389,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "200",
+          "200i",
+          "300",
+          "300i",
+          "400",
+          "400i",
+          "500",
+          "500i",
+          "600",
+          "600i",
+          "700",
+          "700i",
+          "800",
+          "800i"
+        ],
+        "has_italic": true
+      },
+      "feel": [
+        "civic",
+        "calm",
+        "exact"
+      ],
+      "suits": "health, accessibility-first services, public information",
+      "scripts": [
+        "latin"
+      ],
+      "single_family": true,
+      "common": false
+    },
+    {
+      "id": "lalezar-plex-arabic",
+      "display": {
+        "family": "Lalezar",
+        "category": "Sans Serif",
+        "rank": 355,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "arabic",
+          "latin",
+          "latin-ext",
+          "vietnamese"
+        ],
+        "axes": [],
+        "variable": false,
+        "variants": [
+          "400"
+        ],
+        "has_italic": false
+      },
+      "text": {
+        "family": "IBM Plex Sans Arabic",
+        "category": "Sans Serif",
+        "rank": 148,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "arabic",
+          "cyrillic-ext",
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [],
+        "variable": false,
+        "variants": [
+          "100",
+          "200",
+          "300",
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "has_italic": false
+      },
+      "feel": [
+        "loud",
+        "warm"
+      ],
+      "suits": "campaigns and brands that are Arabic-first",
+      "scripts": [
+        "latin",
+        "arabic"
+      ],
+      "single_family": false,
+      "common": false
+    },
+    {
+      "id": "elmessiri-almarai",
+      "display": {
+        "family": "El Messiri",
+        "category": "Sans Serif",
+        "rank": 322,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "arabic",
+          "cyrillic",
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "has_italic": false
+      },
+      "text": {
+        "family": "Almarai",
+        "category": "Sans Serif",
+        "rank": 152,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "arabic",
+          "latin"
+        ],
+        "axes": [],
+        "variable": false,
+        "variants": [
+          "300",
+          "400",
+          "700",
+          "800"
+        ],
+        "has_italic": false
+      },
+      "feel": [
+        "warm",
+        "craft",
+        "civic"
+      ],
+      "suits": "bilingual nonprofits, cultural organisations",
+      "scripts": [
+        "latin",
+        "arabic"
+      ],
+      "single_family": false,
+      "common": false
+    },
+    {
+      "id": "reemkufi-tajawal",
+      "display": {
+        "family": "Reem Kufi",
+        "category": "Sans Serif",
+        "rank": 414,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "arabic",
+          "latin",
+          "latin-ext",
+          "vietnamese"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "has_italic": false
+      },
+      "text": {
+        "family": "Tajawal",
+        "category": "Sans Serif",
+        "rank": 112,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "arabic",
+          "latin"
+        ],
+        "axes": [],
+        "variable": false,
+        "variants": [
+          "200",
+          "300",
+          "400",
+          "500",
+          "700",
+          "800",
+          "900"
+        ],
+        "has_italic": false
+      },
+      "feel": [
+        "exact",
+        "calm",
+        "futuristic"
+      ],
+      "suits": "bilingual products and institutions",
+      "scripts": [
+        "latin",
+        "arabic"
+      ],
+      "single_family": false,
+      "common": false
+    },
+    {
+      "id": "amiri-single",
+      "display": {
+        "family": "Amiri",
+        "category": "Serif",
+        "rank": 178,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "arabic",
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [],
+        "variable": false,
+        "variants": [
+          "400",
+          "400i",
+          "700",
+          "700i"
+        ],
+        "has_italic": true
+      },
+      "text": {
+        "family": "Amiri",
+        "category": "Serif",
+        "rank": 178,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "arabic",
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [],
+        "variable": false,
+        "variants": [
+          "400",
+          "400i",
+          "700",
+          "700i"
+        ],
+        "has_italic": true
+      },
+      "feel": [
+        "literary",
+        "classical",
+        "calm"
+      ],
+      "suits": "long reading, publishing, heritage",
+      "scripts": [
+        "latin",
+        "arabic"
+      ],
+      "single_family": true,
+      "common": false
+    },
+    {
+      "id": "alexandria-single",
+      "display": {
+        "family": "Alexandria",
+        "category": "Sans Serif",
+        "rank": 233,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "arabic",
+          "latin",
+          "latin-ext",
+          "vietnamese"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "100",
+          "200",
+          "300",
+          "400",
+          "500",
+          "600",
+          "700",
+          "800",
+          "900"
+        ],
+        "has_italic": false
+      },
+      "text": {
+        "family": "Alexandria",
+        "category": "Sans Serif",
+        "rank": 233,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "arabic",
+          "latin",
+          "latin-ext",
+          "vietnamese"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "100",
+          "200",
+          "300",
+          "400",
+          "500",
+          "600",
+          "700",
+          "800",
+          "900"
+        ],
+        "has_italic": false
+      },
+      "feel": [
+        "calm",
+        "exact",
+        "civic"
+      ],
+      "suits": "interfaces and services in Arabic and Latin",
+      "scripts": [
+        "latin",
+        "arabic"
+      ],
+      "single_family": true,
+      "common": false
+    },
+    {
+      "id": "arefruqaa-naskh",
+      "display": {
+        "family": "Aref Ruqaa",
+        "category": "Serif",
+        "rank": 614,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "arabic",
+          "latin",
+          "latin-ext"
+        ],
+        "axes": [],
+        "variable": false,
+        "variants": [
+          "400",
+          "700"
+        ],
+        "has_italic": false
+      },
+      "text": {
+        "family": "Noto Naskh Arabic",
+        "category": "Serif",
+        "rank": 188,
+        "common": false,
+        "license_dir": "ofl",
+        "subsets": [
+          "arabic",
+          "latin",
+          "latin-ext",
+          "math",
+          "symbols"
+        ],
+        "axes": [
+          "wght"
+        ],
+        "variable": true,
+        "variants": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "has_italic": false
+      },
+      "feel": [
+        "literary",
+        "classical",
+        "warm"
+      ],
+      "suits": "culture, poetry, heritage",
+      "scripts": [
+        "latin",
+        "arabic"
+      ],
+      "single_family": false,
+      "common": false
+    }
+  ],
+  "annotation": [
+    {
+      "family": "Reenie Beanie",
+      "category": "Handwriting",
+      "rank": 350,
+      "common": false,
+      "license_dir": "ofl",
+      "subsets": [
+        "latin"
+      ],
+      "axes": [],
+      "variable": false,
+      "variants": [
+        "400"
+      ],
+      "has_italic": false
+    },
+    {
+      "family": "Gloria Hallelujah",
+      "category": "Handwriting",
+      "rank": 318,
+      "common": false,
+      "license_dir": "ofl",
+      "subsets": [
+        "latin",
+        "latin-ext"
+      ],
+      "axes": [],
+      "variable": false,
+      "variants": [
+        "400"
+      ],
+      "has_italic": false
+    },
+    {
+      "family": "Kalam",
+      "category": "Handwriting",
+      "rank": 190,
+      "common": false,
+      "license_dir": "ofl",
+      "subsets": [
+        "devanagari",
+        "latin",
+        "latin-ext"
+      ],
+      "axes": [],
+      "variable": false,
+      "variants": [
+        "300",
+        "400",
+        "700"
+      ],
+      "has_italic": false
+    },
+    {
+      "family": "Shadows Into Light",
+      "category": "Handwriting",
+      "rank": 155,
+      "common": false,
+      "license_dir": "ofl",
+      "subsets": [
+        "latin",
+        "latin-ext"
+      ],
+      "axes": [],
+      "variable": false,
+      "variants": [
+        "400"
+      ],
+      "has_italic": false
+    },
+    {
+      "family": "Gochi Hand",
+      "category": "Handwriting",
+      "rank": 459,
+      "common": false,
+      "license_dir": "ofl",
+      "subsets": [
+        "latin"
+      ],
+      "axes": [],
+      "variable": false,
+      "variants": [
+        "400"
+      ],
+      "has_italic": false
+    },
+    {
+      "family": "Covered By Your Grace",
+      "category": "Handwriting",
+      "rank": 573,
+      "common": false,
+      "license_dir": "ofl",
+      "subsets": [
+        "latin",
+        "latin-ext"
+      ],
+      "axes": [],
+      "variable": false,
+      "variants": [
+        "400"
+      ],
+      "has_italic": false
+    },
+    {
+      "family": "Zeyada",
+      "category": "Handwriting",
+      "rank": 104,
+      "common": false,
+      "license_dir": "ofl",
+      "subsets": [
+        "latin",
+        "latin-ext"
+      ],
+      "axes": [],
+      "variable": false,
+      "variants": [
+        "400"
+      ],
+      "has_italic": false
+    }
+  ]
+}

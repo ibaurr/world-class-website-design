@@ -62,6 +62,26 @@ class ReportTests(unittest.TestCase):
         text = GOOD_REPORT.replace("Signature moment:", "Highlight:")
         self.assertEqual(statuses(text)["signature-moment"], "fail")
 
+    def test_expressive_project_is_nudged_to_state_directions_and_the_obvious_default(self):
+        s = statuses(GOOD_REPORT)  # expressive, and says neither
+        self.assertEqual(s["divergence"], "warn")
+        full = GOOD_REPORT.replace(
+            "Signature moment:",
+            "Directions considered: a ruled index, a type-only hero, a stage object.\n"
+            "Obvious default: Fraunces on cream with a peach accent, rejected because the concept is a harbour, not a bakery.\n"
+            "Signature moment:")
+        self.assertEqual(statuses(full)["divergence"], "pass")
+        only_one = GOOD_REPORT.replace("Signature moment:", "Directions considered: three.\nSignature moment:")
+        self.assertEqual(statuses(only_one)["divergence"], "warn")
+
+    def test_divergence_is_a_warning_never_a_failure(self):
+        self.assertNotEqual(statuses(GOOD_REPORT)["divergence"], "fail")
+
+    def test_restrained_or_unstated_projects_are_not_asked_for_directions(self):
+        restrained = GOOD_REPORT.replace("expressive", "restrained")
+        self.assertEqual(statuses(restrained)["divergence"], "pass")
+        self.assertEqual(statuses("I built a page and ran tests at 320px.")["divergence"], "pass")
+
     def test_restrained_project_does_not_need_one(self):
         text = GOOD_REPORT.replace("expressive", "restrained").replace("Signature moment:", "Highlight:")
         self.assertEqual(statuses(text)["signature-moment"], "pass")

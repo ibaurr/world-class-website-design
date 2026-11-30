@@ -108,6 +108,19 @@ def check_report(text: str) -> list[dict]:
                               "Not required for a restrained project." if ambition
                               else "Skipped: ambition level not stated."))
 
+    # 3b. Directions considered and the obvious default (expressive and experimental projects).
+    if needs_moment:
+        has_directions = bool(re.search(r"directions?\s+(considered|dealt)", lower))
+        has_default = "obvious default" in lower
+        missing = [name for name, present in (("directions considered", has_directions), ("the obvious default", has_default)) if not present]
+        results.append(_check("divergence", "warn" if missing else "pass",
+                              f"Does not state {' or '.join(missing)}." if missing
+                              else "States the directions considered and the obvious default."))
+    else:
+        results.append(_check("divergence", "pass",
+                              "Not required for a restrained project." if ambition
+                              else "Skipped: ambition level not stated."))
+
     # 4. Tests actually performed, and what was not.
     has_tests = bool(re.search(
         r"\b(tests?|checks?)\b[^.\n]{0,30}?\b(run|ran|performed|executed)\b|\b(verification|tested|i ran|ran the)\b", lower))

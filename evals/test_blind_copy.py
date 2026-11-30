@@ -199,6 +199,10 @@ class LeakScan(unittest.TestCase):
         self.assertIn(("recipe-notes.txt", 0, "recipe"), by_file)
         self.assertFalse(any(f["file"] == "photo.png" for f in found))
 
+    def test_the_skill_s_own_vocabulary_is_scanned_for(self):
+        for term in ("recipe", "big idea", "signature moment", "diverge", "obvious default"):
+            self.assertIn(term, bc.LEAK_TERMS)
+
     def test_baseline_as_a_css_keyword_is_not_a_leak_but_as_a_word_in_content_is(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

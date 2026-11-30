@@ -18,6 +18,13 @@ Big idea: This site feels like ___ because ___.
 Signature moment: <trigger / change / timing / reduced-motion alternative / mobile alternative / performance budget>
 (Required for expressive and experimental projects. One, or two at most. See [creative ambition](../creative-ambition.md).)
 
+Directions considered (at least three that differ in type, colour, and composition, from `python3 scripts/diverge.py` or by hand; see [diverging from the defaults](../divergence.md)):
+1. <one line>
+2. <one line>
+3. <one line>
+
+Obvious default I would have reached for: <fonts, palette, hero, section sequence>. Rejected or kept, and why: <one sentence, and what replaced it>.
+
 - **Tone and voice:**
 - **Visual concept, in one sentence:**
 - **Where the big idea shows up (at least three of: typography, color, layout, imagery, motion, copy):**

@@ -44,3 +44,5 @@ jobs:
         run: python3 -m unittest evals.test_blind_copy -v
       - name: Browser-test the design tokens
         run: python3 -m unittest scripts.test_templates -v
+      - name: Browser-test every composition skeleton at three widths
+        run: python3 -m unittest scripts.test_composition -v

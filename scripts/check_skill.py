@@ -134,6 +134,20 @@ require("Evals README", read("evals/README.md"), [
 require("Eval rubric (word breaks)", read("evals/rubric.md"), ["words broken mid-word"])
 require("Eval judge prompt (blinding)", read("evals/judge-prompt.md"), ["blind_copy.py"])
 require("README evals", readme, ["evals/README.md"])
+require("SKILL.md (divergence)", skill, ["references/divergence.md", "references/composition.md", "scripts/diverge.py", "obvious answer"])
+require("Divergence", read("references/divergence.md"), [
+    "obvious", "scripts/diverge.py", "scripts/refresh_font_pool.py", "common tier", "does not show how strong",
+    "contrast", "has not yet been measured",
+])
+require("Composition", read("references/composition.md"), [
+    "no two neighbouring sections share a pattern", "tokens.css", "test_composition",
+])
+require("README (divergence)", readme, ["scripts/diverge.py", "references/divergence.md", "refresh_font_pool.py"])
+require("Brief template", read("references/templates/brief.md"), ["Directions considered", "Obvious default"])
+require("Final report template", read("references/templates/final-report.md"), ["Directions considered", "Obvious default"])
+for data_file in ("font-pool.json", "font-pairs-source.json", "composition-patterns.json"):
+    if not (ROOT / "scripts" / "data" / data_file).is_file():
+        errors.append(f"Missing scripts/data/{data_file}")
 
 # Every Python script must at least compile, and the teardown script must keep
 # its optional dependency lazy so this check and CI stay dependency-free.

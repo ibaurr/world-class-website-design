@@ -88,6 +88,8 @@ world-class-website-design/
 │   ├── motion-and-scrolling.md
 │   ├── design-research.md
 │   ├── creative-ambition.md
+│   ├── divergence.md          (break the defaults: method and evidence)
+│   ├── composition.md         (section patterns, browser-tested)
 │   ├── recipes/
 │   │   ├── README.md          (index)
 │   │   ├── <recipe>.md        (eleven recipes)
@@ -108,6 +110,12 @@ world-class-website-design/
 │   ├── test_sync_recipes.py
 │   ├── test_recipes.py
 │   ├── test_templates.py
+│   ├── diverge.py             (deals distinct type, colour, and layout directions)
+│   ├── test_diverge.py
+│   ├── refresh_font_pool.py   (verifies the font pool against Google Fonts)
+│   ├── test_font_pool.py
+│   ├── test_composition.py
+│   ├── data/                  (font pool, pattern list)
 │   └── check_skill.py
 ├── evals/
 │   ├── README.md              (how to run a baseline-versus-skill evaluation)
@@ -133,6 +141,19 @@ python3 scripts/analyze_site.py https://example.com --out teardown/example
 ```
 
 It writes `teardown.md`, `teardown.json`, and scroll-depth screenshots. Add `--reduced-motion` to see the reduced-motion rendering, `--viewport 390x844` for mobile, and `--shots N` to change the screenshot count. The output is evidence for the reference-comparison table; it is not a spec to copy. See [design research](references/design-research.md) for what it can and cannot see.
+
+## Breaking the defaults
+
+Two independent builds of one brief chose the same fonts, the same peach accent, and the same page structure (see the [pilot](evals/pilots/studio-portfolio/README.md)). A model cannot reliably escape its own habits by being told to, so the skill deals directions from outside them:
+
+```bash
+python3 scripts/diverge.py --tone calm,literary --sections list,narrative,facts,cta,footer
+python3 scripts/diverge.py --scripts latin,arabic --has two-sides --seed 7     # a bilingual brief; repeatable
+```
+
+It prints three directions, each a type pairing, a palette, a hero, and a pattern for every section. The type pool is verified against Google Fonts and leaves out the most popular hundred families; the palettes are computed with contrast floors enforced (ink 12:1, muted ink and accent 4.5:1) and avoid the peach and violet hues generated sites default to; the patterns come from [`references/composition.md`](references/composition.md), and none that needs an asset the project lacks is dealt. Read [diverging from the defaults](references/divergence.md) for the method and for what this does and does not guarantee. It has not yet been measured whether it improves results; the [evaluation](evals/README.md) is how to find out.
+
+`python3 scripts/refresh_font_pool.py --check` (needs network) tells you whether the font pool still matches Google Fonts.
 
 ## Recipes
 
@@ -173,7 +194,7 @@ python3 scripts/check_skill.py
 python3 -m unittest discover -s scripts -p "test_*.py"
 ```
 
-The second command runs offline unit tests for the teardown script's analysis and report code; it needs neither a browser nor Playwright. GitHub Actions runs both checks on pull requests and pushes to main. The contract check validates the skill's metadata, reference links, research-table contract, key test cases, and installation documentation. Neither check tests actual rendered websites. For a website produced by the skill, use the browser/functional regression procedure in [testing and QA](references/testing-and-qa.md).
+The second command runs offline unit tests for the teardown script, the direction dealer (including property tests that every palette it produces meets its contrast floors), and the font-pool and pattern data; it needs neither a browser nor Playwright. GitHub Actions runs both checks on pull requests and pushes to main. The contract check validates the skill's metadata, reference links, research-table contract, key test cases, and installation documentation. Neither check tests actual rendered websites. For a website produced by the skill, use the browser/functional regression procedure in [testing and QA](references/testing-and-qa.md).
 
 ## Contributing
 

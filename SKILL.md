@@ -96,6 +96,8 @@ Record a concise creative-direction brief before implementation: audience, prima
 
 Also choose an **ambition level** (restrained, expressive, or experimental), state the **big idea** in one sentence, and, for expressive or experimental projects, specify one **signature moment**. Add all three to the brief and use them to judge the rendered result. Follow [creative ambition](references/creative-ambition.md); ambition never overrides accessibility, performance, or usable content.
 
+**Diverge before you commit.** Write down the obvious answer you would reach for (concept, fonts, palette, hero, section sequence), then deal three directions you did not choose with `python3 scripts/diverge.py`, choose by fit to the concept, and record what you rejected. Builds of the same brief converged on the same fonts, accent, and page structure, so this step is required, not optional. Follow [diverging from the defaults](references/divergence.md).
+
 Avoid defaulting to:
 - Generic SaaS landing-page structures.
 - Unmotivated gradients and glow effects.
@@ -117,6 +119,7 @@ Map the page or site structure before building.
 - Give each section a distinct purpose.
 - Use visual variation without losing coherence.
 - Keep calls to action clear and appropriately placed.
+- Choose a composition for each section from the [composition patterns](references/composition.md); no two neighbouring sections share a pattern, and the page uses at least three.
 - Specify normal, empty, loading, error, success, and form-validation states for key journeys; use actionable, truthful microcopy. See [content design](references/content-design.md).
 - Preserve important existing routes, content, integrations, and user journeys in redesigns.
 
