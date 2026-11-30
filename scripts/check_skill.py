@@ -132,6 +132,10 @@ require("Evals README", read("evals/README.md"), [
     "could not be measured", "answer key", "mid-word",
 ])
 require("Eval rubric (word breaks)", read("evals/rubric.md"), ["words broken mid-word"])
+require("Evals README (convergence)", read("evals/README.md"), ["convergence.py", "similarity between builds", "not a quality score", "cannot separate"])
+require("README (convergence)", readme, ["convergence.py"])
+if not (ROOT / "scripts" / "data" / "popular-fonts.json").is_file():
+    errors.append("Missing scripts/data/popular-fonts.json")
 require("Eval judge prompt (blinding)", read("evals/judge-prompt.md"), ["blind_copy.py"])
 require("README evals", readme, ["evals/README.md"])
 require("SKILL.md (divergence)", skill, ["references/divergence.md", "references/composition.md", "scripts/diverge.py", "obvious answer"])
