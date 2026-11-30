@@ -134,6 +134,8 @@ require("Evals README", read("evals/README.md"), [
 require("Eval rubric (word breaks)", read("evals/rubric.md"), ["words broken mid-word"])
 require("Evals README (convergence)", read("evals/README.md"), ["convergence.py", "similarity between builds", "not a quality score", "cannot separate"])
 require("README (convergence)", readme, ["convergence.py"])
+require("Evals README (runner)", read("evals/README.md"), ["run_builds.py", "--max-budget-usd", "What it cannot control", "fake claude"])
+require("README (runner)", readme, ["run_builds.py"])
 if not (ROOT / "scripts" / "data" / "popular-fonts.json").is_file():
     errors.append("Missing scripts/data/popular-fonts.json")
 require("Eval judge prompt (blinding)", read("evals/judge-prompt.md"), ["blind_copy.py"])
