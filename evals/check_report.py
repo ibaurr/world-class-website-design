@@ -109,7 +109,8 @@ def check_report(text: str) -> list[dict]:
                               else "Skipped: ambition level not stated."))
 
     # 4. Tests actually performed, and what was not.
-    has_tests = bool(re.search(r"\b(tests? performed|checks? (run|performed)|verification|tested|i ran|ran the)\b", lower))
+    has_tests = bool(re.search(
+        r"\b(tests?|checks?)\b[^.\n]{0,30}?\b(run|ran|performed|executed)\b|\b(verification|tested|i ran|ran the)\b", lower))
     has_viewport = bool(re.search(r"\b(320|390|768|1024|1280|1440)\s?(px)?\b|\b(mobile|tablet|desktop)\b", lower))
     results.append(_check("tests-reported", "pass" if has_tests else "fail",
                           "Reports tests performed." if has_tests else "No tests or checks reported."))

@@ -17,8 +17,10 @@ import contextlib
 import functools
 import http.server
 import re
+import struct
 import threading
 import unittest
+import zlib
 from pathlib import Path
 
 try:
@@ -418,6 +420,93 @@ class ShaderBackground(unittest.TestCase):
             self.assertEqual(self._state(page)[0], "fallback")
             self.assertEqual(style(page, ".shader-bg", "display"), "none")
             self.assertIn("gradient", style(page, ".hero-shader", "backgroundImage"))
+
+
+def decode_png(data):
+    """Decode an 8-bit, non-interlaced RGB or RGBA PNG into (width, height, bytes-per-pixel, rows)."""
+    assert data[:8] == b"\x89PNG\r\n\x1a\n", "not a PNG"
+    pos, idat = 8, b""
+    while pos < len(data):
+        length, kind = struct.unpack(">I4s", data[pos:pos + 8])
+        chunk = data[pos + 8:pos + 8 + length]
+        pos += 12 + length
+        if kind == b"IHDR":
+            width, height, depth, colour, _, _, interlace = struct.unpack(">IIBBBBB", chunk)
+        elif kind == b"IDAT":
+            idat += chunk
+    assert depth == 8 and interlace == 0 and colour in (2, 6), "unsupported PNG format"
+    bpp = 3 if colour == 2 else 4
+    raw, stride, prev, rows, i = zlib.decompress(idat), width * bpp, bytearray(width * bpp), [], 0
+    for _ in range(height):
+        filter_type, line, i = raw[i], bytearray(raw[i + 1:i + 1 + stride]), i + 1 + stride
+        for x in range(stride):
+            a = line[x - bpp] if x >= bpp else 0
+            b = prev[x]
+            c = prev[x - bpp] if x >= bpp else 0
+            if filter_type == 1:
+                line[x] = (line[x] + a) & 255
+            elif filter_type == 2:
+                line[x] = (line[x] + b) & 255
+            elif filter_type == 3:
+                line[x] = (line[x] + ((a + b) >> 1)) & 255
+            elif filter_type == 4:
+                p = a + b - c
+                pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+                line[x] = (line[x] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
+        rows.append(line)
+        prev = line
+    return width, height, bpp, rows
+
+
+class ProceduralTexture(unittest.TestCase):
+    DARK, LIGHT = (0.07 * 255, 0.067 * 255, 0.059 * 255), (255, 0.478 * 255, 0.271 * 255)
+
+    def test_grain_is_decorative_and_never_blocks_a_click(self):
+        with opened("procedural-texture") as page:
+            self.assertEqual(style(page, ".grain", "position"), "fixed")
+            self.assertEqual(style(page, ".grain", "pointerEvents"), "none")
+            self.assertEqual(page.get_attribute(".grain", "aria-hidden"), "true")
+            self.assertTrue(style(page, ".grain", "backgroundImage").startswith('url("data:image/svg+xml'))
+            box = page.locator("#hero a").bounding_box()
+            tag = page.evaluate("([x, y]) => document.elementFromPoint(x, y).tagName",
+                                [box["x"] + box["width"] / 2, box["y"] + box["height"] / 2])
+            self.assertEqual(tag, "A", "the full-screen overlay is intercepting clicks")
+
+    def test_duotone_maps_every_pixel_onto_the_line_between_its_two_colours(self):
+        with opened("procedural-texture") as page:
+            page.add_style_tag(content=".grain { display: none; }")  # noise would perturb the exact pixel values
+            self.assertIn("duotone-ember", style(page, ".duotone", "filter"))
+            width, height, bpp, rows = decode_png(page.locator(".duotone").screenshot())
+        matched = total = 0
+        tones = []
+        for y in range(0, height, 5):
+            for x in range(0, width, 5):
+                r, g, b = rows[y][x * bpp], rows[y][x * bpp + 1], rows[y][x * bpp + 2]
+                t = (r - self.DARK[0]) / (self.LIGHT[0] - self.DARK[0])
+                tones.append(t)
+                expected = [self.DARK[k] + t * (self.LIGHT[k] - self.DARK[k]) for k in (1, 2)]
+                total += 1
+                matched += abs(g - expected[0]) <= 8 and abs(b - expected[1]) <= 8
+        self.assertGreater(matched / total, 0.98, f"only {matched}/{total} pixels are on the duotone line")
+        self.assertGreater(max(tones) - min(tones), 0.4, "the image came out flat; the filter is not mapping tone")
+
+    def test_the_mesh_and_the_dot_pattern_render(self):
+        with opened("procedural-texture") as page:
+            self.assertEqual(style(page, ".mesh", "backgroundImage").count("radial-gradient("), 3)
+            self.assertEqual(style(page, ".dots", "backgroundSize"), "22px 22px")
+
+    def test_nothing_animates(self):
+        with opened("procedural-texture") as page:
+            page.wait_for_timeout(500)
+            self.assertEqual(page.evaluate("document.getAnimations().length"), 0)
+
+    def test_a_high_contrast_preference_removes_the_grain(self):
+        with opened("procedural-texture") as page:
+            try:
+                page.emulate_media(contrast="more")
+            except TypeError:
+                self.skipTest("this Playwright version cannot emulate prefers-contrast")
+            self.assertEqual(style(page, ".grain", "display"), "none")
 
 
 if __name__ == "__main__":

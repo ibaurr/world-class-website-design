@@ -16,12 +16,12 @@
 
 /* The shared image morphs between its two positions. */
 ::view-transition-group(hero) {
-  animation-duration: 0.6s;
+  animation-duration: var(--dur-settle, 0.6s);
   animation-timing-function: var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 /* Everything else crossfades quickly. */
 ::view-transition-old(root),
-::view-transition-new(root) { animation-duration: 0.3s; }
+::view-transition-new(root) { animation-duration: var(--dur-ui, 0.3s); }
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),

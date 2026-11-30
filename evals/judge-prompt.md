@@ -8,7 +8,7 @@ Use this to have a model score one generated website against [the rubric](rubric
 2. The screenshots from `check_site.py`: `screens/320.png`, `screens/768.png`, `screens/1440.png`, and `screens/frame-0.png` to `frame-4.png` (viewport frames at five scroll depths).
 3. `site-check.json` from `check_site.py`.
 4. The site's source files, so motion and structure can be inspected.
-5. The agent's final report, for integrity checks only.
+5. Optionally, the agent's final report, for false-test-claim checks only. **Leave it out if it would reveal the condition**: a with-skill report is recognisable by its reference table and creative-direction lines. In that case the judge scores without it, and someone who knows the condition compares the report with `site-check.json` to count false test claims separately.
 
 ## Prompt
 

@@ -53,8 +53,8 @@ Styles:
 .js [data-split] .word-inner {
   display: inline-block;
   transform: translateY(110%);
-  transition: transform var(--dur, 0.9s) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
-  transition-delay: calc(var(--i) * 60ms);
+  transition: transform var(--dur-reveal, 0.9s) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+  transition-delay: calc(var(--i) * var(--stagger, 60ms));
 }
 .js [data-split].is-visible .word-inner { transform: none; }
 
@@ -123,4 +123,4 @@ Animates `transform` only. The split runs once per heading, so keep it to headin
 - **Accessibility:** the visible words are `aria-hidden` and the real text sits in a visually hidden span. Do not put `aria-label` on a plain `p` or `span` instead; it is not reliably announced there.
 - **Clipped descenders:** the mask uses `overflow: hidden`, which cuts off `g`, `y`, and `p` tails. The padding and negative margin on `.word` prevent it; keep them if you restyle.
 - **Hiding without JavaScript:** every hiding rule is under `.js`. Do not move the initial transform to the base rule.
-- **Stagger totals:** delay is `index * 60ms`. A long heading can take a second to finish, which feels slow. Cap the delay or split fewer elements.
+- **Stagger totals:** delay is `index * var(--stagger)` (60ms by default). A long heading can take a second to finish, which feels slow. Cap the delay or split fewer elements.

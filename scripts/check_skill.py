@@ -49,6 +49,13 @@ require("SKILL.md", skill, [
     "references/accessibility.md", "references/content-design.md",
     "references/testing-and-qa.md", "references/creative-ambition.md",
     "ambition level", "big idea", "signature moment", "scripts/analyze_site.py",
+    "evals/check_site.py", "could not be measured",
+    "references/art-direction.md", "references/templates/brief.md",
+    "references/templates/final-report.md", "references/templates/tokens.css",
+])
+require("Art direction", read("references/art-direction.md"), [
+    "SIL Open Font License", "letter-spacing", "recipes/procedural-texture.md", "Fontshare",
+    "placeholder", "I did not verify",
 ])
 require("Design research", research, [
     "| Reference", "| Observed", "| Adapted", "| Why",
@@ -73,6 +80,7 @@ require("Content design", content, [
 require("Testing", testing, [
     "320px", "768px", "1440px", "python3 scripts/check_skill.py",
     "manual", "documentation contract test",
+    "evals/check_site.py", "could not be measured", "heuristics", "does **not** test whether forms work",
 ])
 require("README", readme, [
     ".claude/skills/world-class-website-design",

@@ -8,7 +8,9 @@ It gives compatible coding agents a repeatable process for understanding a proje
 
 - Design research with a **reference-comparison table** recording observations, adaptations, and rationale.
 - Brand-aware creative direction and an explicit design brief, with an ambition level, a one-sentence big idea, and a specified signature moment.
-- A [recipe library](references/recipes/README.md) of ten browser-tested interaction techniques (split-text and image reveals, magnetic buttons, marquees, scroll-driven CSS, pinned sequences, view transitions, preloaders, horizontal scroll, shader backgrounds), each with reduced-motion, mobile, and failure-mode handling.
+- A [recipe library](references/recipes/README.md) of eleven browser-tested interaction and texture techniques (split-text and image reveals, magnetic buttons, marquees, scroll-driven CSS, pinned sequences, view transitions, preloaders, horizontal scroll, shader backgrounds, procedural textures), each with reduced-motion, mobile, and failure-mode handling.
+- [Art direction](references/art-direction.md): typeface starting points with verified licenses (including Arabic), type-led treatments, and building a visual language without photography.
+- Ready-made [templates](references/templates/): a creative-brief template, a final-report template that matches the report contract, and a `tokens.css` starter (fluid type, spacing, color roles with dark mode, motion tokens).
 - A site teardown script that measures real reference sites (type scale, colors, spacing, motion timing, libraries, screenshots) so research rests on evidence.
 - Typography: font loading, variable type scales, line length, multilingual scripts, and RTL layouts.
 - Accessibility: keyboard, visible focus, contrast, forms, screen-reader behavior, reflow, and reduced motion.
@@ -88,8 +90,13 @@ world-class-website-design/
 │   ├── creative-ambition.md
 │   ├── recipes/
 │   │   ├── README.md          (index)
-│   │   ├── <recipe>.md        (ten recipes)
+│   │   ├── <recipe>.md        (eleven recipes)
 │   │   └── demos/             (runnable pages the recipes are generated from)
+│   ├── templates/
+│   │   ├── tokens.css
+│   │   ├── brief.md
+│   │   └── final-report.md
+│   ├── art-direction.md
 │   ├── typography.md
 │   ├── accessibility.md
 │   ├── content-design.md
@@ -100,6 +107,7 @@ world-class-website-design/
 │   ├── sync_recipes.py
 │   ├── test_sync_recipes.py
 │   ├── test_recipes.py
+│   ├── test_templates.py
 │   └── check_skill.py
 ├── evals/
 │   ├── README.md              (how to run a baseline-versus-skill evaluation)
@@ -153,7 +161,7 @@ python3 evals/check_site.py path/to/site --out evals/out/my-run     # needs Play
 python3 evals/aggregate.py evals/results
 ```
 
-The tooling is built and tested. The comparison itself has not been run yet, so there is no measured evidence that the skill improves results.
+The tooling is built and tested. One single-run pilot has been done (see [`evals/pilots/studio-portfolio`](evals/pilots/studio-portfolio/README.md)), but it is a test of the process, not evidence: there is still no measured evidence that the skill improves results.
 
 ## Testing and verification
 

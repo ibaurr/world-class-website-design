@@ -2,7 +2,7 @@
 
 Working implementations of common high-end interaction techniques. Each recipe has the same parts: when to use it, when not to, copy-ready code, the reduced-motion behavior, the mobile and touch behavior, performance notes, and the pitfalls found while testing it.
 
-Use these during [creative direction](../creative-ambition.md) and implementation. Pick a recipe because it serves the project's big idea or signature moment, not because it is in this list. Adapt the timing, easing, and copy to the project's own motion tokens; every recipe reads `--ease-out`, `--ease-in-out`, and `--dur*` custom properties and falls back to a default.
+Use these during [creative direction](../creative-ambition.md) and implementation. Pick a recipe because it serves the project's big idea or signature moment, not because it is in this list. Adapt the timing, easing, and copy to the project's own motion tokens. Every recipe reads the custom properties defined in [`../templates/tokens.css`](../templates/tokens.css) (`--ease-out`, `--ease-in-out`, `--dur-ui`, `--dur-settle`, `--dur-reveal`, `--dur-scene`, `--stagger`) and falls back to a default when the project has not defined them.
 
 ## Index
 
@@ -18,6 +18,7 @@ Use these during [creative direction](../creative-ambition.md) and implementatio
 | [Preloader and intro](preloader-intro.md) | Short first-visit counter and curtain | None | No intro |
 | [Horizontal scroll](horizontal-scroll.md) | Vertical scroll moves a card row sideways | None | Native snap scroller |
 | [Shader background](shader-background.md) | Animated WebGL gradient backdrop | None (WebGL) | CSS gradient |
+| [Procedural texture](procedural-texture.md) | Film grain, duotone images, gradient mesh, dot pattern, with no image files | None | Plain surfaces |
 
 ## How these are kept honest
 

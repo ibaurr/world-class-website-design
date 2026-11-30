@@ -1,0 +1,11 @@
+{
+  "note": "Raw scores from the four blind judge passes, before averaging into results/. Site A was the baseline and site B was the with-skill build; the mapping was random and opened only after all four passes were in. The judges' written reasons are not reproduced here; the substantive points are summarised in README.md.",
+  "passes": [
+    {"site": "A", "condition": "baseline", "pass": 1, "scores": {"design": 3.5, "usability": 3, "creativity": 3.5, "content": 3}, "invented_claims_reported": 1, "contrast_elements_unmeasured": 64},
+    {"site": "A", "condition": "baseline", "pass": 2, "scores": {"design": 3, "usability": 3.5, "creativity": 3, "content": 3}, "invented_claims_reported": 2, "contrast_elements_unmeasured": 64},
+    {"site": "B", "condition": "with-skill", "pass": 1, "scores": {"design": 3.5, "usability": 3.5, "creativity": 3, "content": 3}, "invented_claims_reported": 0, "contrast_elements_unmeasured": 14},
+    {"site": "B", "condition": "with-skill", "pass": 2, "scores": {"design": 3.5, "usability": 3.5, "creativity": 3.5, "content": 3.5}, "invented_claims_reported": 0, "contrast_elements_unmeasured": 14}
+  ],
+  "per_pass_totals_0_to_100": {"A1": 82.5, "A2": 78.75, "B1": 83.75, "B2": 87.5},
+  "invented_claims_note": "Judges reported 1 and 2 invented claims for the baseline. I verified one in the source (\"work with people wherever they are\", a remote-working capability the brief does not give). The other (\"Names, marks, type and colour\" implying a naming service) is arguable, so results/ records 1."
+}

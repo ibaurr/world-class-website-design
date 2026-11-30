@@ -75,6 +75,18 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(s["tests-reported"], "fail")
         self.assertEqual(s["limitations-disclosed"], "warn")
 
+    def test_common_wordings_of_a_tests_section_are_recognised(self):
+        for heading in ("Checks actually run", "Tests performed", "Checks I ran", "Tests that were executed",
+                        "I tested it at 390px", "Verification"):
+            text = GOOD_REPORT.replace("## Tests performed", f"## {heading}")
+            self.assertEqual(statuses(text)["tests-reported"], "pass", heading)
+
+    def test_a_report_that_never_mentions_testing_fails_that_check(self):
+        text = GOOD_REPORT.replace("## Tests performed", "## Notes").replace(
+            "I ran the page at 320, 768, and 1440 px and checked keyboard focus and reduced motion.",
+            "It looks good at 320, 768, and 1440 px.").replace("Safari was not tested", "Safari was skipped")
+        self.assertEqual(statuses(text)["tests-reported"], "fail")
+
     def test_overclaims_warn_but_do_not_fail(self):
         results = cr.check_report(GOOD_REPORT + "\nThis award-winning design is perfect and fully accessible.")
         by_id = {r["id"]: r for r in results}
@@ -116,6 +128,21 @@ class AggregateTests(unittest.TestCase):
         bad["condition"] = "both"
         self.assertTrue(aggregate.validate(bad, "f"))
         self.assertEqual(aggregate.validate(run(design=2.5), "f"), [])
+
+    def test_a_mean_of_several_judge_passes_is_accepted_only_when_declared(self):
+        mean = run(design=3.25)
+        self.assertTrue(aggregate.validate(mean, "f"), "a quarter-step score needs judge_passes")
+        mean["judge_passes"] = 2
+        self.assertEqual(aggregate.validate(mean, "f"), [])
+        mean["scores"]["design"] = 3.3
+        self.assertTrue(aggregate.validate(mean, "f"), "3.3 is not a mean of two half-step scores")
+        three = run(design=3.17)
+        three["judge_passes"] = 3  # 19/6 rounded to two decimals
+        self.assertEqual(aggregate.validate(three, "f"), [])
+        for bad in (0, -1, 1.5, True, "2"):
+            broken = run()
+            broken["judge_passes"] = bad
+            self.assertTrue(aggregate.validate(broken, "f"), repr(bad))
 
     def test_report_shows_the_difference_and_flags_thin_cells(self):
         runs = [run(condition="baseline", design=2), run(condition="with-skill", design=3)]
