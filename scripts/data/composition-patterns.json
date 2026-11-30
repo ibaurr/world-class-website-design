@@ -1,0 +1,254 @@
+{
+  "_note": "Pattern ids must match the headings in references/composition.md (enforced by scripts/test_composition.py). 'suits' lists the content kinds a section pattern fits. 'needs' lists things the project must really have; scripts/diverge.py leaves a pattern out when the project says it lacks one, so no pattern forces invented content.",
+  "content_kinds": [
+    "list",
+    "gallery",
+    "narrative",
+    "steps",
+    "facts",
+    "features",
+    "compare",
+    "cta",
+    "form",
+    "footer",
+    "statement"
+  ],
+  "needs_vocabulary": [
+    "object",
+    "images",
+    "notes",
+    "two-sides"
+  ],
+  "patterns": [
+    {
+      "id": "type-hero",
+      "name": "Type hero",
+      "kind": "hero",
+      "suits": [],
+      "needs": [],
+      "density": "low",
+      "summary": "The headline is the hero; everything else is small."
+    },
+    {
+      "id": "split-hero",
+      "name": "Split hero",
+      "kind": "hero",
+      "suits": [],
+      "needs": [
+        "object"
+      ],
+      "density": "medium",
+      "summary": "Text beside one strong object."
+    },
+    {
+      "id": "index-hero",
+      "name": "Index hero",
+      "kind": "hero",
+      "suits": [],
+      "needs": [],
+      "density": "high",
+      "summary": "The list of work is the hero."
+    },
+    {
+      "id": "statement-hero",
+      "name": "Statement hero",
+      "kind": "hero",
+      "suits": [],
+      "needs": [],
+      "density": "low",
+      "summary": "One sentence, lots of space, one action."
+    },
+    {
+      "id": "stage-hero",
+      "name": "Stage hero",
+      "kind": "hero",
+      "suits": [],
+      "needs": [
+        "object"
+      ],
+      "density": "low",
+      "summary": "A single object on an open field, with small type in the corners."
+    },
+    {
+      "id": "index-list",
+      "name": "Index list",
+      "kind": "section",
+      "suits": [
+        "list",
+        "steps"
+      ],
+      "needs": [],
+      "density": "high",
+      "summary": "Rows with title, line, and year, like a table of contents."
+    },
+    {
+      "id": "split-sticky",
+      "name": "Split sticky",
+      "kind": "section",
+      "suits": [
+        "narrative",
+        "steps",
+        "features"
+      ],
+      "needs": [],
+      "density": "medium",
+      "summary": "A heading stays in view while longer content scrolls beside it."
+    },
+    {
+      "id": "offset-gallery",
+      "name": "Offset gallery",
+      "kind": "section",
+      "suits": [
+        "gallery"
+      ],
+      "needs": [
+        "images"
+      ],
+      "density": "medium",
+      "summary": "Items of different sizes on a loose, asymmetric grid."
+    },
+    {
+      "id": "ruled-columns",
+      "name": "Ruled columns",
+      "kind": "section",
+      "suits": [
+        "features",
+        "narrative",
+        "compare",
+        "facts"
+      ],
+      "needs": [],
+      "density": "medium",
+      "summary": "Parallel points separated by hairlines, with no cards."
+    },
+    {
+      "id": "big-numbers",
+      "name": "Big numbers",
+      "kind": "section",
+      "suits": [
+        "facts"
+      ],
+      "needs": [],
+      "density": "low",
+      "summary": "Large real figures with short labels."
+    },
+    {
+      "id": "timeline-rail",
+      "name": "Timeline rail",
+      "kind": "section",
+      "suits": [
+        "steps"
+      ],
+      "needs": [],
+      "density": "medium",
+      "summary": "Dated entries along a vertical line."
+    },
+    {
+      "id": "marginalia",
+      "name": "Marginalia",
+      "kind": "section",
+      "suits": [
+        "narrative"
+      ],
+      "needs": [
+        "notes"
+      ],
+      "density": "medium",
+      "summary": "A reading column with notes set in the margin."
+    },
+    {
+      "id": "band",
+      "name": "Band",
+      "kind": "section",
+      "suits": [
+        "cta",
+        "statement"
+      ],
+      "needs": [],
+      "density": "low",
+      "summary": "An edge-to-edge strip with one line and at most one link."
+    },
+    {
+      "id": "two-voice",
+      "name": "Two voice",
+      "kind": "section",
+      "suits": [
+        "compare",
+        "narrative"
+      ],
+      "needs": [
+        "two-sides"
+      ],
+      "density": "medium",
+      "summary": "Two parallel columns: two languages, or two viewpoints."
+    },
+    {
+      "id": "sentence-form",
+      "name": "Sentence form",
+      "kind": "section",
+      "suits": [
+        "form"
+      ],
+      "needs": [],
+      "density": "medium",
+      "summary": "A short form written as a sentence to complete."
+    },
+    {
+      "id": "specimen-grid",
+      "name": "Specimen grid",
+      "kind": "section",
+      "suits": [
+        "list",
+        "gallery"
+      ],
+      "needs": [],
+      "density": "high",
+      "summary": "A dense grid of small equal cells separated by hairlines."
+    },
+    {
+      "id": "finale-footer",
+      "name": "Finale footer",
+      "kind": "section",
+      "suits": [
+        "footer"
+      ],
+      "needs": [],
+      "density": "low",
+      "summary": "A large wordmark and a short set of links to end the page."
+    },
+    {
+      "id": "ruled-form",
+      "name": "Ruled form",
+      "kind": "section",
+      "suits": [
+        "form"
+      ],
+      "needs": [],
+      "density": "medium",
+      "summary": "A plain form with labels above underlined fields."
+    },
+    {
+      "id": "pull-statement",
+      "name": "Pull statement",
+      "kind": "section",
+      "suits": [
+        "statement",
+        "cta"
+      ],
+      "needs": [],
+      "density": "low",
+      "summary": "One sentence pulled out of the flow, set large and offset."
+    },
+    {
+      "id": "quiet-footer",
+      "name": "Quiet footer",
+      "kind": "section",
+      "suits": [
+        "footer"
+      ],
+      "needs": [],
+      "density": "low",
+      "summary": "A plain footer: name, a few links, and the fine print."
+    }
+  ]
+}
