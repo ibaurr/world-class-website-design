@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- top-of-file comment: the big idea is a lighthouse -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comments fixture</title>
+<!--[if IE]><link rel="stylesheet" href="ie.css"><![endif]-->
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* inline style comment: split-text recipe */
+  .inline { color: #123456; } /* trailing comment */
+  .tight { margin: 1px/**/2px; }
+</style>
+</head>
+<body>
+<!-- body comment -->
+<main>
+  <h1 id="title">Hello</h1>
+  <p class="inline u" id="a">Text with <!-- hidden -->visible words and https://example.com//path /* not a comment */ kept.</p>
+  <p id="status">pending</p>
+  <p id="inline-status">pending</p>
+</main>
+<script>
+  // inline script comment mentioning the skill
+  var s = "<!-- not a comment -->"; /* trailing */
+  document.getElementById('inline-status').textContent = s + ' ran';
+</script>
+<script type="application/json" id="data">{"note": "/* kept: not JavaScript */", "u": "http://x//y"}</script>
+<script src="main.js"></script>
+</body>
+</html>

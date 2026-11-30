@@ -1,0 +1,12 @@
+/* big idea: a lighthouse that keeps its distance */
+:root { --c: #0a3d62; } /* trailing */
+body { font: 16px/1.4 Georgia, serif; margin: 0; padding: 16px; }
+h1 { color: var(--c); }
+/* a multi-line
+   comment */
+.inline::after { content: " /* not a comment */"; color: #555; }
+.u {
+  /* indented comment on its own line */
+  background-image: url(data:image/gif;base64,R0lGODlhAQABAIAAAP//////ACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==);
+  background-repeat: no-repeat;
+}

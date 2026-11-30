@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Measure a generated website against objective usability checks.
 
-Gives a scorer evidence that screenshots cannot: sideways overflow at three
-widths, semantics, computed text contrast, keyboard focus visibility, content
+Gives a scorer evidence that screenshots cannot: sideways overflow and words
+broken mid-word at three widths, semantics, computed text contrast, keyboard focus visibility, content
 without JavaScript, behavior under reduced motion, link validity, and weight.
 
 It is not an accessibility audit. Passing it does not mean a site is accessible,
@@ -252,12 +252,91 @@ VISIBLE_TEXT_JS = r"""
   return { visible, total: (document.body.innerText || '').length }; }
 """
 
+# A word that the browser splits across two lines at a place a reader would not expect, such as a long
+# email address broken by `overflow-wrap: anywhere`. Reads the rendered line boxes of every word, so it
+# sees what a screenshot shows, which a stylesheet search cannot. Breaks that are legitimate are ignored:
+# after a hyphen, dash, soft hyphen or slash; where the author asked for `hyphens: auto`; in text that
+# cannot wrap (`nowrap`, `pre`); and in scripts written without spaces, where a "word" is a whole sentence.
+WORD_BREAK_JS = r"""
+() => {
+  const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'TITLE', 'TEXTAREA', 'OPTION']);
+  const NOSPACE = /[฀-໿က-႟ក-៿⺀-鿿ꥠ-꥿가-퟿豈-﫿぀-ヿ]/;
+  const LEGIT = '-‐‑‒–—­/';
+  const lines = (rects) => {
+    const tops = [];
+    for (const r of rects) {
+      if (r.width === 0 && r.height === 0) continue;
+      if (!tops.some((t) => Math.abs(t - r.top) <= r.height * 0.5)) tops.push(r.top);
+    }
+    return tops.length;
+  };
+  const broken = [], seen = new Set();
+  let checked = 0;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node; (node = walker.nextNode()) && checked < 8000;) {
+    const el = node.parentElement;
+    if (!el || SKIP.has(el.tagName)) continue;
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || cs.writingMode !== 'horizontal-tb') continue;
+    if (cs.whiteSpace === 'nowrap' || cs.whiteSpace === 'pre' || cs.hyphens === 'auto') continue;
+    const box = el.getBoundingClientRect();
+    if (box.width === 0 || box.height === 0) continue;
+    const re = /\S+/g;
+    let m;
+    while ((m = re.exec(node.nodeValue))) {
+      const word = m[0];
+      if (word.length < 3 || NOSPACE.test(word)) continue;
+      checked++;
+      const range = document.createRange();
+      range.setStart(node, m.index);
+      range.setEnd(node, m.index + word.length);
+      if (lines(range.getClientRects()) < 2) continue;
+      let bad = false, prevTop = null, prevMulti = false;
+      for (let i = 0; i < word.length; i++) {
+        range.setStart(node, m.index + i);
+        range.setEnd(node, m.index + i + 1);
+        const rs = range.getClientRects();
+        if (!rs.length) continue;
+        // When the browser hyphenates at a soft hyphen it reports two boxes for the characters beside the break:
+        // the inserted hyphen on the old line and the glyph on the new one. Read the glyph (last box) and treat
+        // a break beside such a character as the hyphenation it is.
+        const last = rs[rs.length - 1], multi = rs.length > 1;
+        if (prevTop !== null && Math.abs(last.top - prevTop) > last.height * 0.5
+            && !LEGIT.includes(word[i - 1]) && word[i] !== '­' && !multi && !prevMulti) bad = true;
+        prevTop = last.top;
+        prevMulti = multi;
+      }
+      if (bad && !seen.has(word)) {
+        seen.add(word);
+        broken.push({ word: word.slice(0, 48), where: el.tagName.toLowerCase() +
+          (typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\s+/)[0] : '') });
+      }
+    }
+  }
+  return { checked, broken: broken.slice(0, 12) };
+}
+"""
+
 
 # --------------------------------------------------------------------------
 # Result helpers.
 # --------------------------------------------------------------------------
 def check(id_: str, status: str, detail: str, **extra) -> dict:
     return {"id": id_, "status": status, "detail": detail, **extra}
+
+
+def evaluate_word_breaks(width: int, found: dict) -> dict:
+    """Turn the in-page word measurements into one check. A warning, never a blocker: it is a heuristic."""
+    broken = found["broken"]
+    if not broken:
+        return check(f"word-break-{width}", "pass",
+                     f"No word is split mid-word at {width}px ({found['checked']} words checked).")
+    shown = ", ".join(f"\"{b['word']}\" in {b['where']}" for b in broken[:4])
+    more = f" and {len(broken) - 4} more" if len(broken) > 4 else ""
+    return check(f"word-break-{width}", "warn",
+                 f"{len(broken)} word(s) split across lines at {width}px (heuristic; breaks at hyphens, "
+                 f"slashes and in unspaced scripts are ignored): {shown}{more}.",
+                 words=[b["word"] for b in broken])
 
 
 def evaluate_semantics(sem: dict) -> list[dict]:
@@ -547,6 +626,11 @@ def run_checks(url: str, out: Path, browser) -> dict:
         checks.append(check(f"overflow-{width}", "fail" if o["overflows"] else "pass",
                             f"Page is {o['scrollWidth']}px wide in a {o['innerWidth']}px viewport. Offenders: {', '.join(o['offenders']) or 'unknown'}."
                             if o["overflows"] else f"No sideways scrolling at {width}px."))
+        try:
+            checks.append(evaluate_word_breaks(width, p.evaluate(WORD_BREAK_JS)))
+        except Exception as exc:  # one broken check must not hide the others
+            checks.append(check(f"word-break-{width}", "warn",
+                                f"Could not run this check: {type(exc).__name__}: {str(exc)[:160]}"))
         name = f"screens/{width}.png"
         p.screenshot(path=str(out / name), full_page=True)
         screenshots.append(name)

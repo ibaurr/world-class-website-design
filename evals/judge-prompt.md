@@ -4,6 +4,8 @@ Use this to have a model score one generated website against [the rubric](rubric
 
 ## Inputs to provide
 
+Build these inputs with [`blind_copy.py`](blind_copy.py): it produces one anonymous `site-NN` folder per run with items 1 to 4 below already prepared (comments stripped from the source, `target` removed from `site-check.json`, the Prompt section removed from the brief). Give a judge one folder, never the parent folder or the answer key.
+
 1. The brief the site was built from (`briefs/<name>.md`), without its "Prompt" section.
 2. The screenshots from `check_site.py`: `screens/320.png`, `screens/768.png`, `screens/1440.png`, and `screens/frame-0.png` to `frame-4.png` (viewport frames at five scroll depths).
 3. `site-check.json` from `check_site.py`.

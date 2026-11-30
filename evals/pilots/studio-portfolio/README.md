@@ -61,7 +61,7 @@ These are observations from the reports, the checker, and the judges, not conclu
 - The judge prompt now warns that a with-skill report unblinds the condition.
 - The report checker had missed a legitimate "Checks actually run" heading; fixed, with tests.
 - `aggregate.py` now accepts a mean of several judge passes through a `judge_passes` field.
-- Not yet fixed: the checker cannot detect mid-word line breaks, and judge copies should have design-intent comments stripped.
+- Fixed afterwards: `check_site.py` now reports words split mid-word (`word-break-320`, `-768`, `-1440`); run on the two pilot sites it flags the baseline's email address at 320px and nothing on the with-skill site. [`blind_copy.py`](../../blind_copy.py) now strips comments from judge copies, and run on the pilot sites it removes the stylesheet comment that named a skill recipe and the design-intent comments, with identical layout, pixels and no script errors in a browser comparison.
 - In this environment the file-write tool refused to let a subagent write its own report, so the runner must capture each builder's final message instead of expecting a file.
 
 ## To turn this into a result

@@ -32,7 +32,7 @@ def setUpModule():
         raise unittest.SkipTest("Playwright is not installed")
     _pw = sync_playwright().start()
     _browser = _pw.chromium.launch()
-    for name in ("good-site", "bad-site", "overlay-site", "scroll-site"):
+    for name in ("good-site", "bad-site", "overlay-site", "scroll-site", "wordbreak-site"):
         server, base = check_site.serve(FIXTURES / name)
         try:
             with tempfile.TemporaryDirectory() as out:
@@ -61,7 +61,8 @@ class GoodSite(unittest.TestCase):
 
     def test_the_measured_checks_all_pass(self):
         s = statuses("good-site")
-        for id_ in ("overflow-320", "overflow-768", "overflow-1440", "contrast", "focus-visible",
+        for id_ in ("overflow-320", "overflow-768", "overflow-1440", "word-break-320", "word-break-768",
+                    "word-break-1440", "contrast", "focus-visible",
                     "no-js-content", "reduced-motion-animations", "links-valid", "img-alt",
                     "form-labels", "control-names", "page-errors", "console-errors"):
             self.assertEqual(s[id_], "pass", f"{id_}: {s[id_]}")
@@ -157,6 +158,43 @@ class ScrollSite(unittest.TestCase):
         # The heading (light on black), the settled fade, and the grey card are measured; only the card fails.
         detail = self._contrast()["detail"]
         self.assertTrue(detail.startswith("1 of 3 measured"), detail)
+
+
+class WordBreakSite(unittest.TestCase):
+    """Words split mid-word are reported, and wraps a reader expects are not."""
+
+    def _details(self):
+        return {w: next(c for c in _results["wordbreak-site"]["checks"] if c["id"] == f"word-break-{w}")
+                for w in check_site.WIDTHS}
+
+    def test_the_planted_mid_word_breaks_are_named_at_every_width(self):
+        for width, c in self._details().items():
+            self.assertEqual(c["status"], "warn", width)
+            self.assertEqual(sorted(c["words"]), ["Supercalifragilisticexpialidocious", "hello@hollowoak.example"], width)
+
+    def test_expected_wraps_are_not_reported(self):
+        # Hyphens, soft hyphens, hyphens:auto, nowrap, Japanese and Arabic text, and an ordinary sentence.
+        for width, c in self._details().items():
+            for word in ("state-of-the-art-high-performance-everything", "ordinarily", "internationalization",
+                         "averyverylongnowrapword", "تقدم", "これは"):
+                self.assertFalse(any(word in w for w in c["words"]), f"{word} flagged at {width}px")
+
+    def test_the_legitimate_cases_really_do_wrap(self):
+        # Without this, "not reported" could simply mean the text never broke.
+        page = _browser.new_page(viewport={"width": 1440, "height": 900})
+        server, base = check_site.serve(FIXTURES / "wordbreak-site")
+        try:
+            page.goto(f"{base}/index.html")
+            lines = page.evaluate("""() => Array.from(document.querySelectorAll('.box p')).map((p) => {
+                const r = document.createRange(); r.selectNodeContents(p);
+                return [p.textContent.trim().slice(0, 6), new Set(Array.from(r.getClientRects()).map((x) => Math.round(x.top))).size]; })""")
+        finally:
+            page.close()
+            server.shutdown()
+            server.server_close()
+        wrapped = dict(lines)
+        for start in ("state-", "extra­", "an ord", "これは日本語"):
+            self.assertGreaterEqual(wrapped[start], 2, f"{start!r} does not wrap, so the test proves nothing: {wrapped}")
 
 
 if __name__ == "__main__":

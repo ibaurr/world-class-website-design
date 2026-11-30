@@ -49,7 +49,7 @@ Questions to answer from the screenshots at 1440, 768, and 320:
 Use the [site checker](check_site.py) output as evidence. It measures things a screenshot cannot show.
 
 - Is navigation clear, and do links and controls work?
-- Does it hold up at 320, 768, and 1440 without sideways scrolling or clipped content?
+- Does it hold up at 320, 768, and 1440 without sideways scrolling, clipped content, or words broken mid-word (a long email address or heading split across lines)?
 - Can you use it with a keyboard, with visible focus?
 - Is text contrast sufficient, and are forms labelled?
 - Does content stay readable without JavaScript and with reduced motion on?

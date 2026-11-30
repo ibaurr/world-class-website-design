@@ -128,8 +128,11 @@ require("Eval rubric", read("evals/rubric.md"), [
 ])
 require("Eval judge prompt", read("evals/judge-prompt.md"), ["do not tell the judge", "unverified", "invented_claims"])
 require("Evals README", read("evals/README.md"), [
-    "check_site.py", "check_report.py", "aggregate.py", "at least **3 runs per cell**", "blind", "could not be measured",
+    "check_site.py", "check_report.py", "aggregate.py", "blind_copy.py", "at least **3 runs per cell**", "blind",
+    "could not be measured", "answer key", "mid-word",
 ])
+require("Eval rubric (word breaks)", read("evals/rubric.md"), ["words broken mid-word"])
+require("Eval judge prompt (blinding)", read("evals/judge-prompt.md"), ["blind_copy.py"])
 require("README evals", readme, ["evals/README.md"])
 
 # Every Python script must at least compile, and the teardown script must keep
