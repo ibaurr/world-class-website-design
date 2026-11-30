@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word break fixture</title>
+<style>
+  /* Fixed-width boxes, so the same words break at every viewport width.
+     "Defect" boxes force a mid-word break. "Legit" boxes wrap in ways a reader expects,
+     and must never be reported. */
+  body { margin: 0; padding: 12px; font: 16px/1.4 Georgia, serif; color: #111; background: #fff; }
+  .box { width: 130px; margin: 0 0 12px; padding: 0; border: 1px solid #999; }
+  .defect-anywhere { overflow-wrap: anywhere; }
+  .defect-breakall { word-break: break-all; }
+  .nowrap { white-space: nowrap; }
+  .auto { hyphens: auto; width: 70px; }
+  .wide { width: 280px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Word break fixture</h1>
+
+  <!-- Defects: each word is split mid-word. -->
+  <div class="box defect-anywhere"><a href="mailto:hello@hollowoak.example">hello@hollowoak.example</a></div>
+  <div class="box defect-breakall"><p>Supercalifragilisticexpialidocious</p></div>
+
+  <!-- Legitimate wraps: none of these may be reported. -->
+  <div class="box"><p>state-of-the-art-high-performance-everything</p></div>
+  <div class="box"><p>extra&shy;ordinarily&shy;lengthy&shy;vocabulary</p></div>
+  <div class="box auto"><p>internationalization</p></div>
+  <div class="box"><p>an ordinary sentence that simply wraps between its words</p></div>
+  <div class="box nowrap"><p>averyverylongnowrapword</p></div>
+  <div class="box wide" lang="ja"><p>これは日本語の長い文章であり、単語の間に空白がありませんが、途中で折り返されるのは正常です。</p></div>
+  <div class="box" dir="rtl" lang="ar"><p>تقدم المؤسسة مياه نظيفة وآمنة للأسر في القرى البعيدة</p></div>
+</main>
+</body>
+</html>

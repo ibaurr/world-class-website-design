@@ -190,6 +190,26 @@ def sem_status(**changes):
 
 
 class SiteCheckLogicTests(unittest.TestCase):
+    def test_no_split_words_is_a_pass_that_says_how_many_were_checked(self):
+        c = cs.evaluate_word_breaks(320, {"checked": 214, "broken": []})
+        self.assertEqual((c["id"], c["status"]), ("word-break-320", "pass"))
+        self.assertIn("214 words", c["detail"])
+
+    def test_split_words_warn_and_never_block(self):
+        c = cs.evaluate_word_breaks(320, {"checked": 90, "broken": [{"word": "a@b.example", "where": "a.mail"}]})
+        self.assertEqual(c["status"], "warn")
+        self.assertIn("a@b.example", c["detail"])
+        self.assertIn("a.mail", c["detail"])
+        self.assertEqual(cs.find_blockers([c]), [])
+
+    def test_many_split_words_are_summarised(self):
+        broken = [{"word": f"w{i}", "where": "p"} for i in range(7)]
+        c = cs.evaluate_word_breaks(768, {"checked": 50, "broken": broken})
+        self.assertIn("7 word(s)", c["detail"])
+        self.assertIn("and 3 more", c["detail"])
+        self.assertEqual(len(c["words"]), 7)
+
+
     def test_a_clean_page_has_no_semantic_problems(self):
         self.assertEqual(set(sem_status().values()), {"pass"})
 

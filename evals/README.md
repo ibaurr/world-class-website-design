@@ -10,11 +10,12 @@ One single-run pilot has been done ([`pilots/studio-portfolio`](pilots/studio-po
 | --- | --- |
 | [`briefs/`](briefs/) | Five fixed briefs with the facts the site may use and what it must not invent: SaaS landing, studio portfolio, local business, developer docs, and a bilingual Arabic and English nonprofit. |
 | [`rubric.md`](rubric.md) | Scoring rubric. Weights follow the Awwwards evaluation page (Design 40, Usability 30, Creativity 20, Content 10); the sub-criteria are this repository's own interpretation. |
-| [`check_site.py`](check_site.py) | Measures a generated site: overflow at 320, 768 and 1440, semantics, computed contrast, keyboard focus, content without JavaScript, reduced motion, link validity, weight. Saves screenshots. |
+| [`check_site.py`](check_site.py) | Measures a generated site: overflow and words split mid-word at 320, 768 and 1440, semantics, computed contrast, keyboard focus, content without JavaScript, reduced motion, link validity, weight. Saves screenshots. |
 | [`check_report.py`](check_report.py) | Checks the agent's final report for the skill's required parts and for overclaiming. |
 | [`judge-prompt.md`](judge-prompt.md) | Instructions for a model or human judge. |
+| [`blind_copy.py`](blind_copy.py) | Builds the blinded copies a judge sees: anonymous shuffled folders, comments stripped from the source, `target` removed from `site-check.json`, the brief's Prompt section removed, a leak scan, and the answer key kept outside the judged folder. |
 | [`aggregate.py`](aggregate.py) | Combines scored runs into a baseline-versus-skill table. |
-| [`fixtures/`](fixtures/) | Four small sites used to test the checker: one clean, one broken in every way it detects, and two for the hard contrast cases. |
+| [`fixtures/`](fixtures/) | Small sites used to test the tooling: one clean, one broken in every way the checker detects, two for the hard contrast cases, one for words split mid-word, and one full of tricky comments for the stripper. |
 
 ## How to run an evaluation
 
@@ -32,7 +33,13 @@ One single-run pilot has been done ([`pilots/studio-portfolio`](pilots/studio-po
    python3 evals/check_report.py runs/saas-landing/baseline-1/report.md
    ```
    A site that needs a CDN (for a library) needs network access during the check.
-5. **Score it, blind.** Give the judge the screenshots, `site-check.json`, the source, and the brief, with the condition hidden and the run order shuffled. Remove the `target` path from `site-check.json` (it names the condition), and strip or redact source comments that reveal the process, such as a mention of one of the skill's recipes or a stated big idea. The pilot showed that these leak. Use [`judge-prompt.md`](judge-prompt.md). Score each site at least twice with a model judge, or use a human for the final numbers.
+5. **Score it, blind.** List every run in a manifest and build the judge's copies with [`blind_copy.py`](blind_copy.py):
+   ```bash
+   python3 evals/blind_copy.py manifest.json --out judging/
+   ```
+   Each run becomes an anonymous `judging/site-NN/` folder holding the brief, the rubric, the screenshots, `site-check.json`, and the source. The script strips every comment from the HTML, CSS and JavaScript, removes `target` from `site-check.json`, drops the brief's Prompt section, and scans the copy for words that give the process away (for example "recipe" or "big idea"). Read its leak report: a hit on real page copy is fine, a hit that describes how the site was built is not. The answer key is written beside the output folder, never inside it; keep it from the judges until they have reported. Run `check_site.py` on the **original** site, as in step 4, so the screenshots are of what was built.
+   Give each judge one `site-NN` folder and [`judge-prompt.md`](judge-prompt.md). Score each site at least twice with a model judge, or use a human for the final numbers.
+   Stripping comments does not change what a site does or how it is laid out; it is tested against real browser renders. One narrow exception: a comment inside running text (`word <!-- x -->word`) splits a text node, and removing it can shift glyphs by a subpixel. Layout is identical, and the judge's screenshots come from the original anyway.
 6. **Record each score** as one JSON file under `evals/results/<brief>/`:
    ```json
    {
