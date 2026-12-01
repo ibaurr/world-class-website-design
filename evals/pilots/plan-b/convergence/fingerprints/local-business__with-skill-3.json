@@ -1,0 +1,221 @@
+{
+  "brief": "local-business",
+  "condition": "with-skill",
+  "run": 3,
+  "fingerprint": {
+    "title": "Salt & Ember Bakehouse \u00b7 Slow dough, hot oven \u00b7 14 Mill Lane, Harbourtown",
+    "viewport": [
+      1440,
+      900
+    ],
+    "display": "Young Serif",
+    "display_tier": "other",
+    "text": "Atkinson Hyperlegible",
+    "text_tier": "other",
+    "families": [
+      [
+        "Atkinson Hyperlegible",
+        1366
+      ],
+      [
+        "Young Serif",
+        109
+      ]
+    ],
+    "ground": {
+      "hex": "#f6f1e7",
+      "lightness": 0.959,
+      "chroma": 0.014,
+      "hue": 84.6,
+      "mode": "light"
+    },
+    "accent": {
+      "hex": "#a8321a",
+      "lightness": 0.492,
+      "chroma": 0.158,
+      "hue": 33.3,
+      "default_band": "peach, terracotta, and orange"
+    },
+    "sequence": [
+      "hero:stack",
+      "section:index",
+      "section:grid3",
+      "section:split-sticky",
+      "section:grid2",
+      "footer:stack"
+    ],
+    "section_count": 6
+  },
+  "raw": {
+    "title": "Salt & Ember Bakehouse \u00b7 Slow dough, hot oven \u00b7 14 Mill Lane, Harbourtown",
+    "viewport": [
+      1440,
+      900
+    ],
+    "docHeight": 4199,
+    "display": "Young Serif",
+    "displaySize": 104,
+    "text": "Atkinson Hyperlegible",
+    "families": [
+      [
+        "Atkinson Hyperlegible",
+        1366
+      ],
+      [
+        "Young Serif",
+        109
+      ]
+    ],
+    "colors": [
+      [
+        "#f6f1e7",
+        12208951.296000004
+      ],
+      [
+        "#fffdf8",
+        1728318.5
+      ],
+      [
+        "#17313b",
+        1681402.5
+      ],
+      [
+        "#1f2a30",
+        333358.473
+      ],
+      [
+        "#ffffff",
+        257262.14128125
+      ],
+      [
+        "#a8321a",
+        106701.37174999999
+      ],
+      [
+        "#4f5b63",
+        70644.86399999999
+      ],
+      [
+        "#f0b04a",
+        36534.234375
+      ],
+      [
+        "#c5d0d3",
+        15475.2
+      ],
+      [
+        "#7d7869",
+        6263.6875
+      ],
+      [
+        "#cfc6b4",
+        2600.578125
+      ]
+    ],
+    "canvas": "#f6f1e7",
+    "sections": [
+      {
+        "tag": "section",
+        "top": 88,
+        "px": 953,
+        "height": 1.06,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 104,
+        "chars": 277,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": true
+      },
+      {
+        "tag": "section",
+        "top": 1041,
+        "px": 708,
+        "height": 0.79,
+        "cols": 5,
+        "repeat": 7,
+        "perRow": 1,
+        "rowPx": 69,
+        "stickySide": false,
+        "band": true,
+        "maxFont": 44.8,
+        "chars": 227,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 1749,
+        "px": 700,
+        "height": 0.78,
+        "cols": 3,
+        "repeat": 3,
+        "perRow": 3,
+        "rowPx": 236,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 44.8,
+        "chars": 275,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 2449,
+        "px": 1161,
+        "height": 1.29,
+        "cols": 2,
+        "repeat": 5,
+        "perRow": 1,
+        "rowPx": 152,
+        "stickySide": true,
+        "band": false,
+        "maxFont": 44.8,
+        "chars": 471,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 3609,
+        "px": 460,
+        "height": 0.51,
+        "cols": 2,
+        "repeat": 3,
+        "perRow": 2,
+        "rowPx": 65,
+        "stickySide": false,
+        "band": true,
+        "maxFont": 44.8,
+        "chars": 83,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "footer",
+        "top": 4069,
+        "px": 130,
+        "height": 0.14,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 20,
+        "chars": 89,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      }
+    ]
+  }
+}

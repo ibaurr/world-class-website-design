@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salt &amp; Ember Bakehouse | 14 Mill Lane, Harbourtown</title>
+<meta name="description" content="Salt &amp; Ember Bakehouse: a neighbourhood bakery with a small seated cafe at 14 Mill Lane, Harbourtown. Opening hours, menu and pre-orders.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="#top">Salt &amp; Ember</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#hours">Hours</a></li>
+      <li><a href="#find-us">Find us</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#preorder">Pre-order</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="h-hero">
+    <p class="eyebrow">Neighbourhood bakery &amp; small cafe</p>
+    <h1 id="h-hero">Salt &amp; Ember Bakehouse</h1>
+    <p class="tagline">Slow dough, hot oven.</p>
+    <p class="quick"><strong>14 Mill Lane, Harbourtown</strong><br>Tuesday to Friday 7:30 to 16:00 &middot; Closed Monday</p>
+    <div class="actions">
+      <a class="btn" href="#preorder">Pre-order for pick-up</a>
+      <a class="btn btn-alt" href="tel:5550142">Call 555 0142</a>
+    </div>
+  </section>
+
+  <section id="hours" aria-labelledby="h-hours">
+    <h2 id="h-hours">Opening hours</h2>
+    <table class="hours">
+      <caption class="sr">Weekly opening hours</caption>
+      <thead><tr><th scope="col">Day</th><th scope="col">Open</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Monday</th><td>Closed</td></tr>
+        <tr><th scope="row">Tuesday to Friday</th><td>7:30 to 16:00</td></tr>
+        <tr><th scope="row">Saturday</th><td>8:00 to 15:00</td></tr>
+        <tr><th scope="row">Sunday</th><td>8:00 to 13:00</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="find-us" aria-labelledby="h-find">
+    <h2 id="h-find">Find us</h2>
+    <address>
+      <p><strong>Salt &amp; Ember Bakehouse</strong><br>14 Mill Lane<br>Harbourtown</p>
+      <ul class="contact">
+        <li><a class="btn btn-alt" href="tel:5550142">Phone: 555 0142</a></li>
+        <li><a class="btn btn-alt" href="mailto:hello@saltandember.example">Email: hello@saltandember.example</a></li>
+      </ul>
+    </address>
+  </section>
+
+  <section id="menu" aria-labelledby="h-menu">
+    <h2 id="h-menu">Menu highlights</h2>
+    <h3>From the oven</h3>
+    <ul class="menu">
+      <li><span class="item"><span class="name">Sourdough loaf</span><span class="desc">24-hour ferment</span></span><span class="price">6.50</span></li>
+      <li><span class="item"><span class="name">Cardamom bun</span></span><span class="price">3.75</span></li>
+      <li><span class="item"><span class="name">Seeded rye</span></span><span class="price">7.00</span></li>
+      <li><span class="item"><span class="name">Salted caramel tart</span></span><span class="price">4.50</span></li>
+    </ul>
+    <h3>To drink</h3>
+    <ul class="menu">
+      <li><span class="item"><span class="name">Filter coffee</span></span><span class="price">3.00</span></li>
+      <li><span class="item"><span class="name">Flat white</span></span><span class="price">3.80</span></li>
+    </ul>
+  </section>
+
+  <section id="preorder" aria-labelledby="h-pre">
+    <h2 id="h-pre">Pre-order for pick-up</h2>
+    <p>Tell us what you'd like and which day you're collecting. We take pre-orders until <strong>18:00 the day before</strong> pick-up. We're closed Mondays.</p>
+
+    <div id="success" class="success" role="status" tabindex="-1" hidden></div>
+    <div id="summary" class="error-summary" role="alert" tabindex="-1" hidden></div>
+
+    <form id="order" novalidate>
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err">
+        <p class="err" id="name-err" hidden></p>
+      </div>
+      <div class="field">
+        <label for="phone">Phone number</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="phone-hint phone-err">
+        <p class="hint" id="phone-hint">So we can reach you about your order.</p>
+        <p class="err" id="phone-err" hidden></p>
+      </div>
+      <div class="field">
+        <label for="date">Pick-up date</label>
+        <input id="date" name="date" type="date" required aria-describedby="date-hint date-err">
+        <p class="hint" id="date-hint">Not a Monday. Order by 18:00 the day before.</p>
+        <p class="err" id="date-err" hidden></p>
+      </div>
+      <div class="field">
+        <label for="items">What would you like?</label>
+        <textarea id="items" name="items" rows="4" required aria-describedby="items-hint items-err"></textarea>
+        <p class="hint" id="items-hint">For example: 2 sourdough loaves, 4 cardamom buns.</p>
+        <p class="err" id="items-err" hidden></p>
+      </div>
+      <div class="field">
+        <label for="note">A note <span class="opt">(optional)</span></label>
+        <textarea id="note" name="note" rows="3"></textarea>
+      </div>
+      <button class="btn" type="submit">Send my pre-order</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Salt &amp; Ember Bakehouse</strong> &middot; 14 Mill Lane, Harbourtown</p>
+  <p><a href="tel:5550142">555 0142</a> &middot; <a href="mailto:hello@saltandember.example">hello@saltandember.example</a></p>
+  <p>Slow dough, hot oven.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -73,4 +73,4 @@ Before writing a new design or implementing a redesign, report a compact table b
 
 For each row, use a working reference URL where available. Avoid vague praise such as "modern" or "clean"; describe observable attributes. Never present guessed interactions as if tested.
 
-**When browsing is unavailable:** State "No external reference verified". Use local screenshots, existing pages, or supplied materials if present, label them as local/brief-supplied, and never fabricate external browsing. If there are no usable references, say so and proceed from the project brief.
+**When browsing is unavailable:** This means no web search tool, no web fetch tool, no browser, and no shell with network access. If any one of them works, browsing is available and the research is required. State "No external reference verified" and which tool was missing. Use local screenshots, existing pages, or supplied materials if present, label them as local/brief-supplied, and never fabricate external browsing. If there are no usable references, say so and proceed from the project brief.

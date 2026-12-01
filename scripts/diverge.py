@@ -221,7 +221,7 @@ def pick_pairs(rng: random.Random, pool: dict, n: int, tones: list[str], scripts
         if not candidates:
             break
         if tones and any(score(p) > 0 for p in candidates):
-            weights = [(score(p) * 4) ** 2 + (0 if score(p) else 1) for p in candidates]  # a match is far likelier; a miss is still possible
+            weights = [1 + 3 * score(p) for p in candidates]  # a match is likelier; a miss stays possible, so a few matches cannot take every deal
         else:
             weights = [1] * len(candidates)
         pick = weighted_choice(rng, candidates, weights)

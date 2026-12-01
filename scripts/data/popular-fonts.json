@@ -29,11 +29,11 @@
    "rank": 6
   },
   {
-   "family": "Noto Sans JP",
+   "family": "Lato",
    "rank": 7
   },
   {
-   "family": "Lato",
+   "family": "Noto Sans JP",
    "rank": 8
   },
   {
@@ -57,119 +57,119 @@
    "rank": 13
   },
   {
-   "family": "Noto Sans",
+   "family": "Nunito",
    "rank": 14
   },
   {
-   "family": "Playfair Display",
+   "family": "Noto Sans",
    "rank": 15
   },
   {
-   "family": "Nunito Sans",
+   "family": "Raleway",
    "rank": 16
   },
   {
-   "family": "Raleway",
+   "family": "Playfair Display",
    "rank": 17
   },
   {
-   "family": "Nunito",
+   "family": "Manrope",
    "rank": 18
   },
   {
-   "family": "Kanit",
+   "family": "Nunito Sans",
    "rank": 19
   },
   {
-   "family": "Manrope",
+   "family": "Roboto Slab",
    "rank": 20
   },
   {
-   "family": "Roboto Slab",
+   "family": "Kanit",
    "rank": 21
   },
   {
-   "family": "Outfit",
+   "family": "Rubik",
    "rank": 22
   },
   {
-   "family": "Rubik",
+   "family": "Plus Jakarta Sans",
    "rank": 23
   },
   {
-   "family": "Plus Jakarta Sans",
+   "family": "Figtree",
    "rank": 24
   },
   {
-   "family": "Figtree",
+   "family": "Ubuntu",
    "rank": 25
   },
   {
-   "family": "Lora",
+   "family": "Archivo",
    "rank": 26
   },
   {
-   "family": "Archivo",
+   "family": "Outfit",
    "rank": 27
   },
   {
-   "family": "Archivo Black",
+   "family": "Lora",
    "rank": 28
   },
   {
-   "family": "Noto Sans KR",
+   "family": "Work Sans",
    "rank": 29
   },
   {
-   "family": "Ubuntu",
+   "family": "Merriweather",
    "rank": 30
   },
   {
-   "family": "Merriweather",
+   "family": "JetBrains Mono",
    "rank": 31
   },
   {
-   "family": "Work Sans",
+   "family": "Noto Sans KR",
    "rank": 32
   },
   {
-   "family": "Bebas Neue",
+   "family": "Archivo Black",
    "rank": 33
   },
   {
-   "family": "JetBrains Mono",
+   "family": "Jost",
    "rank": 34
   },
   {
-   "family": "Jost",
+   "family": "Bebas Neue",
    "rank": 35
   },
   {
-   "family": "Noto Sans TC",
+   "family": "Barlow",
    "rank": 36
   },
   {
-   "family": "Barlow",
+   "family": "Mulish",
    "rank": 37
   },
   {
-   "family": "Prompt",
+   "family": "Noto Sans TC",
    "rank": 38
   },
   {
-   "family": "Mulish",
+   "family": "Quicksand",
    "rank": 39
   },
   {
-   "family": "Saira",
+   "family": "IBM Plex Sans",
    "rank": 40
   },
   {
-   "family": "Black Ops One",
+   "family": "Prompt",
    "rank": 41
   },
   {
-   "family": "IBM Plex Sans",
+   "family": "Saira",
    "rank": 42
   },
   {
@@ -177,143 +177,143 @@
    "rank": 43
   },
   {
-   "family": "Quicksand",
+   "family": "Inconsolata",
    "rank": 44
   },
   {
-   "family": "PT Sans",
+   "family": "Black Ops One",
    "rank": 45
   },
   {
-   "family": "Bricolage Grotesque",
+   "family": "Source Sans 3",
    "rank": 46
   },
   {
-   "family": "Share Tech",
+   "family": "Space Grotesk",
    "rank": 47
   },
   {
-   "family": "Source Sans 3",
+   "family": "Smooch Sans",
    "rank": 48
   },
   {
-   "family": "Smooch Sans",
+   "family": "Bricolage Grotesque",
    "rank": 49
   },
   {
-   "family": "Space Grotesk",
+   "family": "PT Sans",
    "rank": 50
   },
   {
-   "family": "Instrument Serif",
+   "family": "Fraunces",
    "rank": 51
   },
   {
-   "family": "Karla",
+   "family": "IBM Plex Mono",
    "rank": 52
   },
   {
-   "family": "Barlow Condensed",
+   "family": "Fira Sans",
    "rank": 53
   },
   {
-   "family": "Anton",
+   "family": "Karla",
    "rank": 54
   },
   {
-   "family": "Fira Sans",
+   "family": "Share Tech",
    "rank": 55
   },
   {
-   "family": "Titillium Web",
+   "family": "Instrument Serif",
    "rank": 56
   },
   {
-   "family": "Noto Serif",
+   "family": "Libre Baskerville",
    "rank": 57
   },
   {
-   "family": "Heebo",
+   "family": "Noto Sans SC",
    "rank": 58
   },
   {
-   "family": "Libre Baskerville",
+   "family": "Zeyada",
    "rank": 59
   },
   {
-   "family": "PT Serif",
+   "family": "Inter Tight",
    "rank": 60
   },
   {
-   "family": "Fraunces",
+   "family": "Noto Serif",
    "rank": 61
   },
   {
-   "family": "Inter Tight",
+   "family": "PT Serif",
    "rank": 62
   },
   {
-   "family": "IBM Plex Mono",
+   "family": "Barlow Condensed",
    "rank": 63
   },
   {
-   "family": "EB Garamond",
+   "family": "Heebo",
    "rank": 64
   },
   {
-   "family": "Noto Sans SC",
+   "family": "Mukta",
    "rank": 65
   },
   {
-   "family": "Changa One",
+   "family": "EB Garamond",
    "rank": 66
   },
   {
-   "family": "Libre Franklin",
+   "family": "Public Sans",
    "rank": 67
   },
   {
-   "family": "Noto Color Emoji",
+   "family": "Titillium Web",
    "rank": 68
   },
   {
-   "family": "Assistant",
+   "family": "Anton",
    "rank": 69
   },
   {
-   "family": "Cairo",
+   "family": "Libre Franklin",
    "rank": 70
   },
   {
-   "family": "Public Sans",
+   "family": "Changa One",
    "rank": 71
   },
   {
-   "family": "Google Sans Flex",
+   "family": "Noto Color Emoji",
    "rank": 72
   },
   {
-   "family": "Noto Serif JP",
+   "family": "Geist",
    "rank": 73
   },
   {
-   "family": "Josefin Sans",
+   "family": "Dancing Script",
    "rank": 74
   },
   {
-   "family": "Dancing Script",
+   "family": "Josefin Sans",
    "rank": 75
   },
   {
-   "family": "Inconsolata",
+   "family": "Source Code Pro",
    "rank": 76
   },
   {
-   "family": "Geist",
+   "family": "Assistant",
    "rank": 77
   },
   {
-   "family": "Hind Siliguri",
+   "family": "Google Sans Flex",
    "rank": 78
   },
   {
@@ -321,207 +321,207 @@
    "rank": 79
   },
   {
-   "family": "Fjalla One",
+   "family": "Schibsted Grotesk",
    "rank": 80
   },
   {
-   "family": "Source Code Pro",
+   "family": "Caveat",
    "rank": 81
   },
   {
-   "family": "Schibsted Grotesk",
+   "family": "Roboto Flex",
    "rank": 82
   },
   {
-   "family": "Caveat",
+   "family": "Cairo",
    "rank": 83
   },
   {
-   "family": "Lobster Two",
+   "family": "DM Serif Display",
    "rank": 84
   },
   {
-   "family": "Newsreader",
+   "family": "Instrument Sans",
    "rank": 85
   },
   {
-   "family": "Instrument Sans",
+   "family": "Bitter",
    "rank": 86
   },
   {
-   "family": "Urbanist",
+   "family": "Newsreader",
    "rank": 87
   },
   {
-   "family": "Cabin",
+   "family": "Fjalla One",
    "rank": 88
   },
   {
-   "family": "DM Serif Display",
+   "family": "Cabin",
    "rank": 89
   },
   {
-   "family": "Lexend",
+   "family": "Dosis",
    "rank": 90
   },
   {
-   "family": "Bitter",
+   "family": "Noto Serif JP",
    "rank": 91
   },
   {
-   "family": "Alfa Slab One",
+   "family": "Lexend",
    "rank": 92
   },
   {
-   "family": "Fredoka",
+   "family": "Hind Siliguri",
    "rank": 93
   },
   {
-   "family": "Dosis",
+   "family": "Red Hat Display",
    "rank": 94
   },
   {
-   "family": "Roboto Flex",
+   "family": "Spectral",
    "rank": 95
   },
   {
-   "family": "Source Serif 4",
+   "family": "Urbanist",
    "rank": 96
   },
   {
-   "family": "M PLUS Rounded 1c",
+   "family": "Alfa Slab One",
    "rank": 97
   },
   {
-   "family": "Mukta",
+   "family": "Lobster Two",
    "rank": 98
   },
   {
-   "family": "Red Hat Display",
+   "family": "Fredoka",
    "rank": 99
   },
   {
-   "family": "Noto Sans Khmer",
+   "family": "Geist Mono",
    "rank": 100
   },
   {
-   "family": "Cinzel",
+   "family": "Noto Sans Arabic",
    "rank": 101
   },
   {
-   "family": "Nanum Gothic",
+   "family": "Rajdhani",
    "rank": 102
   },
   {
-   "family": "Bodoni Moda",
+   "family": "M PLUS Rounded 1c",
    "rank": 103
   },
   {
-   "family": "Zeyada",
+   "family": "Exo 2",
    "rank": 104
   },
   {
-   "family": "Exo 2",
+   "family": "Bodoni Moda",
    "rank": 105
   },
   {
-   "family": "Rajdhani",
+   "family": "Noto Sans Thai",
    "rank": 106
   },
   {
-   "family": "Noto Sans Telugu",
+   "family": "Onest",
    "rank": 107
   },
   {
-   "family": "Geist Mono",
+   "family": "Overpass",
    "rank": 108
   },
   {
-   "family": "Onest",
+   "family": "Noto Sans Khmer",
    "rank": 109
   },
   {
-   "family": "Ramabhadra",
+   "family": "Source Serif 4",
    "rank": 110
   },
   {
-   "family": "Hind",
+   "family": "Barlow Semi Condensed",
    "rank": 111
   },
   {
-   "family": "Tajawal",
+   "family": "Merriweather Sans",
    "rank": 112
   },
   {
-   "family": "Anek Telugu",
+   "family": "Hind",
    "rank": 113
   },
   {
-   "family": "M PLUS 1p",
+   "family": "Noto Sans Telugu",
    "rank": 114
   },
   {
-   "family": "Barlow Semi Condensed",
+   "family": "Ramabhadra",
    "rank": 115
   },
   {
-   "family": "Pacifico",
+   "family": "Hanken Grotesk",
    "rank": 116
   },
   {
-   "family": "Orbitron",
+   "family": "Nanum Gothic",
    "rank": 117
   },
   {
-   "family": "Hanken Grotesk",
+   "family": "Pacifico",
    "rank": 118
   },
   {
-   "family": "Epilogue",
+   "family": "Crimson Text",
    "rank": 119
   },
   {
-   "family": "Merriweather Sans",
+   "family": "Anek Telugu",
    "rank": 120
   },
   {
-   "family": "Slabo 27px",
+   "family": "Tajawal",
    "rank": 121
   },
   {
-   "family": "Oxygen",
+   "family": "Orbitron",
    "rank": 122
   },
   {
-   "family": "Crimson Text",
+   "family": "Slabo 27px",
    "rank": 123
   },
   {
-   "family": "Noto Sans Arabic",
+   "family": "Cinzel",
    "rank": 124
   },
   {
-   "family": "Overpass",
+   "family": "Lobster",
    "rank": 125
   },
   {
-   "family": "Arvo",
+   "family": "Chakra Petch",
    "rank": 126
   },
   {
-   "family": "Lobster",
+   "family": "Be Vietnam Pro",
    "rank": 127
   },
   {
-   "family": "Zen Kaku Gothic New",
+   "family": "Space Mono",
    "rank": 128
   },
   {
-   "family": "Chakra Petch",
+   "family": "Cormorant",
    "rank": 129
   },
   {
-   "family": "DM Mono",
+   "family": "Noto Sans Devanagari",
    "rank": 130
   },
   {
@@ -529,39 +529,39 @@
    "rank": 131
   },
   {
-   "family": "Be Vietnam Pro",
+   "family": "Comfortaa",
    "rank": 132
   },
   {
-   "family": "Noto Sans Thai",
+   "family": "Oxygen",
    "rank": 133
   },
   {
-   "family": "Bungee",
+   "family": "M PLUS 1p",
    "rank": 134
   },
   {
-   "family": "Cormorant",
+   "family": "Russo One",
    "rank": 135
   },
   {
-   "family": "Space Mono",
+   "family": "Epilogue",
    "rank": 136
   },
   {
-   "family": "Baloo 2",
+   "family": "Questrial",
    "rank": 137
   },
   {
-   "family": "Saira Condensed",
+   "family": "Albert Sans",
    "rank": 138
   },
   {
-   "family": "Roboto Serif",
+   "family": "Maven Pro",
    "rank": 139
   },
   {
-   "family": "Comfortaa",
+   "family": "Abel",
    "rank": 140
   },
   {
@@ -569,39 +569,39 @@
    "rank": 141
   },
   {
-   "family": "League Spartan",
+   "family": "Archivo Narrow",
    "rank": 142
   },
   {
-   "family": "Maven Pro",
+   "family": "DM Mono",
    "rank": 143
   },
   {
-   "family": "Archivo Narrow",
+   "family": "Arvo",
    "rank": 144
   },
   {
-   "family": "Albert Sans",
+   "family": "Faustina",
    "rank": 145
   },
   {
-   "family": "Abel",
+   "family": "Unbounded",
    "rank": 146
   },
   {
-   "family": "Questrial",
+   "family": "Viga",
    "rank": 147
   },
   {
-   "family": "IBM Plex Sans Arabic",
+   "family": "Baloo 2",
    "rank": 148
   },
   {
-   "family": "Unbounded",
+   "family": "Great Vibes",
    "rank": 149
   },
   {
-   "family": "Marcellus",
+   "family": "Asap",
    "rank": 150
   }
  ]

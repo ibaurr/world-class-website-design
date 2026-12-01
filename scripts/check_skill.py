@@ -59,7 +59,7 @@ require("Art direction", read("references/art-direction.md"), [
 ])
 require("Design research", research, [
     "| Reference", "| Observed", "| Adapted", "| Why",
-    "No external reference verified", "scripts/analyze_site.py", "--reduced-motion",
+    "No external reference verified", "scripts/analyze_site.py", "--reduced-motion", "no web search tool",
     "not measured",
 ])
 require("Creative ambition", ambition, [
@@ -136,13 +136,16 @@ require("Evals README (convergence)", read("evals/README.md"), ["convergence.py"
 require("README (convergence)", readme, ["convergence.py"])
 require("Evals README (runner)", read("evals/README.md"), ["run_builds.py", "--max-budget-usd", "What it cannot control", "fake claude"])
 require("README (runner)", readme, ["run_builds.py"])
-require("Evals README (Plan A)", read("evals/README.md"), ["pilots/plan-a/README.md", "test_plan_a"])
+require("Evals README (Plan A)", read("evals/README.md"), ["pilots/plan-a/README.md", "test_plan_a", "pilots/plan-b/README.md", "test_plan_b"])
+if not (ROOT / "evals" / "pilots" / "plan-b" / "README.md").is_file():
+    errors.append("Missing evals/pilots/plan-b/README.md")
 if not (ROOT / "evals" / "pilots" / "plan-a" / "README.md").is_file():
     errors.append("Missing evals/pilots/plan-a/README.md")
 if not (ROOT / "scripts" / "data" / "popular-fonts.json").is_file():
     errors.append("Missing scripts/data/popular-fonts.json")
 require("Eval judge prompt (blinding)", read("evals/judge-prompt.md"), ["blind_copy.py"])
 require("README evals", readme, ["evals/README.md"])
+require("SKILL.md (research)", skill, ["web search or web fetch tool", "not reasons to skip it", "No external reference verified"])
 require("SKILL.md (divergence)", skill, ["references/divergence.md", "references/composition.md", "scripts/diverge.py", "obvious answer"])
 require("Divergence", read("references/divergence.md"), [
     "obvious", "scripts/diverge.py", "scripts/refresh_font_pool.py", "common tier", "does not show how strong",

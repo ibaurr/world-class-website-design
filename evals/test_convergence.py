@@ -384,11 +384,13 @@ PATTERN_TOKENS_1440 = {  # what the classifier says about each composition skele
     "ruled-columns": "section:grid3", "big-numbers": "section:grid3", "timeline-rail": "section:index", "marginalia": "section:split",
     "band": "section:band", "two-voice": "section:split", "sentence-form": "section:stack", "ruled-form": "section:index",
     "pull-statement": "section:stack", "quiet-footer": "footer:multi", "specimen-grid": "section:grid4", "finale-footer": "footer:statement",
+    "long-read": "section:stack", "spec-table": "section:index", "disclosure-list": "section:index",
 }
 # Patterns the classifier cannot tell apart, because they have the same geometry. Writing the groups down keeps the
 # metric honest about how much structural difference it can see.
-INDISTINGUISHABLE = [{"type-hero", "statement-hero"}, {"index-list", "timeline-rail", "ruled-form"}, {"ruled-columns", "big-numbers"},
-                     {"marginalia", "two-voice"}, {"sentence-form", "pull-statement"}]
+INDISTINGUISHABLE = [{"type-hero", "statement-hero"}, {"index-list", "timeline-rail", "ruled-form", "spec-table", "disclosure-list"},
+                     {"ruled-columns", "big-numbers"},
+                     {"marginalia", "two-voice"}, {"sentence-form", "pull-statement", "long-read"}]
 
 
 def google_fonts_reachable() -> bool:

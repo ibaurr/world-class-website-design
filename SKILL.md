@@ -41,7 +41,7 @@ If essential information is unavailable, make conservative assumptions and clear
 
 ### 2. Research visual references
 
-When browser access or web research is available, inspect a varied selection of high-quality websites. Useful discovery sources include:
+Web research is available whenever you have a web search or web fetch tool, a browser, or a shell with network access. If any of these exists, this step is required, not optional: inspect a varied selection of high-quality websites before choosing a direction. In the [Plan A batch](evals/pilots/plan-a/README.md), every with-skill build had web search and fetch and none of them did this step. Useful discovery sources include:
 
 - https://www.awwwards.com/websites/
 - https://www.siteinspire.com/
@@ -71,7 +71,7 @@ Study:
 
 Select references for specific reasons. Do not reproduce another site's distinctive design wholesale.
 
-**Required research output:** Before implementing, produce a small **reference-comparison table** with columns `Reference (URL)`, `Observed`, `Adapted`, and `Why`. Usually include 2–4 genuinely inspected references. Explain exactly which idea is useful, how it will be transformed for this brand, and why. Distinguish direct observations from assumptions. If browsing is unavailable, write "No external reference verified" and make a brief table based only on locally accessible project examples, explicitly labeling them as such. Follow [design research](references/design-research.md).
+**Required research output:** Before implementing, produce a small **reference-comparison table** with columns `Reference (URL)`, `Observed`, `Adapted`, and `Why`. Usually include 2–4 genuinely inspected references. Explain exactly which idea is useful, how it will be transformed for this brand, and why. Distinguish direct observations from assumptions. Only if none of those tools exists, write "No external reference verified", name what was missing, and make a brief table based only on locally accessible project examples, explicitly labeling them as such. Time, cost, or a brief without photographs are not reasons to skip it. Follow [design research](references/design-research.md).
 
 If external browsing is unavailable, do not claim to have inspected these galleries. Work from available project context and state the limitation when relevant.
 

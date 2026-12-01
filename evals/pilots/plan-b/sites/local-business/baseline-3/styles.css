@@ -1,0 +1,59 @@
+:root{--bg:#fbf5ea;--card:#fff;--ink:#2a1d14;--muted:#5a4a3f;--ember:#a8390f;--ember-d:#7e2806;--line:#d9c8b0;--ok:#1d5c2e;--okbg:#e6f3e8;--errc:#a0121c;--errbg:#fdeaea}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.25rem/1.6 Georgia,"Times New Roman",serif}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;left:.5rem;top:-4rem;background:var(--ink);color:#fff;padding:.7rem 1rem;z-index:20}
+.skip:focus{top:.5rem}
+a{color:var(--ember-d)}
+:focus-visible{outline:4px solid #1b5fd1;outline-offset:3px}
+.site-header{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1rem;padding:.5rem 1rem}
+.brand{color:#fff;font-weight:bold;font-size:1.3rem;text-decoration:none}
+.site-header ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 .25rem}
+.site-header nav a{display:inline-block;color:#fff;padding:.6rem .7rem;min-height:44px;font:bold 1.05rem system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:0 1.1rem}
+section{padding:2rem 0;border-bottom:1px solid var(--line)}
+section:last-child{border:0}
+h1,h2,h3{line-height:1.2;margin:0 0 .6rem}
+h1{font-size:clamp(2.2rem,9vw,3.6rem);color:var(--ember-d)}
+h2{font-size:2rem}
+h3{font-size:1.4rem;margin-top:1.4rem;color:var(--muted)}
+.hero{padding-top:2.5rem}
+.eyebrow{font:bold 1rem system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 .5rem}
+.tagline{font-size:1.7rem;font-style:italic;margin:0 0 1rem}
+.quick{background:var(--card);border-left:6px solid var(--ember);padding:.8rem 1rem;margin:0 0 1.2rem}
+.actions,.contact{display:flex;flex-wrap:wrap;gap:.8rem;list-style:none;padding:0;margin:1rem 0 0}
+.btn{display:inline-block;background:var(--ember-d);color:#fff;border:2px solid var(--ember-d);border-radius:8px;padding:.8rem 1.3rem;min-height:52px;font:bold 1.15rem system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer;overflow-wrap:anywhere}
+.btn:hover{background:#5f1e03}
+.btn-alt{background:#fff;color:var(--ember-d)}
+.btn-alt:hover{background:#f6e6d8}
+@media(max-width:30rem){.actions .btn,.contact .btn,#order .btn{width:100%}.contact li{width:100%}}
+table{width:100%;border-collapse:collapse;background:var(--card)}
+th,td{text-align:left;padding:.8rem 1rem;border-bottom:1px solid var(--line)}
+thead th{background:var(--ink);color:#fff;font-family:system-ui,sans-serif}
+tbody th{font-weight:bold}
+address{font-style:normal}
+.menu{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line)}
+.menu li{display:flex;justify-content:space-between;gap:1rem;padding:.9rem 1rem;border-bottom:1px solid var(--line)}
+.menu li:last-child{border:0}
+.item{display:flex;flex-direction:column}
+.name{font-weight:bold}
+.desc{color:var(--muted);font-size:1.05rem}
+.price{font:bold 1.25rem system-ui,sans-serif;white-space:nowrap}
+.field{margin:0 0 1.4rem}
+label{display:block;font:bold 1.15rem system-ui,sans-serif;margin-bottom:.35rem}
+.opt{font-weight:normal;color:var(--muted)}
+input,textarea{width:100%;font:1.2rem system-ui,sans-serif;padding:.75rem;border:2px solid #7a6a5c;border-radius:8px;background:#fff;color:var(--ink);min-height:52px}
+input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--errc);background:var(--errbg)}
+.hint{margin:.3rem 0 0;color:var(--muted);font-size:1.05rem}
+.err{margin:.4rem 0 0;color:var(--errc);font:bold 1.05rem system-ui,sans-serif}
+.err::before{content:"Problem: "}
+.success,.error-summary{padding:1rem 1.2rem;border-radius:8px;margin:1rem 0;font-family:system-ui,sans-serif}
+.success{background:var(--okbg);color:var(--ok);border:2px solid var(--ok)}
+.error-summary{background:var(--errbg);color:var(--errc);border:2px solid var(--errc)}
+.error-summary p{margin:0 0 .4rem;font-weight:bold}
+.error-summary ul{margin:0;padding-left:1.2rem}
+.error-summary a{color:var(--errc)}
+footer{background:var(--ink);color:#fff;text-align:center;padding:1.5rem 1rem;margin-top:1rem}
+footer p{margin:.3rem 0}footer a{color:#ffd9bd}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

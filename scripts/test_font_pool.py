@@ -176,6 +176,14 @@ class CheckedInPool(unittest.TestCase):
         self.assertGreaterEqual(sum(not p["common"] for p in POOL["pairs"] if "arabic" in p["scripts"]), 4)
         self.assertGreaterEqual(len({t for p in POOL["pairs"] for t in p["feel"]}), 8)
 
+    def test_every_tone_has_enough_pairings_to_vary(self):
+        # Plan A: "craft" was carried by one eligible pairing and "warm" by three, so builds that named them were dealt
+        # the same faces. Every tone a Latin brief can ask for needs several pairings outside the common tier.
+        eligible = [p for p in POOL["pairs"] if p["scripts"] == ["latin"] and not p["common"]]
+        for tag in sorted({t for p in eligible for t in p["feel"]}):
+            carriers = [p["id"] for p in eligible if tag in p["feel"]]
+            self.assertGreaterEqual(len(carriers), 5, f"{tag}: {carriers}")
+
     def test_it_records_where_the_facts_came_from(self):
         self.assertIn("fonts.google.com/metadata", POOL["sources"]["metadata"])
         self.assertIn("google/fonts", POOL["sources"]["licenses"])

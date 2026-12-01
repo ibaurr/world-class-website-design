@@ -1,0 +1,112 @@
+{
+  "runs": [
+    {
+      "brief": "docs-product",
+      "condition": "baseline",
+      "run": 1,
+      "site": "sites/docs-product/baseline-1"
+    },
+    {
+      "brief": "docs-product",
+      "condition": "baseline",
+      "run": 2,
+      "site": "sites/docs-product/baseline-2"
+    },
+    {
+      "brief": "docs-product",
+      "condition": "baseline",
+      "run": 3,
+      "site": "sites/docs-product/baseline-3"
+    },
+    {
+      "brief": "docs-product",
+      "condition": "with-skill",
+      "run": 1,
+      "site": "sites/docs-product/with-skill-1"
+    },
+    {
+      "brief": "docs-product",
+      "condition": "with-skill",
+      "run": 2,
+      "site": "sites/docs-product/with-skill-2"
+    },
+    {
+      "brief": "docs-product",
+      "condition": "with-skill",
+      "run": 3,
+      "site": "sites/docs-product/with-skill-3"
+    },
+    {
+      "brief": "local-business",
+      "condition": "baseline",
+      "run": 1,
+      "site": "sites/local-business/baseline-1"
+    },
+    {
+      "brief": "local-business",
+      "condition": "baseline",
+      "run": 2,
+      "site": "sites/local-business/baseline-2"
+    },
+    {
+      "brief": "local-business",
+      "condition": "baseline",
+      "run": 3,
+      "site": "sites/local-business/baseline-3"
+    },
+    {
+      "brief": "local-business",
+      "condition": "with-skill",
+      "run": 1,
+      "site": "sites/local-business/with-skill-1"
+    },
+    {
+      "brief": "local-business",
+      "condition": "with-skill",
+      "run": 2,
+      "site": "sites/local-business/with-skill-2"
+    },
+    {
+      "brief": "local-business",
+      "condition": "with-skill",
+      "run": 3,
+      "site": "sites/local-business/with-skill-3"
+    },
+    {
+      "brief": "studio-portfolio",
+      "condition": "baseline",
+      "run": 1,
+      "site": "sites/studio-portfolio/baseline-1"
+    },
+    {
+      "brief": "studio-portfolio",
+      "condition": "baseline",
+      "run": 2,
+      "site": "sites/studio-portfolio/baseline-2"
+    },
+    {
+      "brief": "studio-portfolio",
+      "condition": "baseline",
+      "run": 3,
+      "site": "sites/studio-portfolio/baseline-3"
+    },
+    {
+      "brief": "studio-portfolio",
+      "condition": "with-skill",
+      "run": 1,
+      "site": "sites/studio-portfolio/with-skill-1"
+    },
+    {
+      "brief": "studio-portfolio",
+      "condition": "with-skill",
+      "run": 2,
+      "site": "sites/studio-portfolio/with-skill-2"
+    },
+    {
+      "brief": "studio-portfolio",
+      "condition": "with-skill",
+      "run": 3,
+      "site": "sites/studio-portfolio/with-skill-3"
+    }
+  ]
+}

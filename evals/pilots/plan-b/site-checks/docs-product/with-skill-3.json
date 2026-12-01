@@ -1,0 +1,179 @@
+{
+  "checks": [
+    {
+      "id": "load",
+      "status": "pass",
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "console-errors",
+      "status": "pass",
+      "detail": "No console errors."
+    },
+    {
+      "id": "page-errors",
+      "status": "pass",
+      "detail": "No uncaught errors."
+    },
+    {
+      "id": "failed-requests",
+      "status": "pass",
+      "detail": "No failed requests."
+    },
+    {
+      "id": "lang",
+      "status": "pass",
+      "detail": "lang='en'"
+    },
+    {
+      "id": "title",
+      "status": "pass",
+      "detail": "title='Tern \u2014 bulk file renaming from a plain-text rules file'"
+    },
+    {
+      "id": "viewport-meta",
+      "status": "pass",
+      "detail": "Viewport meta present."
+    },
+    {
+      "id": "h1",
+      "status": "pass",
+      "detail": "Exactly one <h1>."
+    },
+    {
+      "id": "heading-order",
+      "status": "pass",
+      "detail": "No skipped heading levels."
+    },
+    {
+      "id": "main-landmark",
+      "status": "pass",
+      "detail": "A <main> landmark exists."
+    },
+    {
+      "id": "img-alt",
+      "status": "pass",
+      "detail": "No image(s) without an alt attribute."
+    },
+    {
+      "id": "control-names",
+      "status": "pass",
+      "detail": "No link(s) or button(s) with no accessible name."
+    },
+    {
+      "id": "form-labels",
+      "status": "pass",
+      "detail": "No form field(s) with no label."
+    },
+    {
+      "id": "placeholder-links",
+      "status": "pass",
+      "detail": "No link(s) with a missing, '#', or javascript: href."
+    },
+    {
+      "id": "tabindex",
+      "status": "pass",
+      "detail": "No positive tabindex values."
+    },
+    {
+      "id": "image-dimensions",
+      "status": "pass",
+      "detail": "All images declare dimensions."
+    },
+    {
+      "id": "contrast",
+      "status": "pass",
+      "detail": "106 measured text elements meet WCAG contrast. 4 element(s) could not be measured (4 another element paints behind it).",
+      "failures": []
+    },
+    {
+      "id": "focus-visible",
+      "status": "pass",
+      "detail": "All 22 tab stops change appearance when focused (heuristic)."
+    },
+    {
+      "id": "links-valid",
+      "status": "pass",
+      "detail": "All 9 internal link(s) resolve."
+    },
+    {
+      "id": "page-weight",
+      "status": "pass",
+      "detail": "0.14 MB across 6 requests."
+    },
+    {
+      "id": "overflow-320",
+      "status": "pass",
+      "detail": "No sideways scrolling at 320px."
+    },
+    {
+      "id": "word-break-320",
+      "status": "pass",
+      "detail": "No word is split mid-word at 320px (258 words checked)."
+    },
+    {
+      "id": "overflow-768",
+      "status": "pass",
+      "detail": "No sideways scrolling at 768px."
+    },
+    {
+      "id": "word-break-768",
+      "status": "pass",
+      "detail": "No word is split mid-word at 768px (258 words checked)."
+    },
+    {
+      "id": "overflow-1440",
+      "status": "pass",
+      "detail": "No sideways scrolling at 1440px."
+    },
+    {
+      "id": "word-break-1440",
+      "status": "pass",
+      "detail": "No word is split mid-word at 1440px (269 words checked)."
+    },
+    {
+      "id": "touch-targets",
+      "status": "pass",
+      "detail": "No block-level controls under 24x24 CSS px on a phone."
+    },
+    {
+      "id": "no-js-content",
+      "status": "pass",
+      "detail": "93% of the page's text is visible with JavaScript off."
+    },
+    {
+      "id": "reduced-motion-animations",
+      "status": "pass",
+      "detail": "No infinite animations run with reduced motion on."
+    },
+    {
+      "id": "reduced-motion-movement",
+      "status": "pass",
+      "detail": "Nothing moved on its own with reduced motion on."
+    },
+    {
+      "id": "smooth-scroll-reduced",
+      "status": "pass",
+      "detail": "scroll-behavior is not smooth with reduced motion on."
+    }
+  ],
+  "metrics": {
+    "text_length": 2258,
+    "web_fonts_loaded": 6,
+    "requests": 6,
+    "transfer_bytes": 139231,
+    "largest_asset": "or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_HWTA.w",
+    "visible_text_ratio_without_js": 0.93
+  },
+  "screenshots": [
+    "screens/320.png",
+    "screens/768.png",
+    "screens/1440.png",
+    "screens/frame-0.png",
+    "screens/frame-1.png",
+    "screens/frame-2.png",
+    "screens/frame-3.png",
+    "screens/frame-4.png"
+  ],
+  "blockers": []
+}

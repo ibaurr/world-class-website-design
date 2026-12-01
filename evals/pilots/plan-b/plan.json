@@ -1,0 +1,140 @@
+{
+  "skill_commit": "6b4660e01346f1f37fd675ea2519bee0f71ac680",
+  "skill_tree_dirty": true,
+  "skill_files_installed": 60,
+  "evals_kept_in_skill_copy": [
+    "evals/check_site.py"
+  ],
+  "model": "claude-sonnet-5-5",
+  "max_budget_usd": 5.0,
+  "seed": 686848769,
+  "briefs": [
+    "studio-portfolio",
+    "local-business",
+    "docs-product"
+  ],
+  "runs_per_cell": 3,
+  "conditions": [
+    "baseline",
+    "with-skill"
+  ],
+  "claude_version": "2.1.332 (Claude Code)",
+  "docker": {
+    "image": "wcwd-builder",
+    "image_id": "sha256:1b07ce8e2dd05768236afd19c7cb33fdd40a8fc59de8caf4bff49b069f6bcbfa",
+    "claude_version": "2.1.332 (Claude Code)"
+  },
+  "allowed_without_asking": "everything, inside the container",
+  "order": [
+    {
+      "brief": "local-business",
+      "condition": "baseline",
+      "run": 1,
+      "dir": "runs/local-business/baseline-1"
+    },
+    {
+      "brief": "studio-portfolio",
+      "condition": "baseline",
+      "run": 1,
+      "dir": "runs/studio-portfolio/baseline-1"
+    },
+    {
+      "brief": "local-business",
+      "condition": "with-skill",
+      "run": 1,
+      "dir": "runs/local-business/with-skill-1"
+    },
+    {
+      "brief": "docs-product",
+      "condition": "with-skill",
+      "run": 1,
+      "dir": "runs/docs-product/with-skill-1"
+    },
+    {
+      "brief": "studio-portfolio",
+      "condition": "with-skill",
+      "run": 1,
+      "dir": "runs/studio-portfolio/with-skill-1"
+    },
+    {
+      "brief": "docs-product",
+      "condition": "baseline",
+      "run": 1,
+      "dir": "runs/docs-product/baseline-1"
+    },
+    {
+      "brief": "docs-product",
+      "condition": "baseline",
+      "run": 2,
+      "dir": "runs/docs-product/baseline-2"
+    },
+    {
+      "brief": "local-business",
+      "condition": "with-skill",
+      "run": 2,
+      "dir": "runs/local-business/with-skill-2"
+    },
+    {
+      "brief": "local-business",
+      "condition": "baseline",
+      "run": 2,
+      "dir": "runs/local-business/baseline-2"
+    },
+    {
+      "brief": "studio-portfolio",
+      "condition": "baseline",
+      "run": 2,
+      "dir": "runs/studio-portfolio/baseline-2"
+    },
+    {
+      "brief": "docs-product",
+      "condition": "with-skill",
+      "run": 2,
+      "dir": "runs/docs-product/with-skill-2"
+    },
+    {
+      "brief": "studio-portfolio",
+      "condition": "with-skill",
+      "run": 2,
+      "dir": "runs/studio-portfolio/with-skill-2"
+    },
+    {
+      "brief": "local-business",
+      "condition": "baseline",
+      "run": 3,
+      "dir": "runs/local-business/baseline-3"
+    },
+    {
+      "brief": "docs-product",
+      "condition": "baseline",
+      "run": 3,
+      "dir": "runs/docs-product/baseline-3"
+    },
+    {
+      "brief": "studio-portfolio",
+      "condition": "with-skill",
+      "run": 3,
+      "dir": "runs/studio-portfolio/with-skill-3"
+    },
+    {
+      "brief": "local-business",
+      "condition": "with-skill",
+      "run": 3,
+      "dir": "runs/local-business/with-skill-3"
+    },
+    {
+      "brief": "studio-portfolio",
+      "condition": "baseline",
+      "run": 3,
+      "dir": "runs/studio-portfolio/baseline-3"
+    },
+    {
+      "brief": "docs-product",
+      "condition": "with-skill",
+      "run": 3,
+      "dir": "runs/docs-product/with-skill-3"
+    }
+  ],
+  "skill_base_commit": "cb06e99b00eddb6e02ce466c6d8399f729d97135",
+  "skill_snapshot_note": "skill_commit is a `git stash create` snapshot of skill_base_commit plus the uncommitted changes on feature/divergence-fixes; the skill files in that branch's commit are the same as the snapshot."
+}

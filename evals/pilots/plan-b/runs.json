@@ -1,0 +1,370 @@
+[
+  {
+    "brief": "local-business",
+    "condition": "baseline",
+    "run": 1,
+    "dir": "runs/local-business/baseline-1",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.19084089999999998,
+    "duration_ms": 81268,
+    "turns": 5,
+    "input_tokens": 10,
+    "output_tokens": 11122,
+    "cache_read_tokens": 115209,
+    "cache_write_tokens": 17020,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "studio-portfolio",
+    "condition": "baseline",
+    "run": 1,
+    "dir": "runs/studio-portfolio/baseline-1",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.1931097,
+    "duration_ms": 78690,
+    "turns": 8,
+    "input_tokens": 10,
+    "output_tokens": 11222,
+    "cache_read_tokens": 119777,
+    "cache_write_tokens": 17223,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "local-business",
+    "condition": "with-skill",
+    "run": 1,
+    "dir": "runs/local-business/with-skill-1",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.3088149,
+    "duration_ms": 211211,
+    "turns": 16,
+    "input_tokens": 20,
+    "output_tokens": 15091,
+    "cache_read_tokens": 299413,
+    "cache_write_tokens": 31561,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "docs-product",
+    "condition": "with-skill",
+    "run": 1,
+    "dir": "runs/docs-product/with-skill-1",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.3321703,
+    "duration_ms": 289255,
+    "turns": 18,
+    "input_tokens": 26,
+    "output_tokens": 14921,
+    "cache_read_tokens": 419603,
+    "cache_write_tokens": 35237,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "studio-portfolio",
+    "condition": "with-skill",
+    "run": 1,
+    "dir": "runs/studio-portfolio/with-skill-1",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.305076,
+    "duration_ms": 292683,
+    "turns": 17,
+    "input_tokens": 18,
+    "output_tokens": 14799,
+    "cache_read_tokens": 276837,
+    "cache_write_tokens": 31555,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "docs-product",
+    "condition": "baseline",
+    "run": 1,
+    "dir": "runs/docs-product/baseline-1",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.18607459999999998,
+    "duration_ms": 70470,
+    "turns": 10,
+    "input_tokens": 10,
+    "output_tokens": 10593,
+    "cache_read_tokens": 108006,
+    "cache_write_tokens": 17331,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "docs-product",
+    "condition": "baseline",
+    "run": 2,
+    "dir": "runs/docs-product/baseline-2",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.11686189999999999,
+    "duration_ms": 51746,
+    "turns": 5,
+    "input_tokens": 10,
+    "output_tokens": 7654,
+    "cache_read_tokens": 112779,
+    "cache_write_tokens": 7256,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "local-business",
+    "condition": "with-skill",
+    "run": 2,
+    "dir": "runs/local-business/with-skill-2",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.2756275,
+    "duration_ms": 158637,
+    "turns": 15,
+    "input_tokens": 20,
+    "output_tokens": 14012,
+    "cache_read_tokens": 316410,
+    "cache_write_tokens": 22796,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "local-business",
+    "condition": "baseline",
+    "run": 2,
+    "dir": "runs/local-business/baseline-2",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.1509944,
+    "duration_ms": 65559,
+    "turns": 4,
+    "input_tokens": 8,
+    "output_tokens": 10391,
+    "cache_read_tokens": 91124,
+    "cache_write_tokens": 9489,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "studio-portfolio",
+    "condition": "baseline",
+    "run": 2,
+    "dir": "runs/studio-portfolio/baseline-2",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.19818619999999998,
+    "duration_ms": 100371,
+    "turns": 9,
+    "input_tokens": 10,
+    "output_tokens": 12696,
+    "cache_read_tokens": 128302,
+    "cache_write_tokens": 14594,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "docs-product",
+    "condition": "with-skill",
+    "run": 2,
+    "dir": "runs/docs-product/with-skill-2",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.2686836,
+    "duration_ms": 298148,
+    "turns": 17,
+    "input_tokens": 22,
+    "output_tokens": 14526,
+    "cache_read_tokens": 362392,
+    "cache_write_tokens": 21242,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "studio-portfolio",
+    "condition": "with-skill",
+    "run": 2,
+    "dir": "runs/studio-portfolio/with-skill-2",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.4782628,
+    "duration_ms": 501209,
+    "turns": 26,
+    "input_tokens": 32,
+    "output_tokens": 23712,
+    "cache_read_tokens": 689116,
+    "cache_write_tokens": 42306,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "local-business",
+    "condition": "baseline",
+    "run": 3,
+    "dir": "runs/local-business/baseline-3",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.1278052,
+    "duration_ms": 57413,
+    "turns": 3,
+    "input_tokens": 6,
+    "output_tokens": 8962,
+    "cache_read_tokens": 63292,
+    "cache_write_tokens": 7961,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "docs-product",
+    "condition": "baseline",
+    "run": 3,
+    "dir": "runs/docs-product/baseline-3",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.1182056,
+    "duration_ms": 49574,
+    "turns": 4,
+    "input_tokens": 8,
+    "output_tokens": 7625,
+    "cache_read_tokens": 87796,
+    "cache_write_tokens": 8290,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "studio-portfolio",
+    "condition": "with-skill",
+    "run": 3,
+    "dir": "runs/studio-portfolio/with-skill-3",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.3071881,
+    "duration_ms": 277377,
+    "turns": 17,
+    "input_tokens": 18,
+    "output_tokens": 17300,
+    "cache_read_tokens": 277223,
+    "cache_write_tokens": 25674,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "local-business",
+    "condition": "with-skill",
+    "run": 3,
+    "dir": "runs/local-business/with-skill-3",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.3155732,
+    "duration_ms": 291215,
+    "turns": 18,
+    "input_tokens": 20,
+    "output_tokens": 17937,
+    "cache_read_tokens": 345988,
+    "cache_write_tokens": 24618,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "studio-portfolio",
+    "condition": "baseline",
+    "run": 3,
+    "dir": "runs/studio-portfolio/baseline-3",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.2436355,
+    "duration_ms": 110178,
+    "turns": 10,
+    "input_tokens": 14,
+    "output_tokens": 15666,
+    "cache_read_tokens": 186915,
+    "cache_write_tokens": 17064,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "docs-product",
+    "condition": "with-skill",
+    "run": 3,
+    "dir": "runs/docs-product/with-skill-3",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.2738144,
+    "duration_ms": 352208,
+    "turns": 21,
+    "input_tokens": 22,
+    "output_tokens": 14255,
+    "cache_read_tokens": 362985,
+    "cache_write_tokens": 23294,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  }
+]

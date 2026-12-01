@@ -5,11 +5,13 @@ The palette tests are property tests: they sweep modes, grounds, chroma levels, 
 documented contrast floors to hold for every palette the generator is willing to produce.
 """
 import contextlib
+import copy
 import io
 import json
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import diverge as dv  # noqa: E402
@@ -160,23 +162,47 @@ class Dealing(unittest.TestCase):
                 for face in (d["pair"]["display"], d["pair"]["text"]):
                     self.assertIn("arabic", face["subsets"])
 
-    def test_tones_make_matching_pairings_much_likelier(self):
+    def rate(self, tone, tones):
         hits = total = 0
         for seed in SEEDS:
-            result = self.deal(seed, tones=["loud"])
-            self.assertEqual(result["notes"], [])
+            result = self.deal(seed, tones=tones)
             for d in result["directions"]:
                 total += 1
-                hits += "loud" in d["pair"]["feel"]
-        self.assertGreater(hits / total, 0.7, f"{hits} of {total} dealt pairings were loud")
+                hits += tone in d["pair"]["feel"]
+        return hits / total
+
+    def test_tones_make_matching_pairings_much_likelier(self):
+        self.assertEqual(self.deal(1, tones=["loud"])["notes"], [])
+        with_tone, without = self.rate("loud", ["loud"]), self.rate("loud", [])
+        self.assertGreater(with_tone, 1.8 * without, f"loud: {with_tone:.2f} with the tone, {without:.2f} without")
+
+    def test_no_pairing_takes_over_a_tone(self):
+        # Plan A: with the old weighting, "warm" dealt Besley with Geologica in 21% of directions and it was chosen on
+        # two briefs. A tone is a preference; it must not hand the same few faces to every build that names it.
+        tags = sorted({t for p in POOL["pairs"] if p["scripts"] == ["latin"] and not p["common"] for t in p["feel"]})
+        for tag in tags:
+            counts = {}
+            for seed in range(200):
+                for d in self.deal(seed, tones=[tag])["directions"]:
+                    counts[d["pair"]["id"]] = counts.get(d["pair"]["id"], 0) + 1
+            top = max(counts, key=counts.get)
+            self.assertLessEqual(counts[top] / 600, 0.12, f"{tag}: {top} in {counts[top]} of 600 directions")
+
+    def deal_from(self, pool, seed, tones):
+        with mock.patch.object(dv, "load_data", return_value=(pool, PATTERNS)):
+            return dv.deal(seed, tones=tones)
 
     def test_a_tone_with_too_few_matches_says_so_and_still_deals(self):
-        result = self.deal(1, tones=["industrial"])  # exactly one pairing carries it
+        pool = copy.deepcopy(POOL)
+        next(p for p in pool["pairs"] if p["scripts"] == ["latin"] and not p["common"])["feel"].append("only-one")
+        result = self.deal_from(pool, 1, ["only-one"])
         self.assertTrue(any("Only 1 pairing(s) match" in n for n in result["notes"]), result["notes"])
         self.assertEqual(len(result["directions"]), 3)
 
     def test_a_tone_only_a_common_tier_pairing_carries_reports_zero_matches(self):
-        result = self.deal(1, tones=["retro"])  # its one pairing is in the common tier, so it is left out by default
+        pool = copy.deepcopy(POOL)
+        next(p for p in pool["pairs"] if p["common"])["feel"].append("common-only")  # left out by default
+        result = self.deal_from(pool, 1, ["common-only"])
         self.assertTrue(any("Only 0 pairing(s) match" in n for n in result["notes"]), result["notes"])
         self.assertEqual(len(result["directions"]), 3)
 
@@ -215,7 +241,11 @@ class Dealing(unittest.TestCase):
             self.assertTrue(self.deal(seed, sections=["narrative", "compare"])["directions"], seed)
 
     def test_an_unavoidable_repeat_is_allowed_and_reported(self):
-        result = self.deal(2, sections=["compare", "compare"])
+        # A kind with exactly one pattern that needs no extra asset, asked for twice in a row.
+        single = [k for k in PATTERNS["content_kinds"]
+                  if sum(1 for p in PATTERNS["patterns"] if p["kind"] == "section" and k in p["suits"] and not p["needs"]) == 1]
+        self.assertTrue(single, "no kind has a single plain pattern; pick another way to force a repeat")
+        result = self.deal(2, sections=[single[0], single[0]])
         self.assertTrue(any("share a pattern" in n for n in result["notes"]), result["notes"])
 
     def test_every_content_kind_can_be_dealt_with_no_optional_assets(self):
