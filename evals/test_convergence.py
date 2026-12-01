@@ -97,6 +97,7 @@ class Fonts(unittest.TestCase):
         self.assertEqual(cv.font_tier("Gloock", pop), "other")
         self.assertEqual(cv.font_tier("Georgia", pop), "system")
         self.assertEqual(cv.font_tier("system-ui", pop), "system")
+        self.assertEqual(cv.font_tier("Iowan Old Style", pop), "system")  # macOS serif; found in the Plan A batch
         self.assertEqual(cv.font_tier(None, pop), "none")
 
     def test_the_checked_in_list_puts_the_pilot_fonts_in_the_common_tier(self):

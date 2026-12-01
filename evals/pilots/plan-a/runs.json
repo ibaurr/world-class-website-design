@@ -1,0 +1,362 @@
+[
+  {
+    "brief": "studio-portfolio",
+    "condition": "with-skill",
+    "run": 1,
+    "dir": "runs/studio-portfolio/with-skill-1",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.5964012000000001,
+    "duration_ms": 503942,
+    "turns": 30,
+    "input_tokens": 34,
+    "output_tokens": 27827,
+    "cache_read_tokens": 733072,
+    "cache_write_tokens": 61189,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "studio-portfolio",
+    "condition": "baseline",
+    "run": 1,
+    "dir": "runs/studio-portfolio/baseline-1",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.1916435,
+    "duration_ms": 77764,
+    "turns": 8,
+    "input_tokens": 10,
+    "output_tokens": 10572,
+    "cache_read_tokens": 117555,
+    "cache_write_tokens": 18537,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "local-business",
+    "condition": "baseline",
+    "run": 1,
+    "dir": "runs/local-business/baseline-1",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.1626456,
+    "duration_ms": 66760,
+    "turns": 5,
+    "input_tokens": 8,
+    "output_tokens": 9734,
+    "cache_read_tokens": 86536,
+    "cache_write_tokens": 14159,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "docs-product",
+    "condition": "baseline",
+    "run": 1,
+    "dir": "runs/docs-product/baseline-1",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.1348569,
+    "duration_ms": 54771,
+    "turns": 5,
+    "input_tokens": 8,
+    "output_tokens": 7795,
+    "cache_read_tokens": 82989,
+    "cache_write_tokens": 12148,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "docs-product",
+    "condition": "with-skill",
+    "run": 1,
+    "dir": "runs/docs-product/with-skill-1",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.2907047,
+    "duration_ms": 225799,
+    "turns": 13,
+    "input_tokens": 18,
+    "output_tokens": 14562,
+    "cache_read_tokens": 269207,
+    "cache_write_tokens": 29532,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "local-business",
+    "condition": "with-skill",
+    "run": 1,
+    "dir": "runs/local-business/with-skill-1",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.3364671,
+    "duration_ms": 236636,
+    "turns": 12,
+    "input_tokens": 18,
+    "output_tokens": 17898,
+    "cache_read_tokens": 284911,
+    "cache_write_tokens": 32240,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "docs-product",
+    "condition": "baseline",
+    "run": 2,
+    "dir": "runs/docs-product/baseline-2",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.15321369999999998,
+    "duration_ms": 95924,
+    "turns": 8,
+    "input_tokens": 12,
+    "output_tokens": 8877,
+    "cache_read_tokens": 148557,
+    "cache_write_tokens": 12391,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "docs-product",
+    "condition": "with-skill",
+    "run": 2,
+    "dir": "runs/docs-product/with-skill-2",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.2512832,
+    "duration_ms": 286743,
+    "turns": 16,
+    "input_tokens": 18,
+    "output_tokens": 14716,
+    "cache_read_tokens": 286952,
+    "cache_write_tokens": 18848,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "studio-portfolio",
+    "condition": "baseline",
+    "run": 2,
+    "dir": "runs/studio-portfolio/baseline-2",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.21200099999999997,
+    "duration_ms": 91602,
+    "turns": 7,
+    "input_tokens": 8,
+    "output_tokens": 13134,
+    "cache_read_tokens": 94770,
+    "cache_write_tokens": 17792,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "local-business",
+    "condition": "with-skill",
+    "run": 2,
+    "dir": "runs/local-business/with-skill-2",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.2856685,
+    "duration_ms": 261890,
+    "turns": 15,
+    "input_tokens": 20,
+    "output_tokens": 15935,
+    "cache_read_tokens": 324745,
+    "cache_write_tokens": 23451,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "studio-portfolio",
+    "condition": "with-skill",
+    "run": 2,
+    "dir": "runs/studio-portfolio/with-skill-2",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.4212543999999999,
+    "duration_ms": 434114,
+    "turns": 20,
+    "input_tokens": 32,
+    "output_tokens": 20262,
+    "cache_read_tokens": 613744,
+    "cache_write_tokens": 39299,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "local-business",
+    "condition": "baseline",
+    "run": 2,
+    "dir": "runs/local-business/baseline-2",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.15411270000000002,
+    "duration_ms": 69988,
+    "turns": 6,
+    "input_tokens": 10,
+    "output_tokens": 10063,
+    "cache_read_tokens": 121107,
+    "cache_write_tokens": 10338,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "studio-portfolio",
+    "condition": "with-skill",
+    "run": 3,
+    "dir": "runs/studio-portfolio/with-skill-3",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.5003393,
+    "duration_ms": 483780,
+    "turns": 25,
+    "input_tokens": 32,
+    "output_tokens": 25233,
+    "cache_read_tokens": 690373,
+    "cache_write_tokens": 44727,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "studio-portfolio",
+    "condition": "baseline",
+    "run": 3,
+    "dir": "runs/studio-portfolio/baseline-3",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.18603060000000002,
+    "duration_ms": 92519,
+    "turns": 8,
+    "input_tokens": 10,
+    "output_tokens": 11931,
+    "cache_read_tokens": 126766,
+    "cache_write_tokens": 13506,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "local-business",
+    "condition": "baseline",
+    "run": 3,
+    "dir": "runs/local-business/baseline-3",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.13315470000000001,
+    "duration_ms": 57527,
+    "turns": 4,
+    "input_tokens": 8,
+    "output_tokens": 9138,
+    "cache_read_tokens": 89667,
+    "cache_write_tokens": 8198,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "docs-product",
+    "condition": "baseline",
+    "run": 3,
+    "dir": "runs/docs-product/baseline-3",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.1495178,
+    "duration_ms": 62469,
+    "turns": 8,
+    "input_tokens": 10,
+    "output_tokens": 8771,
+    "cache_read_tokens": 119958,
+    "cache_write_tokens": 12448,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "local-business",
+    "condition": "with-skill",
+    "run": 3,
+    "dir": "runs/local-business/with-skill-3",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.2791909,
+    "duration_ms": 199931,
+    "turns": 15,
+    "input_tokens": 20,
+    "output_tokens": 15028,
+    "cache_read_tokens": 328869,
+    "cache_write_tokens": 23996,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  },
+  {
+    "brief": "docs-product",
+    "condition": "with-skill",
+    "run": 3,
+    "dir": "runs/docs-product/with-skill-3",
+    "status": "ok",
+    "subtype": "success",
+    "is_error": false,
+    "cost_usd": 0.2763298,
+    "duration_ms": 211667,
+    "turns": 16,
+    "input_tokens": 22,
+    "output_tokens": 14915,
+    "cache_read_tokens": 373558,
+    "cache_write_tokens": 22445,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "denials": 0
+  }
+]

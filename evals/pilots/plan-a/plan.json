@@ -1,0 +1,138 @@
+{
+  "skill_commit": "5f8854d5a3ed3a1a1335d65a88264fcc1df1192f",
+  "skill_tree_dirty": true,
+  "skill_files_installed": 60,
+  "evals_kept_in_skill_copy": [
+    "evals/check_site.py"
+  ],
+  "model": "claude-sonnet-5-5",
+  "max_budget_usd": 5.0,
+  "seed": 997130827,
+  "briefs": [
+    "studio-portfolio",
+    "local-business",
+    "docs-product"
+  ],
+  "runs_per_cell": 3,
+  "conditions": [
+    "baseline",
+    "with-skill"
+  ],
+  "claude_version": "2.1.332 (Claude Code)",
+  "docker": {
+    "image": "wcwd-builder",
+    "image_id": "sha256:1b07ce8e2dd05768236afd19c7cb33fdd40a8fc59de8caf4bff49b069f6bcbfa",
+    "claude_version": "2.1.332 (Claude Code)"
+  },
+  "allowed_without_asking": "everything, inside the container",
+  "order": [
+    {
+      "brief": "studio-portfolio",
+      "condition": "with-skill",
+      "run": 1,
+      "dir": "runs/studio-portfolio/with-skill-1"
+    },
+    {
+      "brief": "studio-portfolio",
+      "condition": "baseline",
+      "run": 1,
+      "dir": "runs/studio-portfolio/baseline-1"
+    },
+    {
+      "brief": "local-business",
+      "condition": "baseline",
+      "run": 1,
+      "dir": "runs/local-business/baseline-1"
+    },
+    {
+      "brief": "docs-product",
+      "condition": "baseline",
+      "run": 1,
+      "dir": "runs/docs-product/baseline-1"
+    },
+    {
+      "brief": "docs-product",
+      "condition": "with-skill",
+      "run": 1,
+      "dir": "runs/docs-product/with-skill-1"
+    },
+    {
+      "brief": "local-business",
+      "condition": "with-skill",
+      "run": 1,
+      "dir": "runs/local-business/with-skill-1"
+    },
+    {
+      "brief": "docs-product",
+      "condition": "baseline",
+      "run": 2,
+      "dir": "runs/docs-product/baseline-2"
+    },
+    {
+      "brief": "docs-product",
+      "condition": "with-skill",
+      "run": 2,
+      "dir": "runs/docs-product/with-skill-2"
+    },
+    {
+      "brief": "studio-portfolio",
+      "condition": "baseline",
+      "run": 2,
+      "dir": "runs/studio-portfolio/baseline-2"
+    },
+    {
+      "brief": "local-business",
+      "condition": "with-skill",
+      "run": 2,
+      "dir": "runs/local-business/with-skill-2"
+    },
+    {
+      "brief": "studio-portfolio",
+      "condition": "with-skill",
+      "run": 2,
+      "dir": "runs/studio-portfolio/with-skill-2"
+    },
+    {
+      "brief": "local-business",
+      "condition": "baseline",
+      "run": 2,
+      "dir": "runs/local-business/baseline-2"
+    },
+    {
+      "brief": "studio-portfolio",
+      "condition": "with-skill",
+      "run": 3,
+      "dir": "runs/studio-portfolio/with-skill-3"
+    },
+    {
+      "brief": "studio-portfolio",
+      "condition": "baseline",
+      "run": 3,
+      "dir": "runs/studio-portfolio/baseline-3"
+    },
+    {
+      "brief": "local-business",
+      "condition": "baseline",
+      "run": 3,
+      "dir": "runs/local-business/baseline-3"
+    },
+    {
+      "brief": "docs-product",
+      "condition": "baseline",
+      "run": 3,
+      "dir": "runs/docs-product/baseline-3"
+    },
+    {
+      "brief": "local-business",
+      "condition": "with-skill",
+      "run": 3,
+      "dir": "runs/local-business/with-skill-3"
+    },
+    {
+      "brief": "docs-product",
+      "condition": "with-skill",
+      "run": 3,
+      "dir": "runs/docs-product/with-skill-3"
+    }
+  ]
+}

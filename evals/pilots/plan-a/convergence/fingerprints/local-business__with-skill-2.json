@@ -1,0 +1,229 @@
+{
+  "brief": "local-business",
+  "condition": "with-skill",
+  "run": 2,
+  "fingerprint": {
+    "title": "Salt & Ember Bakehouse \u00b7 Hours, menu and pre-orders \u00b7 14 Mill Lane, Harbourtown",
+    "viewport": [
+      1440,
+      900
+    ],
+    "display": "Besley",
+    "display_tier": "other",
+    "text": "Geologica",
+    "text_tier": "other",
+    "families": [
+      [
+        "Geologica",
+        1133
+      ],
+      [
+        "Besley",
+        299
+      ]
+    ],
+    "ground": {
+      "hex": "#f3efe6",
+      "lightness": 0.953,
+      "chroma": 0.013,
+      "hue": 86.8,
+      "mode": "light"
+    },
+    "accent": {
+      "hex": "#a3301a",
+      "lightness": 0.481,
+      "chroma": 0.155,
+      "hue": 32.9,
+      "default_band": "peach, terracotta, and orange"
+    },
+    "sequence": [
+      "hero:index",
+      "section:split-sticky",
+      "section:index",
+      "section:split-sticky",
+      "section:band",
+      "footer:band"
+    ],
+    "section_count": 6
+  },
+  "raw": {
+    "title": "Salt & Ember Bakehouse \u00b7 Hours, menu and pre-orders \u00b7 14 Mill Lane, Harbourtown",
+    "viewport": [
+      1440,
+      900
+    ],
+    "docHeight": 4185,
+    "display": "Besley",
+    "displaySize": 86.08,
+    "text": "Geologica",
+    "families": [
+      [
+        "Geologica",
+        1133
+      ],
+      [
+        "Besley",
+        299
+      ]
+    ],
+    "colors": [
+      [
+        "#f3efe6",
+        12090439.8
+      ],
+      [
+        "#fbf9f4",
+        1299758.25
+      ],
+      [
+        "#221b18",
+        1136961.7661132812
+      ],
+      [
+        "#1f1a17",
+        342247.11130000005
+      ],
+      [
+        "#ffffff",
+        317571.91200000007
+      ],
+      [
+        "#a3301a",
+        72558.88575585937
+      ],
+      [
+        "#5f554d",
+        51695.99999999999
+      ],
+      [
+        "#d9cdbb",
+        24816
+      ],
+      [
+        "#d9d1c3",
+        7128.703125
+      ],
+      [
+        "#8a7f73",
+        7019.9375
+      ],
+      [
+        "#4a3f39",
+        2967.71875
+      ],
+      [
+        "#000000",
+        875.328125
+      ],
+      [
+        "#8f8478",
+        207.090087890625
+      ]
+    ],
+    "canvas": "#f3efe6",
+    "sections": [
+      {
+        "tag": "section",
+        "top": 65,
+        "px": 655,
+        "height": 0.73,
+        "cols": 2,
+        "repeat": 3,
+        "perRow": 1,
+        "rowPx": 74,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 86.08,
+        "chars": 341,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": true
+      },
+      {
+        "tag": "section",
+        "top": 720,
+        "px": 725,
+        "height": 0.81,
+        "cols": 5,
+        "repeat": 7,
+        "perRow": 1,
+        "rowPx": 71,
+        "stickySide": true,
+        "band": false,
+        "maxFont": 44,
+        "chars": 219,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 1445,
+        "px": 872,
+        "height": 0.97,
+        "cols": 1,
+        "repeat": 6,
+        "perRow": 1,
+        "rowPx": 69,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 44,
+        "chars": 211,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 2317,
+        "px": 1212,
+        "height": 1.35,
+        "cols": 2,
+        "repeat": 5,
+        "perRow": 1,
+        "rowPx": 155,
+        "stickySide": true,
+        "band": false,
+        "maxFont": 44,
+        "chars": 561,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 3529,
+        "px": 478,
+        "height": 0.53,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": true,
+        "maxFont": 44,
+        "chars": 75,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "footer",
+        "top": 4007,
+        "px": 179,
+        "height": 0.2,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": true,
+        "maxFont": 24,
+        "chars": 111,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      }
+    ]
+  }
+}

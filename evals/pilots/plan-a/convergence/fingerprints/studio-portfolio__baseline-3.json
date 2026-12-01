@@ -1,0 +1,209 @@
+{
+  "brief": "studio-portfolio",
+  "condition": "baseline",
+  "run": 3,
+  "fingerprint": {
+    "title": "Hollow Oak Studio \u2014 We make quiet things that are hard to forget",
+    "viewport": [
+      1440,
+      900
+    ],
+    "display": "Georgia",
+    "display_tier": "system",
+    "text": "Iowan Old Style",
+    "text_tier": "system",
+    "families": [
+      [
+        "Iowan Old Style",
+        1079
+      ],
+      [
+        "Georgia",
+        47
+      ]
+    ],
+    "ground": {
+      "hex": "#1b1612",
+      "lightness": 0.205,
+      "chroma": 0.011,
+      "hue": 60.8,
+      "mode": "dark"
+    },
+    "accent": {
+      "hex": "#e0a44f",
+      "lightness": 0.76,
+      "chroma": 0.124,
+      "hue": 73.4,
+      "default_band": "peach, terracotta, and orange"
+    },
+    "sequence": [
+      "hero:split",
+      "section:rows-split",
+      "section:grid3",
+      "section:stack",
+      "section:stack",
+      "footer:stack"
+    ],
+    "section_count": 6
+  },
+  "raw": {
+    "title": "Hollow Oak Studio \u2014 We make quiet things that are hard to forget",
+    "viewport": [
+      1440,
+      900
+    ],
+    "docHeight": 4670,
+    "display": "Georgia",
+    "displaySize": 150,
+    "text": "Iowan Old Style",
+    "families": [
+      [
+        "Iowan Old Style",
+        1079
+      ],
+      [
+        "Georgia",
+        47
+      ]
+    ],
+    "colors": [
+      [
+        "#1b1612",
+        13616562.364914063
+      ],
+      [
+        "#efe6d6",
+        1458062.8965703123
+      ],
+      [
+        "#2a221b",
+        606510
+      ],
+      [
+        "#e0a44f",
+        118610.45229492187
+      ],
+      [
+        "#ffffff",
+        24084.5
+      ],
+      [
+        "#b9ad98",
+        21780.287999999997
+      ],
+      [
+        "#9fb07a",
+        14155.775999999998
+      ],
+      [
+        "#8a4a1f",
+        1166.3999999999999
+      ]
+    ],
+    "canvas": "#1b1612",
+    "sections": [
+      {
+        "tag": "section",
+        "top": 65,
+        "px": 836,
+        "height": 0.93,
+        "cols": 2,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 120,
+        "chars": 174,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": true
+      },
+      {
+        "tag": "section",
+        "top": 901,
+        "px": 2411,
+        "height": 2.68,
+        "cols": 2,
+        "repeat": 4,
+        "perRow": 1,
+        "rowPx": 536,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 150,
+        "chars": 607,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 3312,
+        "px": 403,
+        "height": 0.45,
+        "cols": 3,
+        "repeat": 3,
+        "perRow": 3,
+        "rowPx": 136,
+        "stickySide": false,
+        "band": true,
+        "maxFont": 56,
+        "chars": 64,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 3715,
+        "px": 446,
+        "height": 0.5,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 56,
+        "chars": 118,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 4161,
+        "px": 421,
+        "height": 0.47,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 64,
+        "chars": 53,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "footer",
+        "top": 4582,
+        "px": 88,
+        "height": 0.1,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 15.2,
+        "chars": 54,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      }
+    ]
+  }
+}

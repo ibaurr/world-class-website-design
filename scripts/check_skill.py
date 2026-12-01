@@ -136,6 +136,9 @@ require("Evals README (convergence)", read("evals/README.md"), ["convergence.py"
 require("README (convergence)", readme, ["convergence.py"])
 require("Evals README (runner)", read("evals/README.md"), ["run_builds.py", "--max-budget-usd", "What it cannot control", "fake claude"])
 require("README (runner)", readme, ["run_builds.py"])
+require("Evals README (Plan A)", read("evals/README.md"), ["pilots/plan-a/README.md", "test_plan_a"])
+if not (ROOT / "evals" / "pilots" / "plan-a" / "README.md").is_file():
+    errors.append("Missing evals/pilots/plan-a/README.md")
 if not (ROOT / "scripts" / "data" / "popular-fonts.json").is_file():
     errors.append("Missing scripts/data/popular-fonts.json")
 require("Eval judge prompt (blinding)", read("evals/judge-prompt.md"), ["blind_copy.py"])

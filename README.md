@@ -154,7 +154,7 @@ python3 scripts/diverge.py --tone calm,literary --sections list,narrative,facts,
 python3 scripts/diverge.py --scripts latin,arabic --has two-sides --seed 7     # a bilingual brief; repeatable
 ```
 
-It prints three directions, each a type pairing, a palette, a hero, and a pattern for every section. The type pool is verified against Google Fonts and leaves out the most popular hundred families; the palettes are computed with contrast floors enforced (ink 12:1, muted ink and accent 4.5:1) and avoid the peach and violet hues generated sites default to; the patterns come from [`references/composition.md`](references/composition.md), and none that needs an asset the project lacks is dealt. Read [diverging from the defaults](references/divergence.md) for the method and for what this does and does not guarantee. It has not yet been measured whether it improves results; the [evaluation](evals/README.md) is how to find out.
+It prints three directions, each a type pairing, a palette, a hero, and a pattern for every section. The type pool is verified against Google Fonts and leaves out the most popular hundred families; the palettes are computed with contrast floors enforced (ink 12:1, muted ink and accent 4.5:1) and avoid the peach and violet hues generated sites default to; the patterns come from [`references/composition.md`](references/composition.md), and none that needs an asset the project lacks is dealt. Read [diverging from the defaults](references/divergence.md) for the method and for what this does and does not guarantee. A first batch of 18 builds ([Plan A](evals/pilots/plan-a/README.md)) found that it moves builds off the baseline's fonts and page structure, and that it creates defaults of its own. Whether it improves results has not been measured; the [evaluation](evals/README.md) is how to find out.
 
 `python3 scripts/refresh_font_pool.py --check` (needs network) tells you whether the font pool still matches Google Fonts.
 
@@ -186,7 +186,7 @@ python3 evals/check_site.py path/to/site --out evals/out/my-run     # needs Play
 python3 evals/aggregate.py evals/results
 ```
 
-The tooling is built and tested. One single-run pilot has been done (see [`evals/pilots/studio-portfolio`](evals/pilots/studio-portfolio/README.md)), but it is a test of the process, not evidence: there is still no measured evidence that the skill improves results.
+The tooling is built and tested. One single-run pilot has been done (see [`evals/pilots/studio-portfolio`](evals/pilots/studio-portfolio/README.md)), and one 18-build convergence batch (see [`evals/pilots/plan-a`](evals/pilots/plan-a/README.md)). Neither scored the sites, so there is still no measured evidence that the skill improves results.
 
 ## Testing and verification
 

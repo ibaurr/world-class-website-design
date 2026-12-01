@@ -2,7 +2,9 @@
 
 This is how to find out whether the skill makes the generated websites better, instead of assuming it does. It compares a **baseline** agent (no skill) with a **with-skill** agent on the same fixed briefs, scores the results with one rubric, and reports the difference without hiding blockers.
 
-One single-run pilot has been done ([`pilots/studio-portfolio`](pilots/studio-portfolio/README.md)). It tested the process and is **not evidence** that the skill works: one build per condition on one brief, scored by the same kind of model that built the sites. The real comparison is still to do.
+One single-run pilot has been done ([`pilots/studio-portfolio`](pilots/studio-portfolio/README.md)). It tested the process and is **not evidence** that the skill works: one build per condition on one brief, scored by the same kind of model that built the sites.
+
+A first measured batch has also been run: [Plan A](pilots/plan-a/README.md), 18 builds across three briefs, measured for convergence without a judge. With the skill, builds left the baseline's fonts and page structure. They also converged on new defaults of their own: one dealt font pair and a sticky split layout. No builder did the skill's reference research. No site has been scored, so the quality comparison is still to do.
 
 ## What is here
 
@@ -142,6 +144,7 @@ python3 -m unittest evals.test_evals               # offline: report, aggregatio
 python3 -m unittest evals.test_check_site          # needs Playwright: runs the checker on the fixtures
 python3 -m unittest evals.test_convergence         # metrics offline; fingerprints, pattern table, and pilot sites need Playwright
 python3 -m unittest evals.test_run_builds          # offline, needs git; runs against a fake claude, so nothing is billed
+python3 -m unittest evals.test_plan_a              # offline: the facts the Plan A page states, checked against its recorded data
 ```
 
 The fixture tests assert that the clean site produces no failure, that every defect planted in the broken site is detected, and that the hard contrast cases (a scroll-driven fade, a pseudo-element button fill, text over a backdrop) are neither falsely failed nor allowed to hide a genuinely failing element.

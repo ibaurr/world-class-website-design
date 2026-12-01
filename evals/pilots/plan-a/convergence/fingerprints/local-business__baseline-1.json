@@ -1,0 +1,213 @@
+{
+  "brief": "local-business",
+  "condition": "baseline",
+  "run": 1,
+  "fingerprint": {
+    "title": "Salt & Ember Bakehouse \u2013 Slow dough, hot oven. 14 Mill Lane, Harbourtown",
+    "viewport": [
+      1440,
+      900
+    ],
+    "display": "system-ui",
+    "display_tier": "system",
+    "text": "Georgia",
+    "text_tier": "system",
+    "families": [
+      [
+        "Georgia",
+        923
+      ],
+      [
+        "system-ui",
+        308
+      ]
+    ],
+    "ground": {
+      "hex": "#fbf6ee",
+      "lightness": 0.975,
+      "chroma": 0.012,
+      "hue": 79.8,
+      "mode": "light"
+    },
+    "accent": {
+      "hex": "#7c2a0e",
+      "lightness": 0.404,
+      "chroma": 0.12,
+      "hue": 37.8,
+      "default_band": "peach, terracotta, and orange"
+    },
+    "sequence": [
+      "hero:multi",
+      "section:index",
+      "section:index",
+      "section:index",
+      "section:stack",
+      "footer:band"
+    ],
+    "section_count": 6
+  },
+  "raw": {
+    "title": "Salt & Ember Bakehouse \u2013 Slow dough, hot oven. 14 Mill Lane, Harbourtown",
+    "viewport": [
+      1440,
+      900
+    ],
+    "docHeight": 3326,
+    "display": "system-ui",
+    "displaySize": 54.4,
+    "text": "Georgia",
+    "families": [
+      [
+        "Georgia",
+        923
+      ],
+      [
+        "system-ui",
+        308
+      ]
+    ],
+    "colors": [
+      [
+        "#fbf6ee",
+        9596273.4
+      ],
+      [
+        "#ffffff",
+        1014000.1182890624
+      ],
+      [
+        "#2a1f18",
+        408832.488
+      ],
+      [
+        "#5a4a3f",
+        47654.784
+      ],
+      [
+        "#7c2a0e",
+        44547.4918671875
+      ],
+      [
+        "#fde9cf",
+        40781.8125
+      ],
+      [
+        "#000000",
+        9269.75
+      ],
+      [
+        "#6b5a4c",
+        7938.375
+      ],
+      [
+        "#d9c9b6",
+        5869.4375
+      ]
+    ],
+    "canvas": "#fbf6ee",
+    "sections": [
+      {
+        "tag": "section",
+        "top": 64,
+        "px": 324,
+        "height": 0.36,
+        "cols": 3,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 54.4,
+        "chars": 143,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": true
+      },
+      {
+        "tag": "section",
+        "top": 388,
+        "px": 590,
+        "height": 0.66,
+        "cols": 4,
+        "repeat": 7,
+        "perRow": 1,
+        "rowPx": 59,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 36.8,
+        "chars": 212,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 978,
+        "px": 693,
+        "height": 0.77,
+        "cols": 1,
+        "repeat": 4,
+        "perRow": 1,
+        "rowPx": 69,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 36.8,
+        "chars": 199,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 1672,
+        "px": 1131,
+        "height": 1.26,
+        "cols": 1,
+        "repeat": 5,
+        "perRow": 1,
+        "rowPx": 140,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 36.8,
+        "chars": 384,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 2802,
+        "px": 408,
+        "height": 0.45,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 36.8,
+        "chars": 151,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "footer",
+        "top": 3211,
+        "px": 115,
+        "height": 0.13,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": true,
+        "maxFont": 20,
+        "chars": 90,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      }
+    ]
+  }
+}

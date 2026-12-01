@@ -1,0 +1,241 @@
+{
+  "brief": "docs-product",
+  "condition": "with-skill",
+  "run": 1,
+  "fingerprint": {
+    "title": "Tern \u2014 bulk file renaming from a plain-text rules file",
+    "viewport": [
+      1440,
+      900
+    ],
+    "display": "Iowan Old Style",
+    "display_tier": "system",
+    "text": "system-ui",
+    "text_tier": "system",
+    "families": [
+      [
+        "system-ui",
+        1554
+      ],
+      [
+        "ui-monospace",
+        610
+      ],
+      [
+        "Iowan Old Style",
+        118
+      ]
+    ],
+    "ground": {
+      "hex": "#f6f3ec",
+      "lightness": 0.965,
+      "chroma": 0.01,
+      "hue": 87.5,
+      "mode": "light"
+    },
+    "accent": {
+      "hex": "#e8c987",
+      "lightness": 0.847,
+      "chroma": 0.091,
+      "hue": 85.4,
+      "default_band": null
+    },
+    "sequence": [
+      "hero:multi",
+      "section:index",
+      "section:split-sticky",
+      "section:split",
+      "section:index",
+      "footer:split"
+    ],
+    "section_count": 6
+  },
+  "raw": {
+    "title": "Tern \u2014 bulk file renaming from a plain-text rules file",
+    "viewport": [
+      1440,
+      900
+    ],
+    "docHeight": 3282,
+    "display": "Iowan Old Style",
+    "displaySize": 56,
+    "text": "system-ui",
+    "families": [
+      [
+        "system-ui",
+        1554
+      ],
+      [
+        "ui-monospace",
+        610
+      ],
+      [
+        "Iowan Old Style",
+        118
+      ]
+    ],
+    "colors": [
+      [
+        "#f6f3ec",
+        9524205
+      ],
+      [
+        "#1c1f22",
+        265102.6426832641
+      ],
+      [
+        "#1c2226",
+        239591.265625
+      ],
+      [
+        "#575c60",
+        173539.533430272
+      ],
+      [
+        "#ece7db",
+        158986.0224609375
+      ],
+      [
+        "#e8c987",
+        11921.664
+      ],
+      [
+        "#e6e9ea",
+        11901.696000000002
+      ],
+      [
+        "#d3ccbb",
+        10656.859375
+      ],
+      [
+        "#1d6475",
+        7923.214265625001
+      ],
+      [
+        "#7d776a",
+        7763.734375
+      ],
+      [
+        "#7fd0e0",
+        5822.207999999999
+      ],
+      [
+        "#ffffff",
+        2601
+      ],
+      [
+        "#8a959b",
+        823.15625
+      ],
+      [
+        "#9aa4a9",
+        693.12
+      ]
+    ],
+    "canvas": "#f6f3ec",
+    "sections": [
+      {
+        "tag": "section",
+        "top": 68,
+        "px": 676,
+        "height": 0.75,
+        "cols": 3,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 56,
+        "chars": 464,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": true
+      },
+      {
+        "tag": "section",
+        "top": 744,
+        "px": 663,
+        "height": 0.74,
+        "cols": 1,
+        "repeat": 4,
+        "perRow": 1,
+        "rowPx": 98,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 30.4,
+        "chars": 382,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 1407,
+        "px": 567,
+        "height": 0.63,
+        "cols": 1,
+        "repeat": 3,
+        "perRow": 1,
+        "rowPx": 67,
+        "stickySide": true,
+        "band": false,
+        "maxFont": 30.4,
+        "chars": 517,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 1974,
+        "px": 352,
+        "height": 0.39,
+        "cols": 2,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 30.4,
+        "chars": 267,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 2326,
+        "px": 832,
+        "height": 0.92,
+        "cols": 2,
+        "repeat": 3,
+        "perRow": 1,
+        "rowPx": 182,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 30.4,
+        "chars": 464,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "footer",
+        "top": 3158,
+        "px": 106,
+        "height": 0.12,
+        "cols": 2,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 14.72,
+        "chars": 121,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      }
+    ]
+  }
+}

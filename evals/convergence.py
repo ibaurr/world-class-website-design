@@ -60,6 +60,12 @@ SYSTEM_FAMILIES = {
     "tahoma", "trebuchet ms", "palatino", "garamond", "system-ui", "ui-sans-serif", "ui-serif", "ui-monospace",
     "ui-rounded", "-apple-system", "blinkmacsystemfont", "segoe ui", "sans-serif", "serif", "monospace", "cursive",
     "fantasy", "menlo", "consolas", "monaco", "sf pro", "sf pro text", "sf pro display",
+    # Bundled with macOS, iOS, or Windows and common in system serif and mono stacks. Iowan Old Style was reported as
+    # "other" in the Plan A batch, which made a system-font stack look like a deliberate choice.
+    "iowan old style", "charter", "bitstream charter", "cambria", "constantia", "calibri", "candara", "corbel",
+    "sitka text", "baskerville", "hoefler text", "palatino linotype", "book antiqua", "avenir", "avenir next",
+    "optima", "gill sans", "lucida grande", "sf mono", "cascadia code", "cascadia mono", "lucida console",
+    "andale mono", "segoe ui variable",
 }
 
 # --------------------------------------------------------------------------

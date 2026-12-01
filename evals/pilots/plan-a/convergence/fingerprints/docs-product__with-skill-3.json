@@ -1,0 +1,227 @@
+{
+  "brief": "docs-product",
+  "condition": "with-skill",
+  "run": 3,
+  "fingerprint": {
+    "title": "Tern CLI: bulk rename and reorganise files from a rules file",
+    "viewport": [
+      1440,
+      900
+    ],
+    "display": "Fragment Mono",
+    "display_tier": "other",
+    "text": "Rethink Sans",
+    "text_tier": "other",
+    "families": [
+      [
+        "Rethink Sans",
+        1704
+      ],
+      [
+        "Fragment Mono",
+        639
+      ]
+    ],
+    "ground": {
+      "hex": "#f8f3e8",
+      "lightness": 0.965,
+      "chroma": 0.016,
+      "hue": 86.4,
+      "mode": "light"
+    },
+    "accent": {
+      "hex": "#0074b6",
+      "lightness": 0.539,
+      "chroma": 0.134,
+      "hue": 244.4,
+      "default_band": null
+    },
+    "sequence": [
+      "hero:stack",
+      "section:index",
+      "section:split-sticky",
+      "section:grid3",
+      "section:index",
+      "section:band",
+      "footer:stack"
+    ],
+    "section_count": 7
+  },
+  "raw": {
+    "title": "Tern CLI: bulk rename and reorganise files from a rules file",
+    "viewport": [
+      1440,
+      900
+    ],
+    "docHeight": 3755,
+    "display": "Fragment Mono",
+    "displaySize": 60,
+    "text": "Rethink Sans",
+    "families": [
+      [
+        "Rethink Sans",
+        1704
+      ],
+      [
+        "Fragment Mono",
+        639
+      ]
+    ],
+    "colors": [
+      [
+        "#f8f3e8",
+        10896109.5
+      ],
+      [
+        "#342d1f",
+        545968.2000000001
+      ],
+      [
+        "#0074b6",
+        250248.31186523437
+      ],
+      [
+        "#fffaee",
+        248796.1982421875
+      ],
+      [
+        "#6b6354",
+        45827.27999999999
+      ],
+      [
+        "#ffffff",
+        22000.799999999996
+      ],
+      [
+        "#d6d0c5",
+        16219.703125
+      ],
+      [
+        "#8a8579",
+        5934.3125
+      ]
+    ],
+    "canvas": "#f8f3e8",
+    "sections": [
+      {
+        "tag": "section",
+        "top": 64,
+        "px": 728,
+        "height": 0.81,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 60,
+        "chars": 350,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": true
+      },
+      {
+        "tag": "section",
+        "top": 792,
+        "px": 638,
+        "height": 0.71,
+        "cols": 2,
+        "repeat": 4,
+        "perRow": 1,
+        "rowPx": 94,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 34,
+        "chars": 412,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 1430,
+        "px": 765,
+        "height": 0.85,
+        "cols": 2,
+        "repeat": 3,
+        "perRow": 1,
+        "rowPx": 78,
+        "stickySide": true,
+        "band": false,
+        "maxFont": 34,
+        "chars": 615,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 2195,
+        "px": 404,
+        "height": 0.45,
+        "cols": 3,
+        "repeat": 3,
+        "perRow": 3,
+        "rowPx": 145,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 34,
+        "chars": 374,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 2599,
+        "px": 884,
+        "height": 0.98,
+        "cols": 2,
+        "repeat": 5,
+        "perRow": 1,
+        "rowPx": 55,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 34,
+        "chars": 407,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 3483,
+        "px": 166,
+        "height": 0.18,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": true,
+        "maxFont": 34,
+        "chars": 64,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "footer",
+        "top": 3650,
+        "px": 86,
+        "height": 0.1,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 14,
+        "chars": 58,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      }
+    ]
+  }
+}
