@@ -1,0 +1,251 @@
+{
+  "brief": "studio-portfolio",
+  "condition": "with-skill",
+  "run": 2,
+  "fingerprint": {
+    "title": "Hollow Oak Studio \u2014 identity, websites and editorial design",
+    "viewport": [
+      1440,
+      900
+    ],
+    "display": "Fanwood Text",
+    "display_tier": "other",
+    "text": "Schibsted Grotesk",
+    "text_tier": "common",
+    "families": [
+      [
+        "Schibsted Grotesk",
+        862
+      ],
+      [
+        "Fanwood Text",
+        840
+      ],
+      [
+        "Reenie Beanie",
+        39
+      ]
+    ],
+    "ground": {
+      "hex": "#130f07",
+      "lightness": 0.171,
+      "chroma": 0.017,
+      "hue": 85.0,
+      "mode": "dark"
+    },
+    "accent": {
+      "hex": "#7fa886",
+      "lightness": 0.692,
+      "chroma": 0.067,
+      "hue": 149.5,
+      "default_band": null
+    },
+    "sequence": [
+      "hero:split",
+      "section:rows-split",
+      "section:grid3",
+      "section:band",
+      "footer:statement"
+    ],
+    "section_count": 5
+  },
+  "raw": {
+    "title": "Hollow Oak Studio \u2014 identity, websites and editorial design",
+    "viewport": [
+      1440,
+      900
+    ],
+    "docHeight": 6319,
+    "display": "Fanwood Text",
+    "displaySize": 196,
+    "text": "Schibsted Grotesk",
+    "families": [
+      [
+        "Schibsted Grotesk",
+        862
+      ],
+      [
+        "Fanwood Text",
+        840
+      ],
+      [
+        "Reenie Beanie",
+        39
+      ]
+    ],
+    "colors": [
+      [
+        "#130f07",
+        18491023.834472656
+      ],
+      [
+        "#7fa886",
+        1152013.7639707031
+      ],
+      [
+        "#e9dfc8",
+        1031265
+      ],
+      [
+        "#d9ddd0",
+        1031265
+      ],
+      [
+        "#dfd7c5",
+        636456.835375
+      ],
+      [
+        "#1e1a12",
+        580159.4916992188
+      ],
+      [
+        "#0b0e12",
+        436813.8994140625
+      ],
+      [
+        "#cdb88f",
+        409978.67996554077
+      ],
+      [
+        "#f1f0e6",
+        392486.56201171875
+      ],
+      [
+        "#2a2118",
+        182221.05599999998
+      ],
+      [
+        "#0e1a10",
+        175977.76992
+      ],
+      [
+        "#77736a",
+        153600
+      ],
+      [
+        "#12304a",
+        112456.85524218749
+      ],
+      [
+        "#9a9282",
+        88150.992
+      ],
+      [
+        "#c2452b",
+        21625.343999999997
+      ],
+      [
+        "#6a665c",
+        9899.75
+      ],
+      [
+        "#355269",
+        6792.6
+      ],
+      [
+        "#5b4f3f",
+        5969.4
+      ],
+      [
+        "#2c4a47",
+        2342.21875
+      ],
+      [
+        "#7a2917",
+        1617.517353203125
+      ],
+      [
+        "#8fc0b5",
+        252.640625
+      ]
+    ],
+    "canvas": "#130f07",
+    "sections": [
+      {
+        "tag": "section",
+        "top": 0,
+        "px": 900,
+        "height": 1,
+        "cols": 2,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 116.8,
+        "chars": 197,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": true
+      },
+      {
+        "tag": "section",
+        "top": 900,
+        "px": 3653,
+        "height": 4.06,
+        "cols": 4,
+        "repeat": 4,
+        "perRow": 1,
+        "rowPx": 748,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 196,
+        "chars": 1006,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 4553,
+        "px": 924,
+        "height": 1.03,
+        "cols": 3,
+        "repeat": 3,
+        "perRow": 3,
+        "rowPx": 172,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 128,
+        "chars": 277,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 5477,
+        "px": 559,
+        "height": 0.62,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": true,
+        "maxFont": 89.28,
+        "chars": 114,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "footer",
+        "top": 6035,
+        "px": 284,
+        "height": 0.32,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 160,
+        "chars": 92,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      }
+    ]
+  }
+}

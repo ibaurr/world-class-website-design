@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salt &amp; Ember Bakehouse – Slow dough, hot oven. 14 Mill Lane, Harbourtown</title>
+<meta name="description" content="Neighbourhood bakery and small cafe at 14 Mill Lane, Harbourtown. Opening hours, menu and pre-orders.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <a class="brand" href="#top">Salt &amp; Ember</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#hours">Hours</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#preorder">Pre-order</a></li>
+      <li><a href="#find-us">Find us</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <p class="eyebrow">Neighbourhood bakery &amp; small seated cafe</p>
+    <h1 id="hero-title">Salt &amp; Ember Bakehouse</h1>
+    <p class="tagline">Slow dough, hot oven.</p>
+    <p class="address-line">14 Mill Lane, Harbourtown</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="tel:5550142">Call 555 0142</a>
+      <a class="btn" href="#preorder">Pre-order</a>
+      <a class="btn" href="#hours">Opening hours</a>
+    </div>
+  </section>
+
+  <section id="hours" aria-labelledby="hours-title">
+    <h2 id="hours-title">Opening hours</h2>
+    <p id="today-note" class="today-note" hidden></p>
+    <table class="hours">
+      <caption class="visually-hidden">Opening hours by day</caption>
+      <thead class="visually-hidden"><tr><th scope="col">Day</th><th scope="col">Hours</th></tr></thead>
+      <tbody>
+        <tr data-day="2"><th scope="row">Tuesday</th><td>7:30 – 16:00</td></tr>
+        <tr data-day="3"><th scope="row">Wednesday</th><td>7:30 – 16:00</td></tr>
+        <tr data-day="4"><th scope="row">Thursday</th><td>7:30 – 16:00</td></tr>
+        <tr data-day="5"><th scope="row">Friday</th><td>7:30 – 16:00</td></tr>
+        <tr data-day="6"><th scope="row">Saturday</th><td>8:00 – 15:00</td></tr>
+        <tr data-day="0"><th scope="row">Sunday</th><td>8:00 – 13:00</td></tr>
+        <tr data-day="1"><th scope="row">Monday</th><td>Closed</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="menu" aria-labelledby="menu-title">
+    <h2 id="menu-title">Menu highlights</h2>
+    <p class="lead">A few things we're proud of. Prices as listed.</p>
+    <h3>From the oven</h3>
+    <ul class="menu">
+      <li><span class="item"><strong>Sourdough loaf</strong><span class="desc">24-hour ferment</span></span><span class="price">6.50</span></li>
+      <li><span class="item"><strong>Cardamom bun</strong></span><span class="price">3.75</span></li>
+      <li><span class="item"><strong>Seeded rye</strong></span><span class="price">7.00</span></li>
+      <li><span class="item"><strong>Salted caramel tart</strong></span><span class="price">4.50</span></li>
+    </ul>
+    <h3>To drink</h3>
+    <ul class="menu">
+      <li><span class="item"><strong>Filter coffee</strong></span><span class="price">3.00</span></li>
+      <li><span class="item"><strong>Flat white</strong></span><span class="price">3.80</span></li>
+    </ul>
+  </section>
+
+  <section id="preorder" aria-labelledby="preorder-title">
+    <h2 id="preorder-title">Pre-order for pick-up</h2>
+    <p class="lead">Tell us what you'd like and when you're coming. Pre-orders are collected until 18:00 the day before. We're closed Mondays.</p>
+
+    <div id="success" class="success" role="status" tabindex="-1" hidden></div>
+
+    <form id="order-form" novalidate>
+      <p class="req-note">Fields marked <span aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
+
+      <div class="field">
+        <label for="name">Name <span aria-hidden="true">*</span></label>
+        <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err">
+        <p class="error" id="name-err" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone <span aria-hidden="true">*</span></label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="phone-err">
+        <p class="error" id="phone-err" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="date">Pick-up date <span aria-hidden="true">*</span></label>
+        <input id="date" name="date" type="date" required aria-describedby="date-hint date-err">
+        <p class="hint" id="date-hint">Tuesday to Sunday. Earliest date is shown once the page loads.</p>
+        <p class="error" id="date-err" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="items">What would you like? <span aria-hidden="true">*</span></label>
+        <textarea id="items" name="items" rows="4" required aria-describedby="items-hint items-err"></textarea>
+        <p class="hint" id="items-hint">For example: 2 sourdough loaves, 4 cardamom buns.</p>
+        <p class="error" id="items-err" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="note">Note <span class="optional">(optional)</span></label>
+        <textarea id="note" name="note" rows="3"></textarea>
+      </div>
+
+      <button class="btn btn-primary" type="submit">Send pre-order</button>
+    </form>
+  </section>
+
+  <section id="find-us" aria-labelledby="find-title">
+    <h2 id="find-title">Find us</h2>
+    <address>
+      <p><strong>Salt &amp; Ember Bakehouse</strong><br>14 Mill Lane<br>Harbourtown</p>
+      <p>Phone: <a href="tel:5550142">555 0142</a></p>
+      <p>Email: <a href="mailto:hello@saltandember.example">hello@saltandember.example</a></p>
+    </address>
+    <p>Open Tuesday to Sunday. Closed Monday. <a href="#hours">See full hours</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Salt &amp; Ember Bakehouse · Slow dough, hot oven.</p>
+  <p class="small">A fictional business created for evaluation.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

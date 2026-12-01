@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tern: bulk rename and reorganise files from a rules file</title>
+<meta name="description" content="Tern is a command-line tool that renames and reorganises files in bulk from a plain-text rules file. Install with npm, then run init, plan, apply, undo.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Tern, top of page"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14 L22 3 L14 21 L11 14 Z" fill="currentColor"/></svg>tern</a>
+    <nav aria-label="Page sections">
+      <ul>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#quick-start">Quick start</a></li>
+        <li><a href="#rules">Rules file</a></li>
+        <li><a href="#commands">Commands</a></li>
+        <li><a href="#safety">Safety</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero wrap" id="top">
+  <p class="eyebrow">Command-line tool · macOS, Linux, Windows</p>
+  <h1>Rename and reorganise files in bulk from a plain-text rules file.</h1>
+  <p class="lede">Write the rules once. Run <code>tern plan</code> to see what would change, <code>tern apply</code> to do it, and <code>tern undo</code> to take it back.</p>
+
+  <div class="install" id="install">
+    <h2 class="label">Install</h2>
+    <div class="code" data-copy>
+      <pre><code><span class="prompt" aria-hidden="true">$ </span>npm install --global tern-cli</code></pre>
+    </div>
+    <p class="note">Also available as a single downloaded binary.</p>
+    <p class="next"><a href="#quick-start">Then try the four commands ↓</a></p>
+  </div>
+</section>
+
+<section class="wrap band" id="quick-start" aria-labelledby="qs-h">
+  <div class="band-head">
+    <h2 id="qs-h">Quick start</h2>
+    <p>Run these in the folder you want to tidy. Only the third command changes files.</p>
+  </div>
+  <ol class="steps">
+    <li>
+      <div class="step-text"><h3><code>init</code></h3><p>Creates <code>tern.rules</code> in the current directory.</p></div>
+      <div class="code" data-copy><pre><code>tern init</code></pre></div>
+    </li>
+    <li>
+      <div class="step-text"><h3><code>plan</code></h3><p>Shows what would change, without changing anything.</p></div>
+      <div class="code" data-copy><pre><code>tern plan</code></pre></div>
+    </li>
+    <li>
+      <div class="step-text"><h3><code>apply</code></h3><p>Applies the plan. An undo log is written first.</p></div>
+      <div class="code" data-copy><pre><code>tern apply</code></pre></div>
+    </li>
+    <li>
+      <div class="step-text"><h3><code>undo</code></h3><p>Reverses the last apply.</p></div>
+      <div class="code" data-copy><pre><code>tern undo</code></pre></div>
+    </li>
+  </ol>
+  <div class="all">
+    <p class="label">All four, as one block</p>
+    <div class="code" data-copy>
+<pre><code>tern init              <span class="c"># creates tern.rules in the current directory</span>
+tern plan              <span class="c"># shows what would change, without changing anything</span>
+tern apply             <span class="c"># applies the plan</span>
+tern undo              <span class="c"># reverses the last apply</span></code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="wrap band split" id="rules" aria-labelledby="rules-h">
+  <div class="band-head sticky">
+    <h2 id="rules-h">The rules file</h2>
+    <p>Rules live in <code>tern.rules</code>, plain text you can read, review and keep with your project.</p>
+    <p>This rule matches <code>*.jpeg</code> files, renames them, and moves them into a folder.</p>
+  </div>
+  <div>
+    <div class="code" data-copy>
+<pre><code><span class="k">match:</span> <span class="s">"*.jpeg"</span>
+<span class="k">rename:</span> <span class="s">"{date}-{name}.jpg"</span>
+<span class="k">move-to:</span> <span class="s">"photos/{year}/"</span></code></pre>
+    </div>
+    <dl class="defs">
+      <div><dt><code>match</code></dt><dd>Which files the rule applies to.</dd></div>
+      <div><dt><code>rename</code></dt><dd>The new file name. The example uses the placeholders <code>{date}</code> and <code>{name}</code>.</dd></div>
+      <div><dt><code>move-to</code></dt><dd>The folder the file goes to. The example uses the placeholder <code>{year}</code>.</dd></div>
+    </dl>
+    <p class="note">Not sure why a file was or was not touched? Run <code>tern explain &lt;file&gt;</code> to see which rule matched it and why.</p>
+  </div>
+</section>
+
+<section class="wrap band" id="flow" aria-labelledby="flow-h">
+  <div class="band-head">
+    <h2 id="flow-h">See the sequence</h2>
+    <p>The same file at each stage. Illustration only: the names are made up, and this is not captured tool output.</p>
+  </div>
+  <div class="flow" data-flow>
+    <div role="tablist" aria-label="Stage" class="tabs">
+      <button role="tab" id="t-plan" aria-controls="p-plan" aria-selected="true">plan</button>
+      <button role="tab" id="t-apply" aria-controls="p-apply" aria-selected="false" tabindex="-1">apply</button>
+      <button role="tab" id="t-undo" aria-controls="p-undo" aria-selected="false" tabindex="-1">undo</button>
+    </div>
+    <div role="tabpanel" id="p-plan" aria-labelledby="t-plan" tabindex="0">
+      <pre><code>IMG_001.jpeg     <span class="c"># on disk, unchanged</span>
+<span class="k">would become</span> photos/&lt;year&gt;/&lt;date&gt;-IMG_001.jpg</code></pre>
+      <p>Nothing on disk is touched. <code>--dry-run</code> is an alias for <code>plan</code>.</p>
+    </div>
+    <div role="tabpanel" id="p-apply" aria-labelledby="t-apply" tabindex="0" hidden>
+      <pre><code><span class="k">1.</span> write undo log
+<span class="k">2.</span> IMG_001.jpeg → photos/&lt;year&gt;/&lt;date&gt;-IMG_001.jpg</code></pre>
+      <p>The undo log is written before any file is changed.</p>
+    </div>
+    <div role="tabpanel" id="p-undo" aria-labelledby="t-undo" tabindex="0" hidden>
+      <pre><code>photos/&lt;year&gt;/&lt;date&gt;-IMG_001.jpg → IMG_001.jpeg</code></pre>
+      <p>Reverses the last apply.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap band" id="commands" aria-labelledby="cmd-h">
+  <div class="band-head">
+    <h2 id="cmd-h">Reference</h2>
+    <p>Everything the tool exposes.</p>
+  </div>
+  <h3 class="sub">Commands</h3>
+  <div class="table-wrap">
+  <table>
+    <caption class="sr">Tern commands</caption>
+    <thead><tr><th scope="col">Command</th><th scope="col">What it does</th><th scope="col">Changes files?</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>tern init</code></th><td>Creates <code>tern.rules</code> in the current directory.</td><td>Creates the rules file only</td></tr>
+      <tr><th scope="row"><code>tern plan</code></th><td>Shows what would change, without changing anything.</td><td>No</td></tr>
+      <tr><th scope="row"><code>tern apply</code></th><td>Applies the plan. Writes an undo log first.</td><td>Yes</td></tr>
+      <tr><th scope="row"><code>tern undo</code></th><td>Reverses the last apply.</td><td>Restores earlier state</td></tr>
+      <tr><th scope="row"><code>tern explain &lt;file&gt;</code></th><td>Shows which rule matched a file and why.</td><td>No</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3 class="sub">Flags</h3>
+  <div class="table-wrap">
+  <table>
+    <caption class="sr">Tern flags</caption>
+    <thead><tr><th scope="col">Flag</th><th scope="col">What it does</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>--dry-run</code></th><td>Alias for <code>plan</code>.</td></tr>
+      <tr><th scope="row"><code>--verbose</code></th><td>Verbose output.</td></tr>
+      <tr><th scope="row"><code>--config &lt;path&gt;</code></th><td>Use the rules file at <code>&lt;path&gt;</code>.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="wrap band" id="safety" aria-labelledby="safe-h">
+  <div class="band-head"><h2 id="safe-h">Safety</h2></div>
+  <div class="two">
+    <p class="pull"><code>plan</code> never touches files.</p>
+    <p class="pull"><code>apply</code> always writes an undo log first.</p>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <p class="mark" aria-hidden="true">tern</p>
+    <p>Tern is released under the MIT licence.</p>
+    <p><a href="#top">Back to top ↑</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,241 @@
+{
+  "brief": "docs-product",
+  "condition": "baseline",
+  "run": 1,
+  "fingerprint": {
+    "title": "Tern CLI \u2014 bulk file renaming from a plain-text rules file",
+    "viewport": [
+      1440,
+      900
+    ],
+    "display": "ui-monospace",
+    "display_tier": "system",
+    "text": "system-ui",
+    "text_tier": "system",
+    "families": [
+      [
+        "system-ui",
+        1467
+      ],
+      [
+        "ui-monospace",
+        619
+      ]
+    ],
+    "ground": {
+      "hex": "#fbfbf9",
+      "lightness": 0.988,
+      "chroma": 0.003,
+      "hue": 106.4,
+      "mode": "light"
+    },
+    "accent": {
+      "hex": "#0b5a8a",
+      "lightness": 0.449,
+      "chroma": 0.104,
+      "hue": 243.2,
+      "default_band": null
+    },
+    "sequence": [
+      "hero:stack",
+      "section:stack",
+      "section:stack",
+      "section:index",
+      "section:index",
+      "section:index",
+      "section:stack",
+      "footer:stack"
+    ],
+    "section_count": 8
+  },
+  "raw": {
+    "title": "Tern CLI \u2014 bulk file renaming from a plain-text rules file",
+    "viewport": [
+      1440,
+      900
+    ],
+    "docHeight": 2575,
+    "display": "ui-monospace",
+    "displaySize": 41.6,
+    "text": "system-ui",
+    "families": [
+      [
+        "system-ui",
+        1467
+      ],
+      [
+        "ui-monospace",
+        619
+      ]
+    ],
+    "colors": [
+      [
+        "#fbfbf9",
+        7469964
+      ],
+      [
+        "#f0f1ed",
+        385882.2746582031
+      ],
+      [
+        "#1c1f23",
+        304937.75072859385
+      ],
+      [
+        "#555b63",
+        22307.327999999998
+      ],
+      [
+        "#d9dbd6",
+        11107.96875
+      ],
+      [
+        "#ffffff",
+        10368
+      ],
+      [
+        "#0b5a8a",
+        3121.536
+      ]
+    ],
+    "canvas": "#fbfbf9",
+    "sections": [
+      {
+        "tag": "section",
+        "top": 53,
+        "px": 311,
+        "height": 0.35,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 41.6,
+        "chars": 246,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": true
+      },
+      {
+        "tag": "section",
+        "top": 380,
+        "px": 218,
+        "height": 0.24,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 22.4,
+        "chars": 130,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 634,
+        "px": 414,
+        "height": 0.46,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 22.4,
+        "chars": 523,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 1084,
+        "px": 432,
+        "height": 0.48,
+        "cols": 1,
+        "repeat": 3,
+        "perRow": 1,
+        "rowPx": 40,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 22.4,
+        "chars": 502,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 1552,
+        "px": 351,
+        "height": 0.39,
+        "cols": 2,
+        "repeat": 5,
+        "perRow": 1,
+        "rowPx": 47,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 22.4,
+        "chars": 296,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 1939,
+        "px": 257,
+        "height": 0.29,
+        "cols": 2,
+        "repeat": 3,
+        "perRow": 1,
+        "rowPx": 46,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 22.4,
+        "chars": 140,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 2232,
+        "px": 156,
+        "height": 0.17,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 22.4,
+        "chars": 95,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "footer",
+        "top": 2425,
+        "px": 134,
+        "height": 0.15,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 16,
+        "chars": 87,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      }
+    ]
+  }
+}

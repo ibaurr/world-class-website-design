@@ -1,0 +1,211 @@
+{
+  "brief": "studio-portfolio",
+  "condition": "with-skill",
+  "run": 1,
+  "fingerprint": {
+    "title": "Hollow Oak Studio \u2014 identity, websites and editorial design",
+    "viewport": [
+      1440,
+      900
+    ],
+    "display": "Besley",
+    "display_tier": "other",
+    "text": "Geologica",
+    "text_tier": "other",
+    "families": [
+      [
+        "Geologica",
+        2167
+      ],
+      [
+        "Besley",
+        583
+      ]
+    ],
+    "ground": {
+      "hex": "#ebe4d3",
+      "lightness": 0.92,
+      "chroma": 0.024,
+      "hue": 88.2,
+      "mode": "light"
+    },
+    "accent": {
+      "hex": "#c5d27c",
+      "lightness": 0.835,
+      "chroma": 0.111,
+      "hue": 115.9,
+      "default_band": null
+    },
+    "sequence": [
+      "hero:band",
+      "section:rows-split",
+      "section:split-sticky",
+      "section:band",
+      "footer:band"
+    ],
+    "section_count": 5
+  },
+  "raw": {
+    "title": "Hollow Oak Studio \u2014 identity, websites and editorial design",
+    "viewport": [
+      1440,
+      900
+    ],
+    "docHeight": 8983,
+    "display": "Besley",
+    "displaySize": 136.8,
+    "text": "Geologica",
+    "families": [
+      [
+        "Geologica",
+        2167
+      ],
+      [
+        "Besley",
+        583
+      ]
+    ],
+    "colors": [
+      [
+        "#ebe4d3",
+        27745076.127840005
+      ],
+      [
+        "#15130f",
+        7705743.84
+      ],
+      [
+        "#ddd3bd",
+        1266120
+      ],
+      [
+        "#1a1712",
+        705029.632625
+      ],
+      [
+        "#211e18",
+        292365
+      ],
+      [
+        "#c5d27c",
+        139524.82060390624
+      ],
+      [
+        "#554d3f",
+        96293.52960000004
+      ],
+      [
+        "#cfc8b6",
+        26094.412800000002
+      ],
+      [
+        "#c3bba7",
+        10905.26208
+      ],
+      [
+        "#b3ab98",
+        10125.312
+      ],
+      [
+        "#44531a",
+        8211.456
+      ],
+      [
+        "#6d6859",
+        5228.734375
+      ],
+      [
+        "#8d836f",
+        1971.484375
+      ]
+    ],
+    "canvas": "#ebe4d3",
+    "sections": [
+      {
+        "tag": "div",
+        "top": 56,
+        "px": 2340,
+        "height": 2.6,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": true,
+        "maxFont": 90.72,
+        "chars": 150,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": true
+      },
+      {
+        "tag": "section",
+        "top": 2396,
+        "px": 4655,
+        "height": 5.17,
+        "cols": 4,
+        "repeat": 4,
+        "perRow": 1,
+        "rowPx": 894,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 136.8,
+        "chars": 2094,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 7051,
+        "px": 858,
+        "height": 0.95,
+        "cols": 2,
+        "repeat": 3,
+        "perRow": 1,
+        "rowPx": 180,
+        "stickySide": true,
+        "band": false,
+        "maxFont": 80,
+        "chars": 517,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 7909,
+        "px": 871,
+        "height": 0.97,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": true,
+        "maxFont": 122.4,
+        "chars": 115,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "footer",
+        "top": 8780,
+        "px": 203,
+        "height": 0.23,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": true,
+        "maxFont": 14.4,
+        "chars": 164,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      }
+    ]
+  }
+}
