@@ -127,6 +127,7 @@ world-class-website-design/
 │   ├── blind_copy.py          (blinded judge copies and answer key)
 │   ├── convergence.py         (how alike builds are, with no judge)
 │   ├── run_builds.py          (runs the builds headless and records their cost)
+│   ├── docker/                (the container each build runs in)
 │   ├── aggregate.py
 │   └── fixtures/              (sites used to test the tooling)
 └── .github/workflows/
