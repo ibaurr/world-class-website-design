@@ -21,7 +21,8 @@ FAKE_CLAUDE = textwrap.dedent('''
     import json, os, sys
     prompt = sys.stdin.buffer.read().decode("utf-8")
     with open("argv.json", "w") as f:  # in the work folder, so the test can see what the builder was given
-        json.dump({"argv": sys.argv[1:], "cwd": os.getcwd(), "prompt": prompt}, f)
+        json.dump({"argv": sys.argv[1:], "cwd": os.getcwd(), "prompt": prompt,
+                   "env": {k: v for k, v in os.environ.items() if k.upper().startswith("CLAUDE") or k.upper() in ("PWD", "OLDPWD")}}, f)
     if "FAIL-THIS-RUN" in prompt:
         print(json.dumps({"type": "result", "subtype": "error_during_execution", "is_error": True}))
         sys.exit(1)
@@ -38,6 +39,31 @@ FAKE_CLAUDE = textwrap.dedent('''
                       "usage": {"input_tokens": 100, "output_tokens": 2000, "cache_read_input_tokens": 50000,
                                 "cache_creation_input_tokens": 9000},
                       "modelUsage": {"claude-sonnet-5-5": {}}, "permission_denials": [{"tool_name": "Bash"}]}))
+''')
+
+# Stands in for the docker CLI: `run` changes into the mounted work folder and runs the fake claude there; `rm -f`
+# is logged, so the test can see that a timed-out container gets stopped.
+FAKE_DOCKER = textwrap.dedent('''
+    import json, os, runpy, sys, time
+    args = sys.argv[1:]
+    log = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docker-calls.jsonl")
+    with open(log, "a") as f:
+        f.write(json.dumps(args) + "\\n")
+    if args[:2] == ["rm", "-f"]:
+        sys.exit(0)
+    assert args[0] == "run", args
+    host = args[args.index("-v") + 1].rsplit(":/work", 1)[0]
+    env_file = args[args.index("--env-file") + 1] if "--env-file" in args else None
+    os.chdir(host)
+    prompt = sys.stdin.buffer.read()
+    if b"HANG-HERE" in prompt:
+        time.sleep(30)
+    import io
+    sys.stdin = io.TextIOWrapper(io.BytesIO(prompt))
+    with open("docker.json", "w") as f:
+        json.dump({"args": args, "env_file_keys": sorted(l.split("=")[0] for l in open(env_file).read().splitlines() if "=" in l) if env_file else None}, f)
+    sys.argv = ["claude"] + args[args.index("claude") + 1:]
+    runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fake_claude.py"), run_name="__main__")
 ''')
 
 
@@ -134,6 +160,33 @@ class Results(unittest.TestCase):
         self.assertNotIn("--dangerously-skip-permissions", cmd)
         self.assertNotIn("bypassPermissions", cmd)
 
+    def test_a_docker_build_sees_only_its_work_folder_and_gets_a_full_shell_there(self):
+        plan = {"model": "claude-sonnet-5-5", "max_budget_usd": 5.0, "docker": {"image": "wcwd-builder"}}
+        work = Path("/batch/runs/a/baseline-1/work")
+        cmd = rb.docker_command(plan, work, "wcwd-a", Path("/secret/token.env"), docker=["docker"])
+        self.assertEqual(cmd[:4], ["docker", "run", "--rm", "-i"])
+        self.assertEqual([cmd[i + 1] for i, a in enumerate(cmd) if a == "-v"], [f"{work}:/work"])  # one mount, no more
+        self.assertEqual(cmd[cmd.index("--env-file") + 1], str(Path("/secret/token.env")))
+        image = cmd.index("wcwd-builder")
+        self.assertEqual(cmd[image + 1:image + 3], ["claude", "-p"])
+        self.assertIn("--dangerously-skip-permissions", cmd[image:])
+        self.assertEqual(cmd[cmd.index("--max-budget-usd") + 1], "5")
+        self.assertNotIn("--settings", cmd)
+
+    def test_the_env_file_must_hold_a_login_and_its_value_is_never_echoed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            good, bad = Path(tmp) / "good.env", Path(tmp) / "bad.env"
+            good.write_text("CLAUDE_CODE_OAUTH_TOKEN=sk-very-secret\n")
+            bad.write_text("SOMETHING_ELSE=sk-very-secret\n")
+            rb.check_env_file(good)
+            with self.assertRaises(rb.RunError) as err:
+                rb.check_env_file(bad)
+            self.assertNotIn("sk-very-secret", str(err.exception))
+            with self.assertRaises(rb.RunError):
+                rb.check_env_file(None)
+            with self.assertRaises(rb.RunError):
+                rb.check_env_file(Path(tmp) / "missing.env")
+
 
 class Isolation(unittest.TestCase):
     def test_agent_configuration_above_the_run_folder_is_found(self):
@@ -177,6 +230,10 @@ class PrepareRunCollect(unittest.TestCase):
         self.fake = self.tmp / "fake_claude.py"
         self.fake.write_text(FAKE_CLAUDE, encoding="utf-8")
         self.claude = [sys.executable, str(self.fake)]
+        (self.tmp / "fake_docker.py").write_text(FAKE_DOCKER, encoding="utf-8")
+        self.docker = [sys.executable, str(self.tmp / "fake_docker.py")]
+        self.env_file = self.tmp / "token.env"
+        self.env_file.write_text("CLAUDE_CODE_OAUTH_TOKEN=not-a-real-token\n", encoding="utf-8")
 
     def tearDown(self):
         self._tmp.cleanup()
@@ -229,6 +286,18 @@ class PrepareRunCollect(unittest.TestCase):
         self.assertIn("Spending ceiling: $20.00", out)
         self.assertFalse(any(self.root.rglob("result.json")))
 
+    def test_a_builder_inherits_no_session_state_from_whoever_launched_it(self, _):
+        plan = self.prepare(briefs=("docs-product",), runs=1)
+        leaked = {"CLAUDECODE": "1", "CLAUDE_EFFORT": "high", "CLAUDE_CODE_SESSION_ID": "abc", "OLDPWD": "/elsewhere",
+                  "PWD": str(rb.REPO), "CLAUDE_CONFIG_DIR": str(self.tmp / "cfg")}
+        with mock.patch.dict(rb.os.environ, leaked):
+            self.quiet_run()
+        for item in plan["order"]:
+            work = (self.root / item["dir"] / "work").resolve()
+            env = json.loads((work / "argv.json").read_text())["env"]
+            self.assertEqual(Path(env.pop("PWD")).resolve(), work)
+            self.assertEqual(env, {"CLAUDE_CONFIG_DIR": str(self.tmp / "cfg")})  # kept: it says where the user's login lives
+
     def test_run_then_collect_end_to_end(self, _):
         plan = self.prepare(briefs=("studio-portfolio", "docs-product", "local-business"), runs=1)
         dirs = {(o["brief"], o["condition"]): self.root / o["dir"] for o in plan["order"]}
@@ -270,6 +339,48 @@ class PrepareRunCollect(unittest.TestCase):
         blind = blind_copy.load_manifest(self.root / "manifest-studio-portfolio.json")
         self.assertEqual(blind["brief"].name, "studio-portfolio.md")
         self.assertEqual(len(blind["runs"]), 2)
+
+    def prepare_docker(self, briefs=("docs-product",), runs=1):
+        image = {"image": "wcwd-builder", "image_id": "sha256:abc", "claude_version": "2.1.332 (Claude Code)"}
+        with mock.patch.object(rb, "docker_image", return_value=image):
+            return rb.prepare(self.root, list(briefs), runs, seed=3, model="claude-sonnet-5-5", budget=5.0, commit="HEAD",
+                              docker="wcwd-builder")
+
+    def test_docker_runs_build_inside_the_mounted_work_folder(self, patched):
+        patched.return_value = [Path("/somewhere/CLAUDE.md")]  # irrelevant in Docker: the container sees only work/
+        plan = self.prepare_docker()
+        self.assertEqual(plan["docker"]["image_id"], "sha256:abc")
+        self.assertEqual(plan["claude_version"], "2.1.332 (Claude Code)")
+        with mock.patch.object(rb, "DOCKER", self.docker):
+            with contextlib.redirect_stdout(io.StringIO()):
+                rb.run(self.root, None, env_file=self.env_file, out=sys.stdout)
+        rows = rb.collect(self.root)
+        self.assertEqual({r["status"] for r in rows}, {"ok"})
+        for item in plan["order"]:
+            work = self.root / item["dir"] / "work"
+            seen = json.loads((work / "docker.json").read_text())
+            self.assertEqual(seen["env_file_keys"], ["CLAUDE_CODE_OAUTH_TOKEN"])
+            self.assertIn("--dangerously-skip-permissions", seen["args"])
+            prompt = json.loads((work / "argv.json").read_text())["prompt"]
+            self.assertEqual(prompt.startswith(rb.SKILL_PREFIX), item["condition"] == "with-skill")
+
+    def test_docker_runs_refuse_to_start_without_a_login(self, _):
+        self.prepare_docker()
+        with self.assertRaisesRegex(rb.RunError, "--env-file"):
+            rb.run(self.root, None, out=io.StringIO())
+        self.assertFalse(any(self.root.rglob("result.json")))
+
+    def test_a_timed_out_container_is_stopped(self, _):
+        plan = self.prepare_docker()
+        first = self.root / plan["order"][0]["dir"]
+        p = first / "prompt.txt"
+        p.write_text(p.read_text(encoding="utf-8") + "\nHANG-HERE\n", encoding="utf-8")
+        with mock.patch.object(rb, "DOCKER", self.docker):
+            rb.run(self.root, None, env_file=self.env_file, timeout_min=0.05, limit=2, out=io.StringIO())
+        calls = [json.loads(line) for line in (self.tmp / "docker-calls.jsonl").read_text().splitlines()]
+        self.assertIn(["rm", "-f", rb.container_name(plan["order"][0])], calls)
+        self.assertEqual(rb.status_of(rb.parse_result((first / "result.json").read_text()),
+                                      json.loads((first / "meta.json").read_text()), False), "timeout")
 
     def test_a_second_run_only_does_what_is_left(self, _):
         plan = self.prepare(briefs=("docs-product",), runs=1)

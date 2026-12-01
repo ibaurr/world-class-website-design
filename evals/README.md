@@ -15,7 +15,7 @@ One single-run pilot has been done ([`pilots/studio-portfolio`](pilots/studio-po
 | [`judge-prompt.md`](judge-prompt.md) | Instructions for a model or human judge. |
 | [`blind_copy.py`](blind_copy.py) | Builds the blinded copies a judge sees: anonymous shuffled folders, comments stripped from the source, `target` removed from `site-check.json`, the brief's Prompt section removed, a leak scan, and the answer key kept outside the judged folder. |
 | [`aggregate.py`](aggregate.py) | Combines scored runs into a baseline-versus-skill table. |
-| [`run_builds.py`](run_builds.py) | Runs the builds headless with `claude -p`: one isolated folder per run, the skill installed from a git commit for with-skill runs, the same prompt apart from its first sentence, a spending cap per run, and an interleaved order. Records each build's cost, time, tokens, and denied commands, and writes the manifests the other tools take. See [Running the builds](#running-the-builds). |
+| [`run_builds.py`](run_builds.py) | Runs the builds headless with `claude -p`, each in a throwaway Docker container built from [`docker/Dockerfile`](docker/Dockerfile) (or on this machine): one isolated folder per run, the skill installed from a git commit for with-skill runs, the same prompt apart from its first sentence, a spending cap per run, and an interleaved order. Records each build's cost, time, tokens, and denied commands, and writes the manifests the other tools take. See [Running the builds](#running-the-builds). |
 | [`convergence.py`](convergence.py) | Measures how much a set of built sites resemble each other, with no judge: fonts, accent colour, ground, and the order and layout of sections, within each brief and condition, against the baseline, and across briefs. Saves annotated screenshots so its classification can be checked by eye. |
 | [`fixtures/`](fixtures/) | Small sites used to test the tooling: one clean, one broken in every way the checker detects, two for the hard contrast cases, one for words split mid-word, and one full of tricky comments for the stripper. |
 
@@ -70,12 +70,17 @@ One single-run pilot has been done ([`pilots/studio-portfolio`](pilots/studio-po
 
 [`run_builds.py`](run_builds.py) runs Claude Code headless in each run folder and keeps everything else the same. Its defaults are the smallest run the convergence metric does not call anecdotal: three briefs with unlike tones (`studio-portfolio`, `local-business`, `docs-product`), three runs of each, in two conditions, so eighteen builds.
 
+Run the builds in Docker. Each build gets a throwaway Linux container that sees only its own `work/` folder. The container has an unrestricted shell, Python with Playwright and Chromium (so the skill's checker runs), Node, and internet access. None of your files and none of your `~/.claude` setup reach it.
+
 ```bash
-python3 evals/run_builds.py prepare ../wcwd-runs/plan-a              # spends nothing; prints the most it could spend
-python3 evals/run_builds.py run ../wcwd-runs/plan-a --dry-run        # the exact commands
-python3 evals/run_builds.py run ../wcwd-runs/plan-a --limit 2        # smoke test: one build of each condition
+docker build -t wcwd-builder --build-arg CLAUDE_CODE_VERSION=2.1.332 evals/docker   # match `claude --version`
+claude setup-token        # in your own terminal; save the token as one line, CLAUDE_CODE_OAUTH_TOKEN=..., in a file
+                          # outside this repository (or use ANTHROPIC_API_KEY=... to bill an API key instead)
+python3 evals/run_builds.py prepare ../wcwd-runs/plan-a --docker wcwd-builder      # spends nothing; prints the most it could spend
+python3 evals/run_builds.py run ../wcwd-runs/plan-a --env-file ../wcwd-runs/token.env --dry-run
+python3 evals/run_builds.py run ../wcwd-runs/plan-a --env-file ../wcwd-runs/token.env --limit 2   # smoke test: one build of each condition
 python3 evals/run_builds.py collect ../wcwd-runs/plan-a              # read costs.md and both report.md files before going on
-python3 evals/run_builds.py run ../wcwd-runs/plan-a --jobs 3         # the rest; finished runs are skipped
+python3 evals/run_builds.py run ../wcwd-runs/plan-a --env-file ../wcwd-runs/token.env --jobs 3   # the rest; finished runs are skipped
 python3 evals/run_builds.py collect ../wcwd-runs/plan-a --check-sites
 python3 evals/convergence.py ../wcwd-runs/plan-a/manifest.json --out ../wcwd-runs/plan-a/convergence
 ```
@@ -84,18 +89,21 @@ python3 evals/convergence.py ../wcwd-runs/plan-a/manifest.json --out ../wcwd-run
 - **Prompt.** Both conditions get the brief's prompt followed by the brief itself, without its Prompt section. With-skill runs add `Use the world-class-website-design skill.` in front; the tests check that nothing else differs.
 - **Model and cap.** The same model (default `claude-sonnet-5-5`, the pilot's) and the same spending cap per run, `--max-budget-usd` (default $5).
 - **Order.** Run order is shuffled within rounds, so the conditions interleave and any drift during the batch falls on both.
-- **Tools.** The same allowed commands for both: Python, Node, and file and read-only shell commands, plus web search and fetch. Nobody is there to approve anything else, so other commands are denied and counted in `costs.md`. If one condition was denied much more often, the comparison is skewed.
-- **Settings.** Your user settings file and every MCP server are switched off for both conditions.
+- **Tools.** In Docker, both conditions get the same image and an unrestricted shell inside it. Without Docker, both get the same allow-list, and anything else is denied and counted in `costs.md`.
+- **Settings.** No MCP servers in either condition. Without Docker, your user settings file is also switched off.
+- **Environment.** Builders start with no Claude Code session variables from whatever launched the runner. A runner started from inside a Claude Code session would otherwise pass that session's variables to every builder, including its effort setting (`CLAUDE_EFFORT`) and session identity. `PWD` is set to the builder's own folder as a precaution. In Docker the container's environment is separate anyway; only the login from `--env-file` is passed in.
 
 **What it isolates.**
-- **The builder's folder.** Each builder works in an empty `work/` folder, and the prompt, results, and notes live beside it.
+- **The builder's folder.** Each builder works in an empty `work/` folder, and the prompt, results, and notes live beside it. In Docker that folder is all the builder can see.
 - **The skill copy.** For with-skill runs, the skill is installed at `work/.claude/skills/world-class-website-design/`, the way the main README's installation does it. It comes from a git commit, recorded in `plan.json` (uncommitted changes are not included). The copy leaves out `evals/` except `check_site.py`, so the builder cannot read the rubric, the briefs, the judge prompt, or the pilot's sites. The skill's links to the pilot are dead in that copy.
-- **The batch folder.** `prepare` refuses a batch folder inside this repository, or one with a `CLAUDE.md`, `AGENTS.md`, or project skills in any folder above it.
+- **The batch folder.** `prepare` refuses a batch folder inside this repository. Without Docker, it also refuses one with a `CLAUDE.md`, `AGENTS.md`, or project skills in any folder above it.
+
+**Without Docker** (omit `--docker`; `run` then needs `claude` on PATH and no `--env-file`), three things are not controlled:
+- **Your user-level setup.** Your `~/.claude/CLAUDE.md`, user skills, and plugins reach both conditions. That is fair between them, but it is not a clean machine.
+- **Python for the with-skill builder.** The skill tells it to run `python3 evals/check_site.py`, so it needs a `python3` with Playwright on PATH. `prepare` warns if there is none.
+- **Windows shells.** The allowed commands are written as Bash prefix rules. The first smoke test, on Windows, had nearly every command denied: builders reached for PowerShell and compound commands. Neither build could run a check, so neither was a fair test.
 
 **What it cannot control.**
-- **Your user-level setup.** Your `~/.claude/CLAUDE.md`, user skills, and plugins reach both conditions alike. That is fair between them, but it is not a clean machine. For that, run the batch in a fresh user account or container.
-- **Python for the with-skill builder.** The skill tells it to run `python3 evals/check_site.py`, so it needs a `python3` with Playwright on PATH. `prepare` warns if there is none, and a with-skill builder without its checker is not the skill as designed.
-- **Windows shells.** The allowed commands are written as Bash rules. A builder that uses another shell on Windows will have those commands denied. Run the batch from WSL, Linux, or macOS, or check the denied count after the smoke test.
 - **The cost figure.** It is what Claude Code reports at API prices (`total_cost_usd`). On a subscription the real cost is usage limits. Fields the output does not contain show as blank, so check the smoke test's `costs.md` before running the rest.
 - **The cap.** A build stopped by the cap, or by the time limit (`--timeout-min`, default 60), is marked unfinished and left out of the manifests. Re-run it or count it as a failure. Dropping it quietly favours whichever condition failed more.
 

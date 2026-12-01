@@ -18,7 +18,7 @@ Three steps, each its own command:
             take. With --check-sites it also runs evals/check_site.py on each built site.
 
 Usage (the defaults are Plan A: three briefs, three runs each, two conditions, eighteen builds):
-    python3 evals/run_builds.py prepare ../wcwd-runs/plan-a
+    python3 evals/run_builds.py prepare ../wcwd-runs/plan-a              # or add --docker wcwd-builder (recommended)
     python3 evals/run_builds.py run ../wcwd-runs/plan-a --dry-run        # print the commands, spend nothing
     python3 evals/run_builds.py run ../wcwd-runs/plan-a --limit 2        # smoke test: one build per condition
     python3 evals/run_builds.py collect ../wcwd-runs/plan-a              # read costs.md and both reports first
@@ -26,15 +26,22 @@ Usage (the defaults are Plan A: three briefs, three runs each, two conditions, e
     python3 evals/run_builds.py collect ../wcwd-runs/plan-a --check-sites
     python3 evals/convergence.py ../wcwd-runs/plan-a/manifest.json --out ../wcwd-runs/plan-a/convergence
 
-The run folder must be outside this repository, with no CLAUDE.md, AGENTS.md, or project skills in any folder
-above it; `prepare` refuses otherwise, because a builder would read them. Your user-level Claude Code setup
-(~/.claude) still applies, to both conditions alike; `run` drops your user settings file and every MCP server.
+Two ways to run a build:
+
+  * In Docker (prepare --docker IMAGE, run --env-file FILE). One throwaway container per build sees only that
+    build's work/ folder and has an unrestricted shell, Python with Playwright, and Node. None of your files or
+    your ~/.claude setup reach it. Build the image from evals/docker/Dockerfile. Recommended.
+  * On this machine. The run folder must be outside this repository, with no CLAUDE.md, AGENTS.md, or project skills
+    in any folder above it; `prepare` refuses otherwise. Only the commands in ALLOWED run without asking, and
+    everything else is denied. On Windows builders use PowerShell and compound commands, so nearly everything is
+    denied: the first smoke test showed it. Your user-level Claude Code setup (~/.claude) reaches both conditions.
 """
 from __future__ import annotations
 
 import argparse
 import io
 import json
+import os
 import random
 import shutil
 import statistics
@@ -70,6 +77,16 @@ ALLOWED = ["WebSearch", "WebFetch",
            "Bash(python *)", "Bash(python3 *)", "Bash(py *)", "Bash(node *)",
            "Bash(ls *)", "Bash(mkdir *)", "Bash(cp *)", "Bash(mv *)", "Bash(cat *)", "Bash(head *)", "Bash(tail *)",
            "Bash(wc *)", "Bash(find *)", "Bash(grep *)", "Bash(diff *)", "Bash(cd *)", "Bash(pwd)", "Bash(echo *)"]
+
+
+# Environment variables a builder must not inherit from whatever launched this script. When the runner is started
+# from inside a Claude Code session, the builders otherwise inherit that session's identity, effort setting, and
+# messaging socket (CLAUDECODE, CLAUDE_EFFORT, CLAUDE_CODE_SESSION_ID, ...). PWD is reset to work/ as a precaution:
+# it is inherited from the launching shell and names a different folder from the builder's real one.
+# Kept: what Claude Code needs to authenticate and find the user's configuration.
+ENV_KEEP = {"CLAUDE_CONFIG_DIR", "CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX"}
+DOCKER = ["docker"]
+AUTH_KEYS = ("CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_API_KEY")
 
 
 class RunError(Exception):
@@ -130,9 +147,33 @@ def settings_for(allowed: list[str]) -> dict:
     return {"permissions": {"allow": list(allowed), "defaultMode": "acceptEdits"}}
 
 
+def docker_command(plan: dict, work: Path, name: str, env_file: Path | None, docker: list[str] | None = None) -> list[str]:
+    """One throwaway container per build, which sees only that build's work/ folder.
+
+    Inside it the builder has an unrestricted shell (--dangerously-skip-permissions): the container is the boundary,
+    so nothing has to be approved and nothing is denied, for either condition. Authentication comes from env_file
+    (CLAUDE_CODE_OAUTH_TOKEN from `claude setup-token`, or ANTHROPIC_API_KEY), passed by file so the secret never
+    appears in a command line or in plan.json."""
+    cmd = [*(docker or DOCKER), "run", "--rm", "-i", "--name", name, "--shm-size=1g",
+           "-v", f"{work}:/work", "-w", "/work"]
+    if env_file:
+        cmd += ["--env-file", str(env_file)]
+    return cmd + [plan["docker"]["image"], "claude", "-p",
+                  "--model", plan["model"],
+                  "--output-format", "json",
+                  "--max-budget-usd", f"{plan['max_budget_usd']:g}",
+                  "--strict-mcp-config",
+                  "--dangerously-skip-permissions",
+                  "--no-session-persistence"]
+
+
+def container_name(item: dict) -> str:
+    return f"wcwd-{item['brief']}-{item['condition']}-{item['run']}-{os.getpid()}"
+
+
 def command(plan: dict, claude: list[str], settings_path: Path) -> list[str]:
-    """The claude invocation for one run. The prompt goes on stdin, not in argv, so no shell or Windows .cmd shim can
-    mangle its newlines or quotes."""
+    """The claude invocation for one run on this machine. The prompt goes on stdin, not in argv, so no shell or
+    Windows .cmd shim can mangle its newlines or quotes."""
     return [*claude, "-p",
             "--model", plan["model"],
             "--output-format", "json",
@@ -142,6 +183,14 @@ def command(plan: dict, claude: list[str], settings_path: Path) -> list[str]:
             "--strict-mcp-config",
             "--permission-prompts", "none",
             "--no-session-persistence"]
+
+
+def builder_env(base: dict, work: Path) -> dict:
+    """The environment for one builder: the caller's, minus any Claude Code session state, with PWD set to work/."""
+    env = {k: v for k, v in base.items()
+           if not (k.upper().startswith("CLAUDE") and k.upper() not in ENV_KEEP) and k.upper() not in ("PWD", "OLDPWD")}
+    env["PWD"] = str(work)
+    return env
 
 
 def parse_result(text: str) -> dict:
@@ -315,13 +364,37 @@ def preflight_python() -> str | None:
             "Install it (pip install playwright && python -m playwright install chromium) before `run`.")
 
 
+def docker_image(image: str) -> dict:
+    """The image's id and the Claude Code version inside it, so plan.json records exactly what built the sites."""
+    try:
+        image_id = subprocess.run([*DOCKER, "image", "inspect", "--format", "{{.Id}}", image], capture_output=True,
+                                  text=True, timeout=60, check=True).stdout.strip()
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise RunError(f"docker image {image!r} not found; build it first (see evals/docker/Dockerfile): {exc}")
+    version = tool_version([*DOCKER, "run", "--rm", image, "claude"])
+    return {"image": image, "image_id": image_id, "claude_version": version}
+
+
+def check_env_file(path: Path | None) -> None:
+    """Fail early, without printing the secret, if the container would have no way to log in."""
+    if path is None:
+        raise RunError("Docker runs need --env-file: a file with one line, CLAUDE_CODE_OAUTH_TOKEN=... (from "
+                       "`claude setup-token`) or ANTHROPIC_API_KEY=...")
+    try:
+        keys = {line.split("=", 1)[0].strip() for line in path.read_text(encoding="utf-8").splitlines() if "=" in line}
+    except OSError as exc:
+        raise RunError(f"cannot read --env-file {path}: {exc}")
+    if not keys & set(AUTH_KEYS):
+        raise RunError(f"{path} sets neither {' nor '.join(AUTH_KEYS)}")
+
+
 def prepare(root: Path, briefs: list[str], runs: int, seed: int, model: str, budget: float, commit: str,
-            claude: list[str] | None = None, repo: Path = REPO) -> dict:
+            claude: list[str] | None = None, repo: Path = REPO, docker: str | None = None) -> dict:
     root = root.resolve()
     if repo.resolve() in (root, *root.parents):
         raise RunError(f"{root} is inside this repository; a builder there could read the rubric and the briefs. "
                        "Choose a folder outside it.")
-    above = config_above(root)
+    above = [] if docker else config_above(root)  # a container sees only work/, so folders above it cannot leak
     if above:
         raise RunError("agent configuration above the run folder would reach the builders:\n  "
                        + "\n  ".join(map(str, above)) + "\nChoose a folder with none of these above it.")
@@ -337,6 +410,7 @@ def prepare(root: Path, briefs: list[str], runs: int, seed: int, model: str, bud
         texts[b] = path.read_text(encoding="utf-8")
         extract_prompt(texts[b])  # fail before creating anything
 
+    container = docker_image(docker) if docker else None
     full = git("rev-parse", commit, repo=repo).decode().strip()
     dirty = bool(git("status", "--porcelain", repo=repo).strip())
     root.mkdir(parents=True, exist_ok=True)
@@ -367,8 +441,9 @@ def prepare(root: Path, briefs: list[str], runs: int, seed: int, model: str, bud
         "briefs": briefs,
         "runs_per_cell": runs,
         "conditions": list(CONDITIONS),
-        "claude_version": tool_version(claude) if claude else None,
-        "allowed_without_asking": ALLOWED,
+        "claude_version": (container["claude_version"] if container else tool_version(claude) if claude else None),
+        "docker": container,
+        "allowed_without_asking": "everything, inside the container" if container else ALLOWED,
         "order": order,
     }
     (root / "plan.json").write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
@@ -387,15 +462,19 @@ def has_result(run_dir: Path) -> bool:
     return path.is_file() and parse_result(path.read_text(encoding="utf-8", errors="replace")).get("parsed", False)
 
 
-def execute(run_dir: Path, cmd: list[str], timeout_s: float) -> dict:
+def execute(run_dir: Path, cmd: list[str], timeout_s: float, container: str | None = None) -> dict:
     """Run one build. Writes result.json (claude's stdout), stderr.txt, and meta.json."""
     prompt = (run_dir / "prompt.txt").read_bytes()
     start, timed_out, code = time.time(), False, None
     try:
-        proc = subprocess.run(cmd, cwd=run_dir / "work", input=prompt, capture_output=True, timeout=timeout_s)
+        work = (run_dir / "work").resolve()
+        proc = subprocess.run(cmd, cwd=work, env=builder_env(dict(os.environ), work), input=prompt, capture_output=True,
+                              timeout=timeout_s)
         stdout, stderr, code = proc.stdout, proc.stderr, proc.returncode
     except subprocess.TimeoutExpired as exc:
         stdout, stderr, timed_out = exc.stdout or b"", exc.stderr or b"", True
+        if container:  # killing the docker client does not stop the container; stop it, or it keeps spending
+            subprocess.run([*DOCKER, "rm", "-f", container], capture_output=True, check=False)
     meta = {"started": datetime.fromtimestamp(start, timezone.utc).isoformat(timespec="seconds"),
             "wall_seconds": round(time.time() - start, 1), "exit_code": code, "timed_out": timed_out}
     (run_dir / "result.json").write_bytes(stdout)
@@ -413,12 +492,22 @@ def pick(pending: list[dict], limit: int | None) -> list[dict]:
     return picked[:limit]
 
 
-def run(root: Path, claude: list[str], jobs: int = 1, dry_run: bool = False, timeout_min: float = DEFAULT_TIMEOUT_MIN,
-        limit: int | None = None, out=sys.stdout) -> list[dict]:
+def run(root: Path, claude: list[str] | None, jobs: int = 1, dry_run: bool = False,
+        timeout_min: float = DEFAULT_TIMEOUT_MIN, limit: int | None = None, env_file: Path | None = None,
+        out=sys.stdout) -> list[dict]:
     root = root.resolve()
     plan = load_plan(root)
     settings = root / "settings.json"
-    cmd = command(plan, claude, settings)
+    if plan.get("docker"):
+        check_env_file(env_file)
+    elif not claude:
+        raise RunError("`claude` is not on PATH; pass --claude")
+
+    def cmd_for(item) -> list[str]:
+        if plan.get("docker"):
+            return docker_command(plan, (root / item["dir"] / "work").resolve(), container_name(item), env_file)
+        return command(plan, claude, settings)
+
     pending = [item for item in plan["order"] if not has_result(root / item["dir"])]
     todo = pick(pending, limit)
     ceiling = len(todo) * plan["max_budget_usd"]
@@ -426,11 +515,12 @@ def run(root: Path, claude: list[str], jobs: int = 1, dry_run: bool = False, tim
           f"({money(plan['max_budget_usd'])} per run); expect much less.", file=out)
     if dry_run:
         for item in todo:
-            print(f"  cd {root / item['dir'] / 'work'} && {' '.join(cmd)} < ../prompt.txt", file=out)
+            print(f"  cd {root / item['dir'] / 'work'} && {' '.join(cmd_for(item))} < ../prompt.txt", file=out)
         return []
 
     def one(item):
-        meta = execute(root / item["dir"], cmd, timeout_min * 60)
+        meta = execute(root / item["dir"], cmd_for(item), timeout_min * 60,
+                       container=container_name(item) if plan.get("docker") else None)
         parsed = parse_result((root / item["dir"] / "result.json").read_text(encoding="utf-8", errors="replace"))
         print(f"  {item['dir']}: exit {meta['exit_code']}, {meta['wall_seconds']:.0f}s, "
               f"{money(parsed.get('cost_usd')) if parsed.get('parsed') else 'no result'}", file=out, flush=True)
@@ -498,6 +588,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--max-budget-usd", type=float, default=DEFAULT_BUDGET_USD, help="cap per run, the same for both conditions")
     p.add_argument("--commit", default="HEAD", help="skill commit to install (default HEAD; uncommitted changes are not included)")
     p.add_argument("--claude", default=shutil.which("claude"), help="path to the claude executable")
+    p.add_argument("--docker", metavar="IMAGE", default=None,
+                   help="run every build in a throwaway container from this image (see evals/docker/Dockerfile)")
     r = sub.add_parser("run", help="run the builds that have no result yet; SPENDS MONEY")
     r.add_argument("root", type=Path)
     r.add_argument("--dry-run", action="store_true", help="print the commands and the spending ceiling, run nothing")
@@ -506,6 +598,8 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--limit", type=int, default=None,
                    help="run only this many, starting with one of each condition (use 2 for a smoke test)")
     r.add_argument("--claude", default=shutil.which("claude"), help="path to the claude executable")
+    r.add_argument("--env-file", type=Path, default=None,
+                   help="Docker runs: file with CLAUDE_CODE_OAUTH_TOKEN=... or ANTHROPIC_API_KEY=... for the containers")
     c = sub.add_parser("collect", help="summarize costs and write the manifests")
     c.add_argument("root", type=Path)
     c.add_argument("--check-sites", action="store_true", help="also run evals/check_site.py on each built site (needs Playwright)")
@@ -515,24 +609,27 @@ def main(argv: list[str] | None = None) -> int:
         if args.step == "prepare":
             seed = args.seed if args.seed is not None else random.SystemRandom().randrange(2**31)
             plan = prepare(args.root, args.briefs, args.runs, seed, args.model, args.max_budget_usd, args.commit,
-                           claude=[args.claude] if args.claude else None)
+                           claude=[args.claude] if args.claude else None, docker=args.docker)
             n = len(plan["order"])
             print(f"Prepared {n} runs in {args.root.resolve()} (skill {plan['skill_commit'][:12]}, model {plan['model']}, "
                   f"seed {seed}). Nothing has run yet.")
             if plan["skill_tree_dirty"]:
                 print("Note: this repository has uncommitted changes. They are NOT in the installed skill, which is the commit above.")
-            if not args.claude:
-                print("Note: `claude` is not on PATH; pass --claude to `run`.")
-            warning = preflight_python()
-            if warning:
-                print(f"Warning: {warning}")
+            if plan["docker"]:
+                print(f"Builds will run in containers from {plan['docker']['image']} ({plan['claude_version']}); "
+                      "`run` needs --env-file.")
+            else:
+                if not args.claude:
+                    print("Note: `claude` is not on PATH; pass --claude to `run`.")
+                warning = preflight_python()
+                if warning:
+                    print(f"Warning: {warning}")
             print(f"Most this batch can spend: {money(n * plan['max_budget_usd'])}. "
                   f"Next: python3 evals/run_builds.py run {args.root} --dry-run")
         elif args.step == "run":
-            if not args.claude:
-                raise RunError("`claude` is not on PATH; pass --claude")
-            run(args.root, [args.claude], jobs=args.jobs, dry_run=args.dry_run, timeout_min=args.timeout_min,
-                limit=args.limit)
+            run(args.root, [args.claude] if args.claude else None, jobs=args.jobs, dry_run=args.dry_run,
+                timeout_min=args.timeout_min, limit=args.limit,
+                env_file=args.env_file.resolve() if args.env_file else None)
             if not args.dry_run:
                 print(f"Next: python3 evals/run_builds.py collect {args.root} --check-sites")
         else:
