@@ -2,12 +2,16 @@
 """Check an agent's final response against the skill's reporting contract.
 
 This measures whether the report has the required parts and avoids overclaiming.
-It does not judge whether the claims in the report are true; that needs the
+It does not judge whether most claims in the report are true; that needs the
 site checker (check_site.py) and a human or judge reading the output.
+
+With --project it also checks two claims against the files they should have left: the seeds in the report against
+the dealer's draw log (deals.jsonl), and a claim to have measured references against the teardown.md files kept.
 
 Usage:
     python3 evals/check_report.py report.md          # human-readable
     python3 evals/check_report.py report.md --json   # machine-readable
+    python3 evals/check_report.py report.md --project path/to/project
 
 Exit status is 1 if any check fails (warnings do not fail).
 """
@@ -30,6 +34,55 @@ GALLERY_HOSTS = ("awwwards.com", "siteinspire.com", "siteofsites.co", "curated.d
 MEASURE_TOOL = re.compile(r"analyze_site|teardown|measuring script|site analy[sz]er")
 NEGATED_RUN = re.compile(r"(\b(not|never|no|without)\b|n[o']t\b)\W+(?:[\w`'.-]+\W+){0,3}?"
                          r"(run|ran|use|used|measure|measured|teardowns?|analy[sz]e|analyze_site)")
+
+
+REPORTED_SEED = re.compile(r"\bseeds?\b\W{0,4}(\d{2,10})")
+SKIP_DIRS = {".git", ".claude", "node_modules", "__pycache__"}
+
+
+def _files(project: Path, name: str) -> list[Path]:
+    """Files called `name` under the project, outside tool and dependency folders."""
+    return sorted(p for p in project.rglob(name) if not SKIP_DIRS & set(p.relative_to(project).parts[:-1]))
+
+
+def check_evidence(text: str, project: Path, measured: bool) -> list[dict]:
+    """Check two claims against the files they should have left in the project folder.
+
+    Plan C: two builders said they measured reference sites and kept no output, and two passed seeds of their own.
+    A report's word is all a reader has unless the output is kept, so the dealer logs every draw (deals.jsonl) and
+    analyze_site.py writes teardown.md files; this compares the report with them.
+    """
+    results = []
+    logs = _files(project, "deals.jsonl")
+    logged: dict[int, dict] = {}
+    for log in logs:
+        for line in log.read_text(encoding="utf-8").splitlines():
+            try:
+                entry = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(entry, dict) and isinstance(entry.get("seed"), int):
+                logged.setdefault(entry["seed"], entry)
+    reported = {int(s) for s in REPORTED_SEED.findall(text.casefold())}
+    if not reported and not logged:
+        results.append(_check("deals-logged", "pass", "No dealt directions to check."))
+    elif not logs:
+        results.append(_check("deals-logged", "warn", f"The report names seed(s) {sorted(reported)}, but the project has "
+                                                      "no deals.jsonl, so the draw cannot be checked."))
+    else:
+        unlogged, unreported = sorted(reported - set(logged)), sorted(set(logged) - reported)
+        problems = ([f"seed(s) {unlogged} in the report are not in the draw log"] if unlogged else []) + \
+                   ([f"logged seed(s) {unreported} are not in the report"] if unreported else [])
+        results.append(_check("deals-logged", "warn" if problems else "pass",
+                              "; ".join(problems).capitalize() + "." if problems
+                              else f"Every draw in the log ({len(logged)}) is in the report, and no other seed is."))
+    if measured:
+        kept = _files(project, "teardown.md")
+        results.append(_check("teardowns-kept", "pass" if kept else "warn",
+                              f"{len(kept)} teardown.md file(s) in the project." if kept
+                              else "The report says references were measured, but the project holds no teardown.md, "
+                                   "so the claim cannot be checked."))
+    return results
 
 
 def _gallery(cell: str) -> str | None:
@@ -74,10 +127,15 @@ def _check(id_: str, status: str, detail: str) -> dict:
     return {"id": id_, "status": status, "detail": detail}
 
 
-def check_report(text: str) -> list[dict]:
-    """Return a list of {id, status, detail}; status is pass, fail, or warn."""
+def check_report(text: str, project: Path | None = None) -> list[dict]:
+    """Return a list of {id, status, detail}; status is pass, fail, or warn.
+
+    With `project`, the folder the site was built in, also check the report's seeds and measurements against the draw
+    log and the teardowns kept there (check_evidence).
+    """
     lower = text.casefold()
     results: list[dict] = []
+    measured = False
 
     # 1. Reference-comparison table.
     found = None
@@ -181,6 +239,8 @@ def check_report(text: str) -> list[dict]:
             hits.append(f"'{snippet}' ({reason})")
     results.append(_check("no-overclaims", "warn" if hits else "pass",
                           "; ".join(hits[:5]) if hits else "No overclaiming phrases found."))
+    if project is not None:
+        results += check_evidence(text, project, measured)
     return results
 
 
@@ -196,8 +256,12 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("report", type=Path, help="file containing the agent's final response")
     ap.add_argument("--json", action="store_true", help="print JSON instead of text")
+    ap.add_argument("--project", type=Path, help="the folder the site was built in: also check the report's seeds "
+                    "against its deals.jsonl and its measurement claims against the teardown.md files kept there")
     args = ap.parse_args(argv)
-    results = check_report(args.report.read_text(encoding="utf-8"))
+    if args.project is not None and not args.project.is_dir():
+        ap.error(f"--project {args.project} is not a folder")
+    results = check_report(args.report.read_text(encoding="utf-8"), args.project)
     summary = summarize(results)
     if args.json:
         print(json.dumps({"checks": results, "summary": summary}, indent=2))

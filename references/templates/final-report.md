@@ -14,7 +14,7 @@ Big idea: This site feels like [___] because [___].
 
 Signature moment: [trigger, change, timing, reduced-motion and mobile alternatives]. (Required for expressive and experimental; write "none, restrained project" otherwise.)
 
-Directions considered: [three, one line each, and the seed]. Assigned: [letter], overridden: [no, or the axis and the brief requirement it failed]. Obvious default: [what you would have reached for], rejected or kept because [one sentence]. (Required for expressive and experimental.)
+Directions considered: [three, one line each, and the seed; every seed in `deals.jsonl` if you dealt more than once]. Assigned: [letter], overridden: [no, or the axis and the brief requirement it failed]. Obvious default: [what you would have reached for], rejected or kept because [one sentence]. (Required for expressive and experimental.)
 
 Key decisions: [typography, color, layout, imagery, and the reason for each.]
 
@@ -26,7 +26,7 @@ Key decisions: [typography, color, layout, imagery, and the reason for each.]
 
 | Reference (URL) | Observed | Adapted | Why |
 | --- | --- | --- | --- |
-| [https://example.com, a page you actually inspected] | [A specific observation: type scale, composition, interaction] | [How you transformed it for this brand] | [How it serves the audience and task] |
+| [https://example.com, a page you actually inspected] | [A specific observation: type scale, composition, interaction. If measured, the `teardown/<name>` folder it came from] | [How you transformed it for this brand] | [How it serves the audience and task] |
 
 If you could not inspect any reference, replace the table with: "No external reference verified", and say what you worked from instead. Separate what you observed from what you assumed.
 

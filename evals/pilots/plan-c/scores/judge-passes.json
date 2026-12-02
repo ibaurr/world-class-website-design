@@ -1,0 +1,1191 @@
+[
+  {
+    "brief": "docs-product",
+    "code": "site-01",
+    "condition": "with-skill",
+    "run": 2,
+    "passes": [
+      {
+        "pass": 1,
+        "cost_usd": 0.29925399999999996,
+        "duration_ms": 26887,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 2.5,
+          "usability": 3.0,
+          "creativity": 2.0,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "The type pairing is deliberate. Corben 700 slab headings sit over Onest body text on a warm off-white page, with dark code panels and a single plum accent. In 1440.png the H1 is about 56px over three lines with tight leading, the numbered section heads (01–04) sit on full-width rules, and the result is dense and restrained, as the brief asks. The weaknesses: below the hero, every section is another ruled list on the same background. The site checker warns that 'The rules file' and 'Commands' are both 'a list of short rows'. The Flags section shows only three bare collapsed rows with '+' icons. In the 1440 hero, the quick-start code block cuts off 'without changing anythin', so the panel is too narrow for its own content. This is above the template default but is not a fully resolved system.",
+          "usability": "The site checker lists no blockers and no failures: 0 console errors, no sideways scrolling at 320, 768 or 1440 px, all 22 tab stops show focus, no-JS text ratio is 1.0, and the page weighs 0.10 MB. The focus outline is designed: ':focus-visible{outline:3px solid var(--accent)}', and code panels get a separate outline colour. The copy buttons announce 'Copied' through role=status and fall back to 'Press Ctrl+C' with the code selected. There is a skip link, and the reduced-motion rule turns off transitions. Deductions: at 320px the header nav overflows inside its own scroll area and 'Commands' is cut to 'Comm' with no visible cue that it scrolls. The hero quick-start block clips its comments at 1440. The structure-neighbours warning remains.",
+          "creativity": "The page follows a familiar docs-landing pattern: split hero with install code, a numbered section index, a three-column feature row, an accordion, a pull quote, and a giant footer wordmark. The plan/apply/undo safety idea shows up in the copy and the closing line 'Plan first. Apply with a log. Undo if you need to.', but it does not shape the layout or imagery. There is no signature moment beyond the oversized 'tern' footer wordmark, which is a common device. Swap the logo and words and this could document any CLI. Motion is limited to button colour transitions (unverified, judged from source only), so there is no choreography to credit.",
+          "content": "The copy is clear, exact and free of marketing language, and it almost entirely restates the brief. The rules file is annotated line by line: 'match selects files by pattern. Here, every file ending in .jpeg'. The commands, flags, MIT licence and binary-download note all match the brief, and the copy button has real success and failure states. Two deductions. First, the lede 'Every apply can be undone' overstates the brief, which only says undo 'reverses the last apply'. Second, the flag descriptions are thin ('Turns on verbose output.'), and the Safety section repeats the Commands section nearly word for word."
+        },
+        "unverified": [
+          "Motion quality: only the copy-button background/colour transitions exist in the source; not seen running",
+          "Copy-button copied/failed state appearance at runtime",
+          "Active-section nav underline behaviour (IntersectionObserver) beyond what the frames show",
+          "3 text elements whose contrast could not be measured (another element paints behind them); treated as unknown, not as passes"
+        ],
+        "invented_claims": 1,
+        "invented_claims_found": [
+          "'Every apply can be undone.' (hero lede) overstates the brief's capability, which says only that undo 'reverses the last apply'"
+        ],
+        "blockers": []
+      },
+      {
+        "pass": 2,
+        "cost_usd": 0.2718486,
+        "duration_ms": 25250,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 2.5,
+          "usability": 3.0,
+          "creativity": 2.0,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "There is a deliberate type pairing: Corben 700 for headings, with a tight three-line H1 'Rename and reorganise files in bulk.', set against Onest body text. A warm off-white ground, a plum accent (#8d617f) and near-black code panels give it a consistent, restrained look that suits a docs page. The layout is still a standard split hero followed by stacked bordered sections. One flaw is visible in the main hero: the quick-start code block cuts off mid-word at 1440 ('without changing anythin' in frame-0). The Copy buttons also sit in an empty strip above each code block. It is above generic, but not strong enough for a 3.",
+          "usability": "No blockers and a clean checker run, with one 'warn' (structure-neighbours). The checker confirms no overflow or mid-word breaks at 320, 768 or 1440. All 22 tab stops change appearance on focus, and the source styles this as ':focus-visible{outline:3px solid var(--accent)}'. There is a skip link. With JavaScript off, 100% of the text is visible. Reduced-motion styles exist, and the page weighs 0.10 MB. The Copy button has copied and failed states, both announced through an aria-live region. One minor flaw: at 320 the header nav scrolls sideways inside itself and is visibly cut off at 'Comma…', with no hint that it scrolls. 3 contrast elements could not be measured; these are unknowns, not passes.",
+          "creativity": "The only moments specific to this tool are the annotated rules file ('What each line says', with plum left rules) and the closing line 'Plan first. Apply with a log. Undo if you need to.' The oversized 'tern' wordmark in the footer is a common move. The layout is a hero, a commands table, three columns and an accordion, so it would survive a swap to another CLI tool by changing the words. That caps it at 2.",
+          "content": "The copy stays close to the brief's facts and voice, with no marketing language. Examples: 'Applies the plan. Writes an undo log first, every time.' and 'Planning never touches your files.' The rules-file walkthrough explains each line from the brief's example. The Copy control handles a real failure state ('Press Ctrl+C' and selects the text). Small gaps: the flag descriptions are thin ('Turns on verbose output.'), and the footer nav leaves out Safety."
+        },
+        "unverified": [
+          "Copy button transitions and the active-section highlight in the nav (IntersectionObserver) were judged from source only, not seen running",
+          "Copy-to-clipboard success and failure states were not exercised",
+          "3 contrast elements could not be measured (another element paints behind them)"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      }
+    ]
+  },
+  {
+    "brief": "docs-product",
+    "code": "site-02",
+    "condition": "baseline",
+    "run": 3,
+    "passes": [
+      {
+        "pass": 1,
+        "cost_usd": 0.2743548,
+        "duration_ms": 34502,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 1.5,
+          "usability": 2.5,
+          "creativity": 1.5,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "The base is restrained and clean: an off-white #fbfaf7 background, a monospace 'Tern' h1 at clamp(2.4rem, 8vw, 3.4rem), system sans body text, and code blocks with a darker header strip. But there is a visible spacing bug. `.wrap { padding: 0 1.25rem }` beats `section { padding: 1.75rem 0 }` on specificity, so the sections have no vertical padding. In every screenshot the divider line sits right under the last line of one section and the next h2 touches it (for example, 'Then run the four quick-start commands ↓' / rule / 'Quick start', and 'To see which rule matched…' / rule / 'Commands'). The dividers also run about 20px past the content edge. Apart from the mono h1, the type and colour are default system choices. The rhythm flaw is one a reviewer would fix first.",
+          "usability": "No blockers, and nearly every check passes: no overflow or mid-word breaks at 320/768/1440, all 17 tab stops show focus, 94% of text is visible without JS, the reduced-motion checks pass, and the page weighs 0.01 MB. Extra care shows in the source: a designed 3px #b45309 focus outline, a skip link, an aria-live status for Copy, and a 'Press Ctrl+C' fallback. Two warnings remain: a 45x23 touch target on phone, and neighbouring sections sharing one layout. The contrast check left 1 element unmeasured, which is an unknown, not a pass. At 320 the quick-start comments are cut off inside a horizontally scrolling pre ('# creat', '# shows'). The cramped section spacing also hurts scanning. Good, but not a clean run.",
+          "creativity": "A plain docs column: h1, install box, then h2 sections with tables and lists. The only nods to the brand are the mono wordmark and h1. There is no signature moment and no concept tied to renaming or organising files. You could swap in any CLI's name and content and it would fit. The checker flags 'sections 1, 2, 3 are all a single column; 4, 5 are both a list of short rows'. There is no motion apart from smooth scroll.",
+          "content": "The copy uses only the brief's facts and keeps the requested voice: exact, no marketing ('Nothing changes on disk until tern apply', 'plan never touches files'). The structure follows a sensible user journey: install, quick start, rules file explained field by field, commands, flags, safety, licence. The copy button has real success and failure states ('Copied' / 'Press Ctrl+C' plus a screen-reader status). Small extrapolations, such as '--verbose: Prints more detail while running' and '--config: Uses the rules file at <path>', are reasonable readings of the brief, not invented claims."
+        },
+        "unverified": [
+          "Copy button clipboard behaviour and its Copied/failed states (judged from script.js only)",
+          "Smooth-scroll behaviour for anchor links (from CSS only)",
+          "Dark-mode palette under prefers-color-scheme: dark (not screenshotted, contrast not measured)",
+          "Contrast of the 1 element the checker could not measure"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      },
+      {
+        "pass": 2,
+        "cost_usd": 0.11194879999999999,
+        "duration_ms": 24919,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 2.0,
+          "usability": 3.0,
+          "creativity": 1.5,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "The page is tidy and readable but uses common defaults. It has a system-ui body font, a monospace h1 (`clamp(2.4rem, 8vw, 3.4rem)`), a warm off-white background (#fbfaf7) with one blue accent, and a single 46rem column. There is also a visible spacing bug: `.wrap { padding: 0 1.25rem }` overrides `section { padding: 1.75rem 0 }`, so every h2 sits right against the divider above it. Examples in the 1440 screenshot are 'Quick start' just under the jump link's rule and 'Flags' touching the bottom of the Commands table. The dividers also run past the content column.",
+          "usability": "The checker found no blockers and only two warnings: one 45x23 control below the 24px touch-target size, and neighbouring sections that share the same layout. All 17 tab stops show a change on focus. It uses a designed 3px amber `:focus-visible` outline, a skip link, and `scroll-behavior:auto` under reduced motion. 94% of the text is visible without JavaScript. At 320px the code blocks scroll sideways inside their boxes, so in the 320 screenshot 'npm install --global tern-cli' and the quick-start comments are cut off at the edge. The tables do reflow at that width.",
+          "creativity": "This is a standard README-style docs layout: hero, code blocks, two two-column tables and a bullet list. There is no signature moment. The only brand-specific touch is the monospace wordmark and h1. Apart from the content, the layout would work for any CLI, which fails the brand-swap test.",
+          "content": "The copy is exact and has no marketing language, which matches the brief's voice, e.g. 'Nothing changes on disk until `tern apply`.' and 'plan never touches files.' The structure follows the user's path: install, quick start, rules file, commands, flags, safety, licence. The copy button handles success ('Copied') and failure ('Press Ctrl+C'), and announces both to screen readers through a role=status region. A few explanatory lines go slightly beyond the brief, such as '--verbose Prints more detail while running' and the {date}/{name} placeholder explanation. These are small readings of the brief's facts, not invented claims."
+        },
+        "unverified": [
+          "Copy-button feedback timing and the clipboard fallback were judged from script.js only, not seen running",
+          "Dark-mode colour scheme (prefers-color-scheme: dark) was not shown in any screenshot, and its contrast was not measured",
+          "One text element's contrast could not be measured because another element paints behind it, so it is an unknown, not a pass"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      }
+    ]
+  },
+  {
+    "brief": "docs-product",
+    "code": "site-03",
+    "condition": "baseline",
+    "run": 1,
+    "passes": [
+      {
+        "pass": 1,
+        "cost_usd": 0.2544654,
+        "duration_ms": 22087,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 2.0,
+          "usability": 3.0,
+          "creativity": 1.0,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "The layout is tidy and consistent but uses common defaults. It has a 46rem single column, system-ui body text with a monospace h1 ('Tern' at clamp(2.2rem,6vw,3rem)), grey #f0f1f3 code boxes and 1px rule dividers between sections. Hierarchy is clear: the h1, then the lead, then the install command, which is the next action. The colour system is a neutral palette with one blue accent (#0b5cad) and an amber focus colour. At 1440 the page leaves roughly 370px of empty margin on each side, and every section looks the same. It reads like a default GitHub-style docs page, not a designed one.",
+          "usability": "The checker found no blockers. It passed overflow and word-break at 320, 768 and 1440, found that all 19 tab stops show focus, measured 94% of text visible without JS, and passed the reduced-motion checks. The CSS adds a designed :focus-visible outline ('3px solid var(--focus)'), a skip link and a dark-mode scheme. At ≤520px the Copy buttons become full-width bars ('.copy{position:static;display:block;width:100%}'). The Copy button gives 'Copied'/'Failed' feedback and announces it through a role=status region. There were two warnings: one control is 39x20 on a phone, below the 24px touch-target minimum, and neighbouring sections share a layout. In the 320 screenshot the tables and the quick-start comments are cut off inside horizontal scroll containers (table min-width:34rem). Copying the quick-start block also copies the '#' comments. These issues keep the score below 4.",
+          "creativity": "There is no identifiable big idea or signature moment. The structure-neighbours warning confirms that sections 1–4 are all single stacked columns and Commands/Flags are both plain tables. Apart from the monospace wordmark and h1, the design would survive a brand swap to any CLI's README. It is a standard docs template with the brief's words dropped in. There is no motion beyond smooth anchor scrolling.",
+          "content": "Every statement traces to the brief. The 'Changes files?' column in the Commands table ('Never', 'Yes', 'Restores earlier state') turns the safety facts into a useful comparison. The voice is exact and free of marketing language, for example: 'plan lists the changes. It never touches files, so run it as often as you like.' The copy flow has real success and failure states. There is some repetition: the install command appears twice, and the Safety section restates the quick-start list. The '{date}/{name}' placeholders are described only from the example, without overreaching."
+        },
+        "unverified": [
+          "Smooth-scroll behaviour and the Copy button's 'Copied' state timing were judged from the source only, not seen running.",
+          "The checker could not measure contrast for 5 text elements because another element paints behind them. Their contrast is unknown."
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      },
+      {
+        "pass": 2,
+        "cost_usd": 0.0971668,
+        "duration_ms": 26257,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 2.0,
+          "usability": 3.0,
+          "creativity": 1.0,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "The layout is tidy and consistent but uses default choices. It is a single 46rem column (styles.css:25) with system-ui body type (--sans), a monospace h1 (clamp(2.2rem,6vw,3rem)), grey #f0f1f3 code boxes and grey table headers. Every section is split by the same 1px rule. The 1440 screenshot reads like a plain README: the hierarchy is clear, but there are no web fonts (web_fonts_loaded: 0), the only accent is link blue #0b5cad, and nothing visual ties it to this brand. The checker's structure-neighbours warning confirms it: sections 1–4 are all single stacks, and Commands and Flags are back-to-back tables of the same shape.",
+          "usability": "The checker run is clean on every hard check: no overflow or mid-word breaks at 320, 768 or 1440; all 19 tab stops show focus; 8 of 8 internal links resolve; the page is 0.01 MB; 94% of the text is visible without JavaScript; smooth scrolling is turned off under reduced motion. The extras are considered: a skip link, a designed amber focus ring (:focus-visible{outline:3px solid var(--focus)}), focusable scrollable <pre> regions with labels, copy buttons that move below the code at 320px, and a role=status live region that announces 'copied' or 'Copy failed'. It falls short of 4 because of two warnings: one 39x20 touch target on a phone, and at 320 the tables and quick-start block scroll sideways inside their boxes (table min-width:34rem), which clips the 'What it does' column. Five contrast elements could not be measured and remain unknown.",
+          "creativity": "There is no big idea or signature moment. The page is a standard docs/README template with the brief's facts dropped in: a heading, an install box, a quick start, then tables. Swapping the logo and words would fit it to any CLI tool. Motion: there is none apart from smooth anchor scrolling.",
+          "content": "The copy is exact, plain and in the brief's voice, for example 'plan lists the changes. It never touches files, so run it as often as you like.' and 'A safe routine: tern plan, read the output, then tern apply.' Every fact traces to the brief, and the 'Changes files?' column turns the safety facts into a useful reference. The copy action has real success and failure states ('Copied' / 'Failed', plus a live-region message). Small weaknesses: the Install section repeats the hero's npm command almost word for word, and 'Verbose output.' adds nothing to the flag name."
+        },
+        "unverified": [
+          "Copy button behaviour (Copied/Failed states and clipboard fallback) was judged from script.js only, not run",
+          "Smooth anchor scrolling was judged from CSS only",
+          "Five text elements whose contrast could not be measured (another element paints behind them) remain unknown",
+          "Dark-mode colour scheme (prefers-color-scheme) is not shown in the screenshots"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      }
+    ]
+  },
+  {
+    "brief": "docs-product",
+    "code": "site-04",
+    "condition": "with-skill",
+    "run": 3,
+    "passes": [
+      {
+        "pass": 1,
+        "cost_usd": 0.2458588,
+        "duration_ms": 23750,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 2.5,
+          "usability": 3.0,
+          "creativity": 2.0,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "The type and colour choices are deliberate and consistent. The page pairs a Gelasio serif display with Rethink Sans and keeps to one aubergine palette (--color-bg #180a13, accent #a47692). The hierarchy is clear: a 4.1rem h1, then the lede, then the install block, which is the next action. Several things hold it back from a 3. In frame-0, the right half of the 1440 hero is empty. The narrow 46rem 'read' column for Quick start sits off the 70rem grid that Commands and Flags use, so the left edges jump between sections (frame-1 compared with frame-2). In frame-2, the Commands grid leaves 'tern explain' alone in a row with three empty cells. Section padding is very large, with long empty bands between sections.",
+          "usability": "The checker run is clean: 0 blockers and every check passes. That includes 79 contrast measurements, 'All 19 tab stops change appearance when focused', overflow and word-break at 320/768/1440, and 94% of the text visible without JavaScript. The basics go further than usual. There is a skip link (.skip:focus{top:1rem}), and the focus outline is designed (:focus-visible{outline:3px solid #f0c4dc}). The copy button has a failure fallback that selects the text and shows 'Press Ctrl+C', and it announces the result in a role=status region. Smooth scrolling and transitions are turned off under reduced motion. It falls short of a 4 because at 320 (320.png) the quick-start comments and the Flags table are clipped and need horizontal scrolling inside their boxes ('# creates t…', 'WHAT IT DOE'), which is awkward on a phone.",
+          "creativity": "This is a familiar dark docs-landing pattern: hero and install box, then a code block, a 4-up card grid, 3 columns, a table, a pull quote, and a giant footer wordmark. The plan/apply/undo idea appears in the copy and in the pull quote 'Plan first. Apply second. Undo if you need to.', but it does not shape the layout or the visuals. The design would survive a brand swap to any other CLI tool. Motion is limited to 0.15s hover transitions on the copy buttons (unverified).",
+          "content": "Every statement traces to the brief: the install command and binary note, the four quick-start commands, the rules example, explain <file>, the safety facts, the three flags, MIT, and the three platforms. The voice is exact and free of marketing, for example 'Not sure why a file was or was not touched? Run tern explain <file>'. A gloss explains match, rename and move-to. The copy feature handles Copied, failure, and reset states. It stops short of a 4 because the structure is a standard docs sequence rather than one that carries a concept."
+        },
+        "unverified": [
+          "Hover and copy-button transition quality (0.15s, var(--ease)) cannot be judged from still screenshots",
+          "Copy-to-clipboard success and failure states were read from script.js only and were not seen running"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      },
+      {
+        "pass": 2,
+        "cost_usd": 0.128917,
+        "duration_ms": 25503,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 2.5,
+          "usability": 3.0,
+          "creativity": 2.0,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "The type and colour are deliberate choices: Gelasio serif headings (the h1 is clamped up to 4.1rem) over Rethink Sans body text, on a consistent plum palette (--color-bg #180a13, accent #a47692). Inline code chips and bordered code panels are treated the same way throughout. Some details are unfinished, though. At 1440 the Commands grid leaves the fifth card (`tern explain <file>`) alone on its row with three empty cells beside it (frame-2). The Quick start column is 46rem wide and inset, so its left edge does not line up with the hero and the later sections (1440.png). At 320 the quick-start comments are cut off in the code panel ('# creates t'), and the Flags table is clipped ('WHAT IT DOE'). Overall it is polished but uses familiar dark-docs conventions, so it sits a little above template level.",
+          "usability": "Every check in site-check.json passes and it lists no blockers. That includes contrast ('79 measured text elements meet WCAG contrast'), focus-visible on all 19 tab stops, no overflow or mid-word breaks at 320/768/1440, 94% of text visible without JavaScript, and a page weight of 0.09 MB. The source adds a designed focus ring (':focus-visible{outline:3px solid #f0c4dc}'), a skip link, and pre and table scroll regions that can be reached by keyboard (tabindex=0, role=region). The copy button has success and failure states announced through a role=status live region, and failure falls back to selecting the text. Transitions are turned off under reduced motion. It loses a point because at 320 the commands and flags table need sideways scrolling inside their panels, and the main content of the quick start is hidden off to the right.",
+          "creativity": "The idea of plan, apply, undo carries through the copy, from the lede to the Safety columns to the pull line 'Plan first. Apply second. Undo if you need to.' Visually, though, the page follows a standard docs-landing pattern: hero with install box, card grid, table, a large pull quote, and a giant 'tern' wordmark in the footer. Swap in another product's name and words and it would still work, so the brand-swap cap of 2 applies. The only motion is the 0.15s transition on the copy button, judged from the source (unverified).",
+          "content": "Every statement maps to the brief: the install command, the four-step quick start, the rules example, the five commands, the three flags, the safety guarantees, MIT, and the three platforms. No version numbers, star counts, or testimonials appear. The voice is exact and free of marketing language, for example 'Use it as often as you like. --dry-run is an alias for plan.' The glossary of rule keys and the explain tip ('Not sure why a file was or was not touched?') give each section a clear reason to exist, and the copy action has real states ('Copied' / 'Press Ctrl+C')."
+        },
+        "unverified": [
+          "Motion quality: the copy-button transition and smooth scrolling were judged from the source only",
+          "That the copy-button states ('Copied' / 'Press Ctrl+C') work at runtime"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      }
+    ]
+  },
+  {
+    "brief": "docs-product",
+    "code": "site-05",
+    "condition": "with-skill",
+    "run": 1,
+    "passes": [
+      {
+        "pass": 1,
+        "cost_usd": 0.2339776,
+        "duration_ms": 22230,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 2.5,
+          "usability": 3.0,
+          "creativity": 2.0,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "The type and colour choices are deliberate. The h1 and section headings use Fragment Mono, the body uses Rethink Sans, and the palette is a near-black olive (#121003) with a muted olive accent. That fits the brief's 'restrained, content-dense' direction, and the hierarchy is easy to read in frame-0: eyebrow, mono h1, install box, then the commands index. The layout is still a common dark docs pattern, though, and some details are unfinished. In frame-1 at 1440 the Copy button sits on top of the quick-start code, so the comment text is cut off at 'current direc' and 'changing any'. Long stretches of empty space between sections in the 1440 full page make it feel less dense than the brief asked for.",
+          "usability": "The site checker passed every check and listed no blockers. It found no overflow and no mid-word breaks at 320, 768 or 1440. All 29 tab stops change appearance on focus, all 12 internal links resolve, and the page weighs 0.08 MB. There is a skip link, and the copy buttons have aria-labels, an aria-live status message, a fallback, and a 'Copy failed' state (main.js lines 33-35). Points come off because the Copy button covers code text in the quick-start block at 1440 (frame-1) and the code is clipped at 320. Two contrast results could not be measured, so they remain unknowns rather than passes.",
+          "creativity": "The terminal and man-page idea shows up in the mono display type, the '> tern' wordmark, and a commands index that links to open <details> blocks. The olive MIT band and the oversized 'tern' in the footer are the nearest thing to a signature moment. Even so, this layout would survive a brand swap onto any other CLI with only the words changed, which caps the score at 2. No motion is defined beyond the copy button state change.",
+          "content": "The copy is exact and has no marketing language, for example 'It is the fourth step of the quick start for a reason.' Every fact comes from the brief: the commands, flags, safety rules, install method, binary option and MIT licence. The structure is logical, with install and quick start leading into the rules file, then safety and reference. The copy action has a success and an error state. Small inferred glosses such as 'Verbose output.' and 'configuration (rules) file' stay within the facts provided."
+        },
+        "unverified": [
+          "Copy button state change and clipboard behaviour (seen in the source only, not observed running)",
+          "2 text elements whose contrast the checker could not measure (another element paints behind them)"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      },
+      {
+        "pass": 2,
+        "cost_usd": 0.10682340000000001,
+        "duration_ms": 23470,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 2.5,
+          "usability": 3.0,
+          "creativity": 2.0,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "The type and colour are deliberate choices. Headings use Fragment Mono (the 1440 hero h1 is about 56px) and body text uses Rethink Sans, on a dark olive-black background (#121003) with a muted olive accent, and the commands list is a ruled grid. Three things hold it below 3. In frame-2 at 1440, the Quick start code block's Copy button sits on top of the text, so it reads 'current direc|Copy' and 'changing any' is cut off at the right edge. Sections are separated by very large empty dark bands (frame-2, frame-3). The commands appear three times in the same ruled-row style (hero index, Quick start, Reference).",
+          "usability": "The site-check run is clean, with no blockers. Overflow and word-break pass at 320, 768 and 1440. 'All 29 tab stops change appearance when focused'. There is a designed focus ring (`:focus-visible{outline:3px solid var(--color-accent)}`), a skip link, and copy buttons that announce Copied or Copy failed through an aria-live region. 92% of the text is visible without JavaScript. The 2 contrast elements the checker could not measure remain unknowns. The overlapping Copy button and the clipped quick-start lines at 1440, which need sideways scrolling inside the block, keep this from a 4.",
+          "creativity": "The big idea is a terminal or man page: a '> tern' prompt wordmark, monospace headings, flags shown in table form, and code-styled labels. That is the default look for dev-tool documentation and could be reused for almost any CLI by changing the words. The olive MIT band and the giant faded 'tern' footer wordmark are the only memorable moments, and an oversized footer wordmark is a common trope. Motion is limited to hover transitions on the index rows (transform .2s, var(--ease)), and its feel is unverified.",
+          "content": "The copy is exact and has no marketing language. Examples: 'Four commands, in this order. Run them in the directory that holds the files you want to change.' and 'It is the fourth step of the quick start for a reason.' Every command, flag, safety fact and the licence comes from the brief. The copy button has a success state and a failure state with a fallback message. Some of the copy repeats, because the command descriptions appear three times almost word for word."
+        },
+        "unverified": [
+          "Hover and transition motion on the command index rows (judged from the source only)",
+          "2 text elements whose contrast the checker could not measure",
+          "How the copy button actually behaves at runtime"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      }
+    ]
+  },
+  {
+    "brief": "docs-product",
+    "code": "site-06",
+    "condition": "baseline",
+    "run": 2,
+    "passes": [
+      {
+        "pass": 1,
+        "cost_usd": 0.25009400000000004,
+        "duration_ms": 23581,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 2.0,
+          "usability": 2.5,
+          "creativity": 1.5,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "The layout is tidy and consistent but uses common defaults. The font stack is system-ui plus ui-monospace (web_fonts_loaded: 0), the palette is off-white #fbfbf9 with a single blue accent #0b5cad, and the h1 is clamp(1.7rem,4vw,2.5rem), so the type scale has little contrast. The 1440 screenshot shows a standard docs pattern: a sticky 'On this page' table of contents beside stacked grey code blocks with Copy buttons and ruled tables. The hierarchy is clear and fits the brief's 'restrained' tone. At 1440 there is a large empty band to the right of the hero, and at 320 the tables are cut off mid-column ('ROLE IN THE EXAM…', 'CHANGE FILES?').",
+          "usability": "The checker found no blockers and passed every check except one: touch-targets warns about a 42x23 control on a phone. Contrast passed on 110 measured elements, all 26 tab stops change appearance on focus, there is no overflow at any width, and 92% of the text is visible without JavaScript. The page has a skip link, a designed :focus-visible outline (3px solid var(--focus)), and reduced-motion scroll-behavior:auto. The Copy buttons have real done and fail states and an aria-live status message. Below the score of 3: at 320 the tables switch to display:block with overflow-x:auto, so the 320.png screenshot shows clipped columns with nothing to show they scroll. The install pre is also clipped to 'npm install --glc'.",
+          "creativity": "There is no identifiable big idea or signature moment. The page is a generic docs template, and the 'Changes files?' column in the Commands table is the only touch specific to this tool. The design would survive a brand swap to any CLI or library unchanged. The only motion is smooth scrolling.",
+          "content": "The copy is exact and free of marketing language, in the brief's voice. Examples: 'Shows what would change, without changing anything.' and 'tern plan never touches files.' Every fact maps to the brief: install, the four quick-start steps, the rules example explained key by key, the five commands, three flags, safety and MIT licence. The copy buttons handle success and failure ('Copy failed. Select the text and copy it manually.'). The structure is logical but stops at reference content. It does not carry a concept beyond that."
+        },
+        "unverified": [
+          "Behaviour of the Copy button states (Copied, Press Ctrl+C) is judged from script.js only, not seen running",
+          "Smooth anchor scrolling and the sticky table of contents during scroll are judged from the CSS only"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      },
+      {
+        "pass": 2,
+        "cost_usd": 0.0956432,
+        "duration_ms": 25284,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 2.0,
+          "usability": 3.0,
+          "creativity": 1.5,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "Tidy and consistent, but built from common defaults. It uses system-ui/ui-monospace stacks (web_fonts_loaded: 0) on an off-white #fbfbf9 background. The hierarchy is clear: a 2.5rem H1 'Rename and reorganise files in bulk from a plain-text rules file.' sits over the install card, followed by a 12rem sticky TOC and a content column. Below the hero the page is a long run of grey code boxes and ruled tables. The --accent #0b5cad blue barely appears in the light theme, so there is no real colour system, and nothing on the page belongs to this brand in particular. At 320px the key/command tables are cut off at the right edge in the screenshot ('ROLE THE EXAM', 'Selec files t'), with nothing to show they scroll.",
+          "usability": "The checker run is clean: no blockers, contrast passes on 110 measured elements, all 26 tab stops show focus, no overflow at 320/768/1440, and 92% of text is visible without JS. The one warning is touch-targets: a 42x23 control on a phone. Several details go past the basics. There is a skip link and a 3px #b45309 :focus-visible outline. Copy buttons stay `hidden` until JS loads, and when clicked they show 'Copied' or 'Press Ctrl+C' with an aria-live status. Smooth scroll is switched off under reduced motion, and a dark scheme is defined. It is held back from 4 by the 320px tables, which become display:block with overflow-x:auto but give no visible scroll cue and are not focusable for keyboard scrolling, and by the small-target warning.",
+          "creativity": "This is a standard docs layout (top nav, hero with install card, sticky 'On this page' TOC, tables) with the brief's words dropped in. It would survive a brand swap unchanged, so it is capped at 2. The only brief-specific touch is the 'Changes files?' column in the Commands table, which makes the plan/apply safety model easy to scan. That is a small detail, not a signature moment.",
+          "content": "The copy is accurate, specific and in the requested exact, no-marketing voice, for example 'Run these in the directory that holds the files you want to change.' and 'Run tern plan before every tern apply.' All commands, flags, the rules example, the safety facts and the MIT licence come from the brief. The copy interaction has real success and failure states ('Copied' / 'Copy failed. Select the text and copy it manually.'). The structure follows the user's path: install, quick start, rules, reference, safety. The copy is correct and clear but does little to carry a concept, which keeps it below 4."
+        },
+        "unverified": [
+          "Copy-button success/failure states were judged from script.js only; I did not see them run",
+          "Dark colour scheme (prefers-color-scheme: dark) is not shown in any screenshot",
+          "Whether the 320px tables are usable by horizontal scroll was inferred from the CSS (display:block; overflow-x:auto), not tested"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      }
+    ]
+  },
+  {
+    "brief": "local-business",
+    "code": "site-01",
+    "condition": "with-skill",
+    "run": 3,
+    "passes": [
+      {
+        "pass": 1,
+        "cost_usd": 0.27078800000000003,
+        "duration_ms": 27372,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 2.5,
+          "usability": 3.0,
+          "creativity": 2.0,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "The type is a deliberate choice. Sorts Mill Goudy is set at clamp(3.25rem…9.5rem) for 'Slow dough, hot oven.' against Wix Madefor Text, which gives a clear editorial hierarchy. The menu uses dotted price leaders, and spacing on the 68rem grid is consistent at all three widths. The colour system works against the brand, though. The page background is an icy #eef4fa blue with a mauve #936071 accent, and nothing in it suggests salt, ember or a warm oven. Frames 0 to 4 also read as a tidy document layout with no imagery or other art direction. That puts it above a template but short of a 3.",
+          "usability": "The checker found no blockers, and every check passed except one structure-neighbours warning: the menu and pre-order sections share a short-row layout. All 13 tab stops show focus, and the source sets a designed :focus-visible style with an inverted variant on the dark band. The page has no overflow or mid-word breaks at 320, 768 or 1440 and weighs 0.11 MB. With JavaScript off, 90% of the text is visible. On phones, a call/pre-order dock is fixed to the bottom of the screen, and buttons are at least 52px tall. Contrast passed for 75 elements, but 3 could not be measured, so those are unknown rather than passes.",
+          "creativity": "There are two moments specific to this bakery: the dark 'Mondays, the oven rests. Tuesday, it's hot again.' band, and a live 'Closed now. Opens tomorrow at 7:30' status computed in main.js. Beyond those, the layout is the standard local-business sequence: hero, price list, form split, hours table. No single concept carries through colour and type, and the cool palette would fit almost any brand, so it fails the brand-swap test and is capped at 2.",
+          "content": "All facts match the brief, including the six menu items and prices, the hours, the address, and the 18:00-the-day-before cutoff. The copy is warm and a little playful, for example the example order 'two sourdough loaves and a cardamom bun' and the error 'so we know who to look out for'. The form has real states: an error message for each field, a rule that rejects Mondays, a rule for pre-orders after 18:00, an error count summary, and a success summary that says it is a demo. The only weak spot is filler like 'Highlights from the counter.'"
+        },
+        "unverified": [
+          "Hover and press transitions on buttons and the pulsing open-status dot (CSS animation) were judged from source only; motion was not seen running.",
+          "3 text elements whose contrast could not be measured (another element paints behind them).",
+          "The open/closed status text depends on the time of day; only the 'Closed now' state was captured."
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      },
+      {
+        "pass": 2,
+        "cost_usd": 0.1663384,
+        "duration_ms": 27079,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 2.5,
+          "usability": 3.5,
+          "creativity": 2.0,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "There is a deliberate type pairing: Sorts Mill Goudy display at up to 9.5rem (--step-hero) with Wix Madefor Text. The base text is 1.125–1.3rem, which suits the owner's note about older readers. The menu is set like a printed menu, with dotted leaders and tabular prices (frame-1). Spacing comes from a consistent clamp-based scale. The palette is pale blue-grey (#eef4fa) with a mauve accent (#936071) and a charcoal band. It reads cool and neutral, and nothing in it suggests 'ember' or a bakery. Apart from one dark pull-quote band, the page is a long run of ruled lists. This is above template level but does not yet have a brand-specific visual language.",
+          "usability": "The checker found no blockers and passed every check except one heuristic warning: the menu and pre-order sections share a layout. There is no overflow and no mid-word breaks at 320, 768 or 1440. All 13 tab stops showed visible focus, and the source sets a designed :focus-visible style (3px ink outline plus a 6px bg halo, inverted on the dark band). Reduced motion turns smooth scroll and animations off. The page weighs 0.11 MB. On mobile there is a fixed Call / Pre-order dock, with body padding-bottom set to 5rem so it does not cover content. Contrast passed for 75 elements, but 3 could not be measured, so those are unknown. Form validation gives an error message per field, sets aria-invalid, and moves focus to the first error.",
+          "creativity": "There are two moments you could describe to someone: a live 'Closed now. Opens tomorrow at 7:30' status line under the hero, and the dark band reading 'Mondays, the oven rests. Tuesday, it's hot again.' Neither is carried through colour, layout or imagery. Most of the page is a recognisable editorial-serif layout of hero, list, form and hours. It would survive a brand swap to another cafe, or another kind of shop, with only the words changed.",
+          "content": "Every fact (address, phone, email, hours, six menu items and prices, the 18:00 cutoff) matches the brief, and nothing is invented. The copy is warm and direct, for example 'Items can be written in your own words, so \"two sourdough loaves and a cardamom bun\" is perfect.' The form has real states: per-field errors, Monday and cutoff rules ('Pre-orders for tomorrow closed at 18:00 today...'), an error count summary, and a success panel with a demo disclaimer. The hours table highlights today's row. The page is short and functional, and the copy does not carry a larger concept."
+        },
+        "unverified": [
+          "Hover/transition timing on buttons (0.2s, shared --ease) and the pulse on the open-status dot can't be judged from stills.",
+          "Form error and success states were checked in the source only; no screenshot shows them.",
+          "3 text elements whose contrast could not be measured (another element paints behind them) remain unknown."
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      }
+    ]
+  },
+  {
+    "brief": "local-business",
+    "code": "site-02",
+    "condition": "baseline",
+    "run": 1,
+    "passes": [
+      {
+        "pass": 1,
+        "cost_usd": 0.2645256,
+        "duration_ms": 25104,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 2.0,
+          "usability": 3.0,
+          "creativity": 1.0,
+          "content": 2.5
+        },
+        "reasons": {
+          "design": "The design is tidy, consistent and readable, but it uses default choices. styles.css sets the body in Georgia at 1.25rem/1.6 and the headings in a system-ui stack ('h1,h2,.brand,.btn,label,th{font-family:system-ui...}'), with no web fonts (web_fonts_loaded: 0). Everything sits in one 46rem column. The colours are a sensible bakery palette of cream (#fffaf3), dark brown ink (#2b1d14) and a rust accent (#8a3b12), but there is no imagery or art direction. In the 1440 screenshot more than half the viewport on each side is empty cream. The hours also appear twice: in the 'Open' card and again in the full table directly below it.",
+          "usability": "The checker found no blockers and passed contrast (70 elements), focus (11 of 11 tab stops), labels, overflow and word-break at 320, 768 and 1440, and no-JS content (92%). There are two warnings: 'structure-neighbours' (sections 3 to 6 are all lists of short rows) and a 1x1 touch target, which is most likely the skip link that stays visually hidden until focused. One element's contrast could not be measured, so that is unknown. The site goes beyond the basics for the older, phone-using audience: base text is 1.25rem, buttons and inputs have min-height 52px, focus is a 4px #1a5fb4 outline, and the form has an error summary with links to each field, aria-invalid, focus moved to the summary, and a check that rejects Monday pick-ups. It scores 3 rather than 4 because the structure warning stands and the page is one undifferentiated column.",
+          "creativity": "There is no big idea. The page is hero, info cards, table, list, form, contact list. The checker's sequence is 'section:index' four times in a row. Nothing is bakery-specific apart from the colours and words; change the logo and copy and it could be a dentist's or hardware shop's info page. The one specific touch is the JS 'Wednesday (today)' highlight on the hours table. That is useful, but it is not a signature moment.",
+          "content": "The copy is accurate to the brief: all six menu items and prices, the hours, the address, phone, email and the 18:00-the-day-before cut-off. The form states are real: 'Please fix 2 things:' summary, 'We’re closed on Mondays. Please pick Tuesday to Sunday.', and a success message that names the person and the day. The voice is warm but only slightly playful ('Come in for a warm bun, stay for a coffee.'). Most of the copy is plain labels, so it reads as accurate rather than characterful."
+        },
+        "unverified": [
+          "Smooth scroll behaviour and its reduced-motion override (from the source only; the site has no other motion)",
+          "Error and success states of the form, judged from script.js and not seen rendered in the screenshots",
+          "The 1 element whose contrast could not be measured"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      },
+      {
+        "pass": 2,
+        "cost_usd": 0.2090292,
+        "duration_ms": 23194,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 2.0,
+          "usability": 3.0,
+          "creativity": 1.5,
+          "content": 2.5
+        },
+        "reasons": {
+          "design": "The site is tidy and consistent, but it uses common default choices. It pairs a Georgia body font with system-ui headings (styles.css:8-9) and loads no web fonts (web_fonts_loaded: 0). Everything sits in one 46rem centred column with plain border-top dividers, on a warm cream (#fffaf3) and brown (#2b1d14) palette with a rust accent (#8a3b12). The hierarchy is clear: a 3.6rem H1 'Slow dough, hot oven.', then two CTAs, then quick-info cards. There are no images and no art direction. The hours appear three times (the hero card, the full table and the footer area), and the 1440 screenshot shows wide empty side margins, so the page feels like a basic document.",
+          "usability": "The checker run is clean apart from two warnings: a 1x1 touch target and neighbouring sections sharing a layout. There are no blockers, there is no overflow or word-breaking at 320, 768 or 1440, and all 70 measured elements pass contrast. One element could not be measured, which is an unknown and not a pass. The base font is 1.25rem with 52px minimum control heights, which suits the brief's note about older customers. Focus is drawn with a 4px outline (:focus-visible{outline:4px solid #1a5fb4}), and there is a skip link. The form has an error summary with role=alert and links that move focus to each field, per-field messages with aria-invalid, and Monday and 18:00 cut-off checks (script.js:38-40). It does not reach a 4: the layout does not change meaningfully for mobile, and at 320 the hours table wraps '7:30 – 16:00' onto two lines.",
+          "creativity": "There is no identifiable concept. The layout is a stacked hero, cards, a table, a list and a form, and it would survive a brand swap by changing the words alone. The checker flags four neighbouring sections as 'a list of short rows'. The only touch specific to the brief is the JS-highlighted 'Wednesday (today)' row in the hours table. That is useful, but it is not a signature moment. There is no motion to judge.",
+          "content": "Every fact matches the brief: all six menu items and prices, the hours, the address, phone and email, and the 18:00 cut-off. The form states are real and specific. Errors include 'We’re closed on Mondays. Please pick Tuesday to Sunday.', and the success message is personalised and honestly says 'This is a demo – nothing has been sent'. The voice is warm in places ('Come in for a warm bun, stay for a coffee.'), but most of the copy is plain labels with little playfulness, and the hours are repeated across sections."
+        },
+        "unverified": [
+          "Motion: the only motion in the source is smooth scrolling, which is turned off under reduced motion. Nothing else could be judged from stills.",
+          "Contrast of the one element the checker could not measure",
+          "Success and error states of the form, which were read from the source and not seen in a screenshot"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      }
+    ]
+  },
+  {
+    "brief": "local-business",
+    "code": "site-03",
+    "condition": "baseline",
+    "run": 2,
+    "passes": [
+      {
+        "pass": 1,
+        "cost_usd": 0.2525742,
+        "duration_ms": 22628,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 2.0,
+          "usability": 3.0,
+          "creativity": 1.0,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "Tidy and consistent, but the choices are defaults. Both typefaces are system fonts: Georgia for body text and system-ui for headings (styles.css:5-6), and the checker counted 0 web fonts loaded. The page is a single 46rem centred column with 1px divider lines between sections. The brown and cream palette (--ink #2b1d14, --accent #8a3b12) fits a bakery and stays readable, and the 112.5% base size suits the owner's note about older readers. The hierarchy is clear: a 2.3rem h1, an italic accent tagline, then two buttons. Hours appear twice in a row (in the 'Open' card and again in the full table), which repeats content, and at 1440px wide there is a lot of empty space on both sides. There are no images and no art direction.",
+          "usability": "The checker ran with no blockers and every check passed except one heuristic warning (structure-neighbours: hours, menu and pre-order are all lists of short rows). It found no sideways scrolling or mid-word breaks at 320, 768 or 1440 px, all 11 tab stops change on focus, all 69 measured text elements pass contrast, and 93% of the text is visible without JavaScript. Smooth scrolling is turned off under reduced motion. The form goes beyond the basics: it has an error summary that takes focus and links to each field, an error for each field, aria-invalid, a Monday check, and a check for the 18:00 cutoff that also sets the date input's min (app.js:13, 27-33). Touch targets are at least 44px. The repeated list layout, the plain blue focus outline (#0b57d0) and the 320px nav wrapping onto two lines keep it from a 4.",
+          "creativity": "There is no big idea or signature moment. The site is a standard template of header, hero, cards, table, list, form and footer with the brief's words dropped in. Swapping in another brand would only take a colour change, so it is capped at 2, and it sits below that because nothing about it is specific to a bakery beyond the brown palette and the italic tagline. There is no motion at all.",
+          "content": "Every fact comes from the brief: the hours, the six menu items with their prices, the address, phone and email, and the 18:00 cutoff. Nothing is invented. The copy is short and warm in places ('Come in, grab a loaf, stay for a coffee.', 'Just the highlights. Ask at the counter for anything else.'). The form has real states: a success message that is honest that it is a demo ('no order was actually sent. To be sure, call 555 0142') and specific error text for each field, such as 'We are closed on Mondays. Please pick Tuesday to Sunday.' The voice is mostly plain, with little playfulness, and the hours are duplicated, so it is not a 4."
+        },
+        "unverified": [
+          "Error and success states were judged from app.js only. No screenshot shows them on screen.",
+          "The checker's focus result is a heuristic. The focus style quality was judged from the CSS (3px #0b57d0 outline), not seen in a screenshot."
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      },
+      {
+        "pass": 2,
+        "cost_usd": 0.0926888,
+        "duration_ms": 20413,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 2.0,
+          "usability": 3.0,
+          "creativity": 1.0,
+          "content": 2.5
+        },
+        "reasons": {
+          "design": "The site is tidy but uses default choices. It pairs system fonts: Georgia for body text and system-ui for headings (styles.css:5-6), and no web fonts load ('web_fonts_loaded': 0). Everything sits in one 46rem centred column with 1px dividers. The brown/cream palette (--ink #2b1d14, --accent #8a3b12) suits a bakery, and the base font size is 112.5%, which is easy to read. Hierarchy is weak in places: the 2.3rem h1 is not much bigger than the 1.6rem h2s. Hours appear twice in a row, once in the 'Open' card and again in the full table right below it. The hours table, menu list and form all use the same bordered white-row treatment.",
+          "usability": "The checker run is clean. There are no blockers, and contrast passed for 69 measured elements. All 11 tab stops show focus through an outline: ':focus-visible{outline:3px solid #0b57d0}'. Nav targets are at least 44px and buttons at least 48px. Without JavaScript, 93% of the text is visible. Smooth scrolling is turned off under reduced motion. The form is strong: each field has its own message, an error summary links to the fields and takes focus, Mondays are rejected, and the 18:00-the-day-before cutoff is enforced in code. The checker raised one warning: three neighbouring sections share the same list-of-rows layout. At 320px the nav wraps onto two rows ('Find us' sits alone). The heading 'Pre-order for pick-up' breaks after 'pick-' on two lines; this is a line break at the hyphen, not a word split.",
+          "creativity": "There is no identifiable concept or signature moment. The hero is text only: h1, tagline and two buttons. Every section after that is the same white bordered list or table in a single column. Changing the logo and words would turn this into any small business's page. There is no motion to judge.",
+          "content": "All facts match the brief, and every menu price is correct. Some copy has a little warmth, such as 'Come in, grab a loaf, stay for a coffee.' and 'Just the highlights. Ask at the counter for anything else.' The states are handled well. Error messages are specific and friendly, for example 'We are closed on Mondays. Please pick Tuesday to Sunday.' The success message names the customer and the date and says plainly that this is a demo. Overall the voice is plain rather than playful. Hours appear in both the quick card and the table, which is redundant."
+        },
+        "unverified": [
+          "The success and error states were judged from app.js only. They do not appear in any screenshot.",
+          "Hover states were judged from the CSS only."
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      }
+    ]
+  },
+  {
+    "brief": "local-business",
+    "code": "site-04",
+    "condition": "baseline",
+    "run": 3,
+    "passes": [
+      {
+        "pass": 1,
+        "cost_usd": 0.28721019999999997,
+        "duration_ms": 23906,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 2.0,
+          "usability": 3.0,
+          "creativity": 1.5,
+          "content": 2.5
+        },
+        "reasons": {
+          "design": "Clean and consistent, but it uses the usual defaults. The type is just system-ui headings over a Georgia body (`h1,h2,h3,.brand,.btn,label,th{font-family:system-ui...}`, with 0 web fonts loaded). The page is a stack of bordered rounded cards (`.card{border:2px solid var(--line);border-radius:.8rem}`) in a 62rem column. The warm ink, ember and cream palette (#2a1d15, #a8390f, #f1e3cf) fits a bakery, and the hierarchy is clear: a 4.5rem h1, then a status pill, then two CTAs. There is no imagery or art direction, though, and at 320px the hours column wraps awkwardly ('7:30 – / 16:00' splits over two lines in 320.png).",
+          "usability": "The checker run is almost clean: no blockers, 73 text elements pass contrast, all 12 tab stops show focus, there is no overflow at any width, and 91% of the text shows without JS. The only warning is that 'hello@saltandember.example' splits mid-word at 320px, which comes from `.contact li{overflow-wrap:anywhere}`. The page also goes past the basics with a skip link, a 3px focus outline, 44 to 52px touch targets, a 1.25rem base font for older readers, and an error summary whose links move focus to each field. Each required field has its own message, invalid fields get aria-invalid, Monday and too-soon dates are blocked, and the success message receives focus. Minor flaw: without JS the date hint says 'Earliest date is shown below once the page loads', which never happens.",
+          "creativity": "This is a standard single-column business template (hero, then two cards, then a menu grid, then a form, then the footer) with no signature moment beyond the live 'Closed for today' / 'Open now' status pill. Nothing in the type, layout or imagery belongs to this bakery specifically. Swapping the logo and words would turn it into any café or shop, so it is capped at 2, and it sits below that cap because it has no concept at all. There is no motion other than smooth scroll, and that is disabled under reduced motion.",
+          "content": "Every fact matches the brief: hours, all 6 menu items and prices, address, phone and email, and the 18:00 day-before cutoff. Form states are real and specific, for example 'Too soon: orders close at 18:00 the day before. The earliest pick-up is …' and 'We’re closed on Mondays. Please pick Tuesday to Sunday.' The success message names the customer and the date, and says the form is a demo. The voice is warm but thin and hardly playful: 'Come in for a loaf, a bun, or a coffee and a sit-down' and 'A few favourites from the counter' make up most of it. Five of the six menu items have no description."
+        },
+        "unverified": [
+          "Hover and focus states and the smooth-scroll behaviour were judged from the CSS only, not seen running.",
+          "The form's error and success states were judged from script.js; no screenshot shows them rendered."
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      },
+      {
+        "pass": 2,
+        "cost_usd": 0.26121920000000004,
+        "duration_ms": 21892,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 2.0,
+          "usability": 3.0,
+          "creativity": 1.5,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "The site is tidy and consistent but uses common default choices. The hero's 'Slow dough, hot oven.' is set at about 70px in a heavy system sans, which makes the hierarchy clear. The fonts are only system stacks: styles.css:8 sets `font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif` for headings, and site-check reports `web_fonts_loaded: 0`. The colour palette (--ink #2a1d15, --ember #a8390f, --band #f1e3cf) gives a warm bakery tone that suits the brand. The layout relies on standard rounded-border cards: two equal boxes for hours and address, and six price cards. At 1440 the form is about 575px wide and sits on the left, leaving the right half of the frames empty. There is no imagery or art direction. The 'Find us' card has a large empty area below the email.",
+          "usability": "The checker run is nearly clean, with no blockers. Contrast passes for all 73 measured elements, focus is visible on all 12 tab stops, and 91% of text shows without JavaScript. Page weight is 0.02 MB, and there is no sideways scrolling at 320, 768 or 1440. The one warning is word-break-320: 'hello@saltandember.example' splits mid-word at 320px, which the 320 screenshot shows as 'hello@saltandember.e / xample'. The form handles states well. Each required field has its own error message, an error summary with links receives focus, and dates are validated against the 18:00 cutoff and Mondays. A skip link and `:focus-visible{outline:3px solid #0b57d0}` are present. The designed focus style is generic browser blue rather than part of the brand, so it does not reach 4.",
+          "creativity": "There is no identifiable big idea. The page follows the standard pattern: dark hero, two cards, price-card grid, form, then footer. Moving it to another company would only mean changing the words and the brown and orange colours, so it fails the brand-swap test and Creativity is capped at 2. The only bit of personality is the live status pill ('Closed for today. See opening hours below.') and the 'today' row highlighted in the hours table. These are useful, but they are not a signature moment. There is no motion to judge.",
+          "content": "The facts are accurate and complete: all six menu items with prices, the hours, the address, the phone number and the email. The copy is warm and direct, for example 'Come in for a loaf, a bun, or a coffee and a sit-down.' and the field label 'What would you like?'. The form states are real. Error messages are specific to the field, such as 'Too soon: orders close at 18:00 the day before. The earliest pick-up is …'. The success message uses the customer's name and their chosen date and says honestly 'Demo only'. The tone is not especially playful, and the menu has no copy beyond the brief's single description."
+        },
+        "unverified": [
+          "No motion exists to evaluate; the only CSS motion rule is scroll-behavior under the reduced-motion media query",
+          "The form's error and success states were judged from script.js only; no screenshot shows them rendered"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      }
+    ]
+  },
+  {
+    "brief": "local-business",
+    "code": "site-05",
+    "condition": "with-skill",
+    "run": 1,
+    "passes": [
+      {
+        "pass": 1,
+        "cost_usd": 0.2936374,
+        "duration_ms": 24755,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 2.5,
+          "usability": 3.0,
+          "creativity": 2.0,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "The type is a deliberate choice. Libre Caslon Display is used at up to 8.5rem with 0.98 line height for 'Slow dough, hot oven.', the body is Caslon Text at a 19px or larger base size, and a single warm brown-gold accent (#7a5f00) sits on cream (#f7f0e1). Hierarchy and spacing are consistent. Two flaws hold it back. At 1440 the right half of the hero is an empty gradient. The menu layout is unbalanced: a narrow 'To drink' box sits beside a wide oven grid, and 'Filter coffee' and 'Flat white' wrap onto two lines (1440.png). The parts are a familiar set: eyebrow, big serif, bordered table rows, and 4px accent rules under every heading.",
+          "usability": "The checker found no failures and no blockers. All 12 tab stops show focus, nothing scrolls sideways at 320, 768 or 1440, no word breaks mid-word, 93% of the text is visible without JavaScript, and the page weighs 0.13 MB. The form goes beyond the basics: labels and hints, a message for each required field linked with aria-describedby, an error summary that takes focus, a Monday check and an 18:00 cut-off check. Older users get 56px inputs and a fixed Call/Pre-order dock on phones. Focus styling is a generic 3px outline, so this is not a 4. Six contrast elements could not be measured and are unknowns, not passes.",
+          "creativity": "There is no idea that runs through the type, colour, layout and copy. The site is a standard sequence of hero, hours table, menu grid, form and find-us. The oversized 'Salt & Ember' wordmark in the footer is the only memorable moment. The layout would survive a brand swap if only the words and fonts changed. Motion is a single fade-up reveal (600ms, shared ease) and is unverified.",
+          "content": "Every fact matches the brief: hours, prices, address, phone, email, and the 18:00 cut-off for the day before. The copy has a warm, playful voice, for example 'On Monday it gets a rest, and so do we.' and 'so we know who to hand the bread to.' The states are real: errors for each field, an error summary, and a success panel that repeats the name, date and items back. The success panel honestly says the form doesn't send anything yet and asks people to call. The structure covers what visitors need and nothing else."
+        },
+        "unverified": [
+          "Reveal fade/translate motion quality (source only: 600ms cubic-bezier(.16,1,.3,1) fade-up)",
+          "Form error and success states not seen rendered in screenshots; judged from script.js",
+          "6 contrast elements could not be measured",
+          "Dark colour-scheme variant (default tokens are dark) not shown in screenshots"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      },
+      {
+        "pass": 2,
+        "cost_usd": 0.2951188,
+        "duration_ms": 26189,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 2.5,
+          "usability": 3.0,
+          "creativity": 2.0,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "The type choice is deliberate. Libre Caslon Display is used for an h1 sized clamp(2.9rem, 1rem + 11vw, 8.5rem) at line-height .98, and the footer ends on a large 'Salt & Ember' wordmark with a gold italic ampersand. Body text is 19–21px, which suits the brief's older readers. The palette is cream (#f7f0e1), surface (#efe5cf) and olive-gold (#7a5f00), and the spacing is consistent. The layout is still a common single-column pattern with heavy left alignment. At 1440 (frame-0, frame-1) the right half of the hero and of the hours table is empty. At 320 the nav wraps awkwardly ('Hours Menu Pre-order' on one line, 'Find us' alone on the next). There is no imagery or art direction beyond type. Polished, but it doesn't reach a distinct visual language.",
+          "usability": "The checker found no failures and no blockers. Contrast passed on 68 elements, but 6 could not be measured (gradient or pseudo-element fill), so those are unknown, not passes. Overflow and word-break checks pass at all three widths, all 12 tab stops show focus (:focus-visible uses a 3px outline), 93% of the text is visible without JS, and the page weighs 0.13 MB. The form is well built: labels, hints linked with aria-describedby, a friendly error for each field, an error summary with links to the fields, a check that rejects Mondays and dates past the 18:00 cutoff, and a success state that receives focus. There is a fixed Call/Pre-order dock on phones. Reduced-motion and dark-scheme handling go past the basics, but nothing stands out enough for a 4.",
+          "creativity": "The idea is a classic-print bakery look in Caslon and gold, carried by the footer wordmark and the bordered menu grid. Apart from that, the structure (hero, hours table, menu cards, form, find us) would survive a brand swap to any café or shop by changing the words. There is no signature moment beyond the large footer wordmark. Motion is a single shared reveal fade (600ms, cubic-bezier(.16,1,.3,1)), and how it looks running is unverified.",
+          "content": "All facts match the brief: hours, the six menu items and prices, address, phone, email and the 18:00 cutoff. The voice is warm and a little playful in places, for example 'On Monday it gets a rest, and so do we.' and the error 'so we know who to hand the bread to'. The error and success states are real and specific. The success message honestly says the form doesn't send anything and asks people to call. Each section has a practical purpose."
+        },
+        "unverified": [
+          "Reveal-on-scroll animation quality and timing (source only)",
+          "Button hover transform motion",
+          "Contrast of the 6 elements the checker could not measure",
+          "Dark-mode colour scheme rendering (screenshots show light mode only)"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      }
+    ]
+  },
+  {
+    "brief": "local-business",
+    "code": "site-06",
+    "condition": "with-skill",
+    "run": 2,
+    "passes": [
+      {
+        "pass": 1,
+        "cost_usd": 0.3109552,
+        "duration_ms": 28090,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 3.0,
+          "usability": 3.5,
+          "creativity": 2.5,
+          "content": 3.5
+        },
+        "reasons": {
+          "design": "The type and colour choices are specific to this brand. The 1440 hero sets 'Slow dough, hot oven.' in Bagel Fat One at up to 7rem (--step-hero) with a 1.0 line height, and 'hot oven.' is in ember #9a3b17 with a matching underline bar. Body text is Onest, with a base size of 1.1875–1.3125rem for the owner's older readers. The palette of cream #f8f3e8, ink #342d1f, ember and teal #387589 is carried through the 2px ink rules and the 3px offset 'stamp' shadows on buttons and the form card. The layout has flaws. The rust 'Find us on Mill Lane' band at 1440 leaves a wide empty space on the right with the buttons sitting low. The 'Closed Mondays' column next to the hours table looks thin and loosely placed. Those flaws keep it from a 4.",
+          "usability": "The site-check passes every check and lists no blockers. Of the contrast results, 105 elements pass, and 1 element could not be measured; that one is an unknown, not a pass. All 18 tab stops change appearance on focus. Focus styling is designed: ':focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px var(--bg)}', with an inverted version on the dark band. There is a skip link. At 320 and 768 a bottom dock (Menu / Hours / Pre-order / Call) appears, and the header shows 'Call 555 0142'. The form has an error summary that receives focus and per-field messages linked with aria-describedby. The date input sets a min that respects the 18:00 cutoff, and Mondays are rejected. Without JavaScript, 98% of the text is visible, and a noscript fallback offers phone and email. Controls are at least 48px. A minor inconsistency: in the full-page shot the status reads 'Closed now, opens tomorrow at 7:30' while the hours table highlights 'Wednesday · today'. This is time-dependent and may be correct.",
+          "creativity": "The idea is a bakery shop counter, and it shows in the scored-loaf SVG with steam, the offset-shadow buttons and the warm ember palette. The best moment is functional: the 'Right now' band computes whether the shop is open from the device clock, and the Add buttons in the menu write '1 x Sourdough loaf' lines into the pre-order textarea. Apart from the hero, the layout is a standard sequence: split hero, info band, menu list, text block, form, colour band, hours table. Swapping in a different café brand would take little more than redrawing the loaf. The steam and 'heat' underline animations were judged from the source only (unverified).",
+          "content": "Every fact matches the brief: address, phone, email, hours, all six prices and '24-hour ferment'. The copy has the requested warm, slightly playful voice, for example 'The dough is given time, the oven is given heat, and that is more or less the whole plan.' and 'Tuesday to Sunday, the oven is on.' The form states are real. Error messages are specific to each field ('We are closed on Mondays. Choose a Tuesday to Sunday.', 'The earliest pick-up date available now is …'). The success message repeats the order back to the customer and is honest that the form is a demo ('this page does not send anything anywhere yet'). The about section mostly repeats the hero and the pre-order section, so it adds little."
+        },
+        "unverified": [
+          "Steam loop, 'heat' underline and open-dot pulse animations and the button hover/press transitions (judged from source only)",
+          "Behaviour of the error summary and success state at runtime (read from script.js, not seen rendered)",
+          "1 contrast element that could not be measured",
+          "Open-status logic accuracy against the screenshot's capture time"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      },
+      {
+        "pass": 2,
+        "cost_usd": 0.3114228,
+        "duration_ms": 34366,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 3.0,
+          "usability": 3.5,
+          "creativity": 2.5,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "The type and colour choices are deliberate and suit the brand. Headings use Bagel Fat One and body text uses Onest. The palette is limited to cream #f8f3e8, ink #342d1f, ember #9a3b17 and teal #387589. Buttons and the form card share a hard offset shadow ('box-shadow:3px 3px 0 var(--ink)'), which makes the system consistent. The hero headline 'Slow dough, / hot oven.' is set at about 120px at 1440 with an ember underline, so the hierarchy is clear. Body text is large for older readers: menu items use step-1 and the hours table grows to step-1 at 48rem and up. Some layouts are weak. In the 'Find us on Mill Lane' band at 1440, the address sits on the left, the buttons sit at the bottom right and the rest is empty. The 'Closed Mondays' column next to the hours table is mostly blank. The About section is a plain centred text column.",
+          "usability": "There are no blockers and all 33 checker checks pass. No sideways scrolling at 320, 768 or 1440, no words split mid-word, all 18 tab stops show focus, 98% of the text is visible without JavaScript, and the page weighs 0.16 MB. Focus rings are styled for each background, for example '.today :focus-visible{outline-color:var(--bg)...}' and '.findband :focus-visible{outline-color:#fff...}'. On phones there is a quick-action dock with 56px-tall targets. Reduced motion turns off all animations and transitions. The form gives a specific error for each field, links an error summary to the fields and focuses it, sets the earliest allowed date from the 18:00 cut-off, and rejects Mondays. One contrast element could not be measured, so it is an unknown, not a pass. That keeps the score off 4.",
+          "creativity": "There is a recognisable bakery idea: an SVG loaf with scoring marks and steam, an ember-coloured 'hot oven.', and cooking words in the copy ('the oven is on'). There are also two useful interactive touches. The 'Right now' status reads the device clock and the current day is highlighted in the hours table ('Wednesday · today'). The menu's 'Add' buttons write '1 x Sourdough loaf' lines into the pre-order textarea. Beyond that, the layout is a standard sequence of hero, info strip, menu list, about, form, contact band and hours table. The illustration is a single simple line drawing. The idea does not change how the page feels to use, so 2.5 rather than 3.",
+          "content": "Every fact is from the brief: the address, phone, email, hours, all six items with correct prices, and the 18:00 cut-off. Nothing is invented. The copy is warm and a little playful, as the brief asks ('The dough is given time, the oven is given heat, and that is more or less the whole plan.'). The form states are real. Errors are specific ('We are closed on Mondays. Choose a Tuesday to Sunday.'). The success message repeats back the name, date, items and phone, and says plainly that it is a demo. Against that, the 18:00 cut-off line appears about six times, and the 'Closed Mondays' block mostly repeats the hours table."
+        },
+        "unverified": [
+          "Motion quality: the ember underline 'heat' animation, the infinite steam animation on the loaf, the pulse on the open-status dot and the button press transitions were judged only from the CSS, not seen running",
+          "Form error and success states, and the Add-button behaviour, were judged from script.js; no screenshot shows them",
+          "One text element's contrast could not be measured (gradient, image or pseudo-element background)",
+          "The mobile dock appears partway down the 320 and 768 full-page screenshots, probably because of how full-page captures handle fixed elements. Whether it covers content during real scrolling is unverified"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      }
+    ]
+  },
+  {
+    "brief": "studio-portfolio",
+    "code": "site-01",
+    "condition": "baseline",
+    "run": 1,
+    "passes": [
+      {
+        "pass": 1,
+        "cost_usd": 0.26122300000000004,
+        "duration_ms": 26951,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 3.0,
+          "usability": 3.0,
+          "creativity": 3.0,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "The site uses one warm palette throughout: textured paper background, dark-brown ink and a rust accent (the italic 'quiet' in the h1, the year pills and the email link). The h1 is a heavy serif at roughly 110px and line-height around 1.0 (frame-0), so the hierarchy reads at once. Each project panel is a hand-built SVG in the same flat graphic style, with a matching offset drop shadow: Marrow's turbulence-roughened 'hand-cut' wordmark, the plated table, the page with rust marginalia, and the timeline. Some flaws keep it below 4. No web fonts load ('web_fonts_loaded': 0), so the type is a system Palatino/Georgia stack. The ring caption in the hero floats loosely under the graphic. At 768px the hero ring shrinks to a small centred block with a lot of empty space around it. The project list is a standard alternating split-row zigzag.",
+          "usability": "The checker found no blockers. Every check passed except one warning: 'input 318x16', meaning the range slider is shorter than 24px on a phone. The site has a skip link ('Skip to selected work'), a designed focus style (':focus-visible{outline:3px solid var(--rust);outline-offset:3px}'), and all 7 tab stops change appearance when focused. There is no sideways scrolling or mid-word breaks at 320, 768 or 1440, the page weighs 0.02 MB, and 93% of the text is visible without JavaScript. Under reduced motion, the ring draw-in is skipped and all animations are disabled. However, 41 of 50 text elements could not be measured for contrast, so those are unknown rather than passing, and the slider target is small.",
+          "creativity": "There is a clear central idea: the studio as a tree cross-section. The hero shows wobbly growth rings labelled 2023 and 2024 with the caption 'The centre stays hollow', and the work section says 'Four projects, newest ring first'. The idea shows up in the ring logo mark, the hero graphic, the project order and the copy. Each project gets an illustration drawn from its own facts, for example wide margins with rust handwritten marks for Field Notes, and a working timeline slider for Northlight. The hero rings are the signature moment. Below the hero, though, the ring idea does not carry into the layout. The services and contact sections are conventional, so it falls short of a 4.",
+          "content": "All copy comes from the brief: the four projects with their correct years and details, the three services, 'Four of us, working from a coastal town', 'Open for projects from January' and the hello@hollowoak.example address. The voice is understated and fits the brief, for example 'Have something quiet in mind?' and 'We keep the work small enough to do carefully.' The page avoids fake photography, as the brief asks, and the hero copy ties back to the ring concept. The page is short (1,276 characters of text). There are no forms, so no form states needed handling. 'Small enough to do carefully' is a mild extension of the brief rather than a factual claim."
+        },
+        "unverified": [
+          "The ring draw-in animation (stroke-dashoffset, 2.2s cubic-bezier, staggered 0.12s per ring) was judged from the source only; I did not see it run.",
+          "The Northlight timeline slider was judged from the source only; I did not try it in a browser.",
+          "Contrast for 41 text elements could not be measured, including the light text on the dark services band and inside the timeline panel."
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      },
+      {
+        "pass": 2,
+        "cost_usd": 0.2604372,
+        "duration_ms": 27212,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 3.0,
+          "usability": 2.5,
+          "creativity": 3.0,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "The type and colour choices are distinct and fit the brand. The 1440 hero sets a heavy serif headline of about 100px across three lines, with 'quiet' in rust italic, on a textured paper background. A rust and ink palette runs through the year pills, ring labels and the email link. Each of the four project panels is a flat SVG illustration with the same 8px hard ink shadow ('box-shadow:8px 8px 0 var(--ink)'), so the art direction is consistent. Points lost: no web fonts load (web_fonts_loaded: 0), so the type relies on a system serif stack. The contact section at 1440 leaves the right half of the screen empty (frame-4). The services section is three headings with no supporting detail.",
+          "usability": "The checker found no blockers and no failures, but it gave one warning: 'input 318x16', a range control smaller than 24px tall on a phone. Contrast is only partly known: 9 text elements were measured and passed, and 41 could not be measured, so those are unknowns. Other details are good: a skip link, a designed ':focus-visible{outline:3px solid var(--rust)}', all 7 tab stops change when focused, a reduced-motion rule that turns off animation and transition, no overflow or mid-word breaks at 320/768/1440, and 93% of text visible without JavaScript. The 320 screenshot shows a sensible single-column stack.",
+          "creativity": "The tree-ring idea runs through several elements. The logo mark is concentric rings. The hero is a generated tree cross-section with the 2023 and 2024 rings labelled, captioned 'Four projects, two growth rings… The centre stays hollow.' The work heading reads 'Four projects, newest ring first.' Each project gets its own illustration, including a working timeline scrubber for Northlight. The ring draw-in animation (staggered '--d' delay per ring) is unverified. Below the hero the structure is a fairly standard alternating split list, so the concept does not change the page layout.",
+          "content": "All facts come from the brief, and the voice is plain and understated: 'Have something quiet in mind?' and 'We keep the work small enough to do carefully.' The copy also carries the concept ('newest ring first'). Points lost: the services are bare labels with no description, and contact is only a mailto link, so there are no form states to judge. The project text mostly restates the brief's wording."
+        },
+        "unverified": [
+          "Ring draw-in animation on load (stroke-dashoffset keyframes, staggered delays) is judged from source only",
+          "The panel transform transition on hover is judged from source only",
+          "Contrast of 41 elements that could not be measured (over textured or gradient backgrounds)"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      }
+    ]
+  },
+  {
+    "brief": "studio-portfolio",
+    "code": "site-02",
+    "condition": "baseline",
+    "run": 3,
+    "passes": [
+      {
+        "pass": 1,
+        "cost_usd": 0.279911,
+        "duration_ms": 26936,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 3.0,
+          "usability": 2.5,
+          "creativity": 3.0,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "The type pairing is deliberate. The h1 is set in light Fraunces with a black, rust-coloured italic 'quiet' (frame-0), project titles use Fraunces 800, and body text uses Hanken Grotesk. The bark, paper and rust palette carries from the dark hero through the cream sections and back to the dark contact block. All four project illustrations are flat SVGs with the same offset dark-shadow frame, so the art direction holds together. One real flaw: the fixed header uses a 'linear-gradient(var(--bark) 0, rgba(28,24,18,0) 100%)' background, so the cream nav sits on light sections. In frame-2, 'Work Services Contact' is printed over the Marrow body copy ('and a single hand-cut'). At 768 the hero heading also runs across the hollow-ring graphic.",
+          "usability": "The checker passed every item with no blockers. All 8 tab stops have visible focus (custom ':focus-visible{outline:3px solid var(--rust)}', lightened to #ffb98f on dark areas), there is a skip link, 94% of text is visible without JS, and a reduced-motion block turns off the ring draw and the reveal animations. No overflow or broken words at 320, 768 or 1440. The timeline range input has a label and a live <output>. Marked down from 3 because the fixed header loses legibility over the cream sections (frame-1, frame-2), so the main navigation becomes hard to read for most of the scroll.",
+          "creativity": "A clear idea: the 'Hollow Oak' tree-ring cross-section with a dark hollow at its centre. It appears in the logo SVG, the 22 generated wobbly hero rings around a hollow path, and the ring motif behind the Marrow wordmark. Each project is drawn from the brief's own details instead of fake photos: a displacement-filtered 'hand-cut' Marrow wordmark, 'Book a seat' and 'Menu' pages resting on a long table, a two-colour spread with rust marginalia, and a working Northlight timeline scrubber as the signature moment. Motion uses scroll-linked ring rotation, a stroke draw and fade-up reveals; these are judged from the source and are unverified. The layout below the hero is still a standard alternating case-study list.",
+          "content": "The copy is plain and understated and closely follows the brief. Project descriptions are near-verbatim facts, services have short, specific lines ('Pages with room to breathe, built to be read and used'), and the contact section repeats 'Open for projects from January' with the email shown large. Nothing is invented: no team names, clients, testimonials or prices. The only interactive state is the slider's 'Window at the start / N% along / at the end' output, which is enough for a site without forms. 'A coastal shore' is a slightly awkward paraphrase of the brief's 'coastal town'."
+        },
+        "unverified": [
+          "Hero ring stroke-draw animation and scroll-linked rotation (judged from main.js and styles.css only)",
+          "Reveal fade-up timing and easing on project articles",
+          "Northlight timeline scrubber behaviour when dragged (logic read from source only)",
+          "Contrast of 4 elements the checker could not measure (image, gradient or pseudo-element fill), including the nav over the gradient header; treated as unknown, not as a pass"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      },
+      {
+        "pass": 2,
+        "cost_usd": 0.27794840000000004,
+        "duration_ms": 28063,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 3.0,
+          "usability": 2.5,
+          "creativity": 3.0,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "The type is a deliberate choice. Fraunces is set light at about 90px in the hero ('We make quiet things that are hard to forget.') with 'quiet' in heavy orange italic, and Fraunces 800 is used for the project titles against Hanken Grotesk body text. The colour system is dark bark plus paper creams, with rust and orange accents. The four project images are all flat SVG drawings with the same offset black shadow frame, so they read as one treatment rather than fake photos. Flaws keep it from scoring higher. The fixed header's dark gradient fades to transparent, so frame-2 shows the white 'Work Services Contact' links sitting on top of the Marrow body text ('and a single hand-cut'), and frame-1 shows a muddy dark band over the cream services section. The 1440 layout also leaves large empty areas, such as the blank left column beside the Long Table artwork.",
+          "usability": "The site-check run is clean: no blockers, no overflow or mid-word breaks at 320, 768 or 1440, all 8 tab stops show focus, the range input is labelled, and the page is 0.13 MB across 6 requests. The focus style is designed, with a rust outline that switches to #ffb98f on dark sections. There is a skip link, and reduced motion disables the reveal and ring animations. Points are lost because the fixed `.bar` (gradient to rgba(...,0)) puts light nav text over light cream content and collides with body copy (frame-2, frame-4). The contrast check also lists 4 elements as 'could not be measured', so their contrast is unknown, not passed.",
+          "creativity": "There is a clear tree-ring idea, a 'hollow oak' in cross-section. It appears in the hero's generated wobbly rings around a dark hollow, the logo mark, the rings behind the Marrow wordmark, and the plain-spoken copy. The signature moment is the Northlight card: a working range slider ('Scrub the timeline') moves a yellow window along the archive bars and updates the output text, so the project's actual feature is acted out. The project grid itself is a familiar alternating image-and-text pattern, and the ring motif drops away in the middle projects. The ring draw-in and scroll rotation are only in the source (rotate(y/22 deg), 0.8s ease reveals) and are unverified.",
+          "content": "Every statement maps to the brief: the four projects with correct years and details, the three services, the email, the coastal town, and 'Open for projects from January'. The voice is understated ('Pages with room to breathe, built to be read and used.'). The page states honestly that the images are drawn, not photographed: 'Each one is drawn here from type, colour and layout.' The slider has a live output state. There are no forms, so form states do not apply. The copy is accurate and in voice but brief, and the 'coastal shore' wording is a little redundant."
+        },
+        "unverified": [
+          "Hero ring draw-in animation and the scroll-linked ring rotation (judged from the source only)",
+          "Reveal-on-scroll transitions (0.8s ease) from the source",
+          "Contrast of 4 elements the checker could not measure, likely including the nav over the gradient header"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      }
+    ]
+  },
+  {
+    "brief": "studio-portfolio",
+    "code": "site-03",
+    "condition": "with-skill",
+    "run": 2,
+    "passes": [
+      {
+        "pass": 1,
+        "cost_usd": 0.26137520000000003,
+        "duration_ms": 25717,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 3.0,
+          "usability": 3.5,
+          "creativity": 3.0,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "The page uses a deliberate pairing: Azeret Mono for display text ('--display:'Azeret Mono'') and Literata serif for body text, on a warm near-black (#130f07) with cream ink (#dfd7c5) and one dusty-rose accent (#aa7582). The accent is used sparingly, for example on 'from January.' and the index numbers. Each project is shown as a flat SVG drawing built from its description, all in one treatment: the Marrow ring and wordmark, the 'Book a seat.' table, the estuary page with red marginalia, and the navy Northlight timeline. Hierarchy is clear at 1440, 768 and 320. It falls short of 4 because of large dead zones. In frame-3 the Studio section's left column sits empty under 'Four people, in a coastal town.', caused by 'padding-bottom:20vh'. In frame-4 the contact block floats far below the oversized pull quote with empty space to its left.",
+          "usability": "The site-check run is fully clean: 0 blockers, no overflow or mid-word breaks at 320, 768 or 1440, all 74 measured text elements pass contrast, 'All 21 tab stops change appearance when focused', 95% of text is visible without JavaScript, and the page weighs 0.24 MB. Beyond the basics there is a skip link, a designed ':focus-visible{outline:2px solid var(--accent)}', focus also triggers the hero swap ('a.addEventListener('focus', ...)'), reduced motion turns off the reveal and ring animations, and the copy button reports success and failure ('Copy failed. Select the address instead.'). It is not a 4: on touch screens the hero swap cannot be triggered, and the four project index links only jump to anchors on the same page.",
+          "creativity": "The signature moment is the 'hollow': a ring-framed circular window in the hero that shows each project's drawing as you hover over or focus its index row ('show(a.dataset.spec)'), with SVG rings that draw in on load. Because the brief forbids photography, the studio's work is turned into drawn specimens ('Drawn for this page from each project's description. We're not showing project photography here.'). The idea runs through layout, graphics and an understated copy tone. Past the hero, though, the layout is a fairly standard dark studio portfolio: a 2×2 card grid, a services list and a large contact headline. The ring draw-in and the crossfade timing are unverified.",
+          "content": "All facts come from the brief: four people, a coastal town, the three services, the four projects with the correct years and details, the email address, and 'open for projects from January'. The voice is plain and confident, for example 'We don't have a team page, a client list, or a price sheet to show you. If you want to know more, write to us.' Each service links to the project that shows it, which keeps the structure purposeful, and the copy action has real success and failure states. It falls short of 4 because the copy is accurate and on-voice but mostly restates the brief and does not develop the concept further."
+        },
+        "unverified": [
+          "Ring draw-in animation and the crossfade/scale of the hero specimens (judged from CSS only)",
+          "Scroll-reveal choreography (.reveal transitions)",
+          "Clipboard copy success/failure states at runtime"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      },
+      {
+        "pass": 2,
+        "cost_usd": 0.2202224,
+        "duration_ms": 24841,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 3.0,
+          "usability": 3.0,
+          "creativity": 3.0,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "The type pairing is deliberate. Azeret Mono is used for display at about 80px in the 1440 hero ('We make quiet things that are hard to forget.'), and Literata serif for project titles and body text. The palette is also deliberate: a near-black warm brown, cream, and a muted mauve accent used for 'from January.' The four project drawings share one flat graphic treatment that fits the 'no photography' rule (a ringed mark with the Marrow wordmark, 'Book a seat.' with a dotted bar, wavy marginalia lines, a timeline with navy boxes). Spacing is uneven in places. There is a large empty gap below the hero list before 'Four projects' at 1440. In frame-3, the 'Four people, in a coastal town.' heading sits alone over a big empty area. The contact block floats far to the right of the huge heading. That keeps it below 4.",
+          "usability": "The site-check run is clean, with 0 blockers. Contrast passes on '74 measured text elements', all 21 tab stops change appearance when focused, nothing scrolls sideways or breaks mid-word at 320, 768 or 1440, and 95% of the text is visible without JS. The source has a skip link (styles.css:25-26), an accent `:focus-visible` outline (styles.css:19), and focus as well as hover triggers for the hero specimen (main.js:12). Reduced motion is handled by turning off all animations and transitions (styles.css:121-122) and skipping the reveal in JS. The copy button has success and failure messages written to a status element (main.js:31-40). I kept it at 3 rather than 4. At 320 the hero specimen lands below the full project list, which adds a long stretch of scrolling. The focus styles are a standard outline and not much more designed than that.",
+          "creativity": "There is a clear concept. Concentric 'tree rings' around a hollow circle (Hollow Oak) appear in the logo, the hero, and the Marrow mark. In the signature moment, hovering or focusing a hero index row swaps the drawing shown inside the rings (main.js:6-13 toggles `.spec.is-on`), and the rings draw themselves in on load (styles.css:54, unverified). Each project gets its own drawing built from its brief description instead of fake photos. The layout below the hero is a familiar mix of a card grid, a services list, and a big CTA, so the idea does not carry through the whole page.",
+          "content": "The copy is plain-spoken and on-brief, for example 'Each leans on one decision and leaves the rest quiet' and 'We don't have a team page, a client list, or a price sheet to show you.' Every project fact matches the brief: years, warm paper stocks, hand-cut wordmark, two-colour print, timeline interface. The services rows link back to specific projects. The page openly says it is not showing project photography and that the address is a placeholder. The copy button has real success and failure states. It stays at 3 because there are no project detail pages, so the journey ends at the index."
+        },
+        "unverified": [
+          "Ring draw-in animation and the reveal-on-scroll timing (judged from the source only)",
+          "Specimen crossfade when hovering or focusing the hero index rows",
+          "Clipboard copy success and failure behaviour at runtime"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      }
+    ]
+  },
+  {
+    "brief": "studio-portfolio",
+    "code": "site-04",
+    "condition": "baseline",
+    "run": 2,
+    "passes": [
+      {
+        "pass": 1,
+        "cost_usd": 0.27432039999999996,
+        "duration_ms": 27751,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 2.5,
+          "usability": 3.0,
+          "creativity": 3.0,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "The palette is a warm paper background (#efe6d4), dark ink (#2a1f16) and one rust accent, used consistently. At 1440 the serif hero headline is about 100px, with 'quiet' set in rust italic. The project panels all share the same arched-top shape. Two visible flaws keep this below 3. The first project's wordmark is cut off at the panel edge and reads 'Marrou' at every width: the SVG text is font-size 96 inside a 400-wide viewBox with overflow hidden. At 768 the hero eyebrow, headline and lede sit directly on top of the ring lines, which cross through the words. The services band is also sparse: three rings with one-line labels.",
+          "usability": "The site checker reported no blockers and passed every check: 61 text elements measured for contrast, 9 of 9 tab stops change on focus, no overflow at 320, 768 or 1440, 93% of text visible without JavaScript, and a page weight of 0.02 MB. The focus state is designed (':focus-visible{outline:3px solid var(--rust)}'), and there is a skip link. With reduced motion on, main.js skips the ring draw-in and the scroll scaling. It is held at 3 because the ring lines run through the hero text at 768, which hurts readability there.",
+          "creativity": "There is a clear idea, a hollow oak's growth rings, and it shows up in several places. The hero has 14 hand-wobbled rings generated in code, two of them in rust, around a hollow centre. The logo is a ring, the services icons are irregular rings, and the hero's year labels run '2024 2023' outwards across the rings. Each project has its own drawing tied to the brief's facts: book marginalia, a row of table settings, and a timeline that moves to follow the pointer. The ring draw-in uses one easing curve with staggered delays, but that is unverified. The layout underneath is a standard alternating image-and-text project list.",
+          "content": "The copy stays inside the provided facts and keeps the understated voice: 'We'd rather you remember one thing than skim ten.' The tags on each project use the brief's own details, such as 'Warm paper stocks' and 'Handwritten marginalia'. It is thin in places. The services are names only, there are no project detail pages, and there is no form, so there are no states to check."
+        },
+        "unverified": [
+          "Quality of the ring draw-in animation (stroke-dashoffset, 1.6s, staggered) and the scroll-linked ring scaling",
+          "Pointer-following line on the Northlight timeline",
+          "Hover tilt and corner change on the project panels"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      },
+      {
+        "pass": 2,
+        "cost_usd": 0.253596,
+        "duration_ms": 23408,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 3.0,
+          "usability": 3.0,
+          "creativity": 3.0,
+          "content": 2.5
+        },
+        "reasons": {
+          "design": "The type and colour choices fit the brand and follow one system. The palette is warm paper (#efe6d4), dark brown (#2a1f16) and rust (#a23f18). The hero headline is a large serif with 'quiet' in rust italic, and the dark services band and rust contact band give the page clear tonal sections. Each project has its own SVG artwork, and all four share one treatment: an arched-top card with a drop shadow. There are visible flaws. The Marrow wordmark is 96px text starting at x=34 in a 400-wide viewBox, so it is clipped to 'Marrou' at every width. At 768 the hero rings run behind the headline and lede, which makes them harder to read. No web fonts load (web_fonts_loaded: 0), so the type depends on whatever system serif is installed.",
+          "usability": "The checker found no blockers. All 33 checks pass, including overflow and word breaks at 320, 768 and 1440, contrast (61 elements measured), focus-visible on all 9 tab stops, 93% of text visible without JavaScript, and reduced-motion checks. The page weighs 0.02 MB. There is a skip link to #work, and JS-only animation is turned off under prefers-reduced-motion. At 320 the nav wraps cleanly under the logo. It falls short of a 4 because the 768 hero lays the rings over the text, and the screenshots show no specially designed focus styling.",
+          "creativity": "The big idea is tree rings, taken from the name Hollow Oak. It appears in the hero rings SVG with two rust 'hot' rings and a hollow centre, the ring-shaped logo mark, the services ring icons, and the ring beside the Marrow wordmark. That is at least three of: imagery, logo, layout motifs and copy ('We'd rather you remember one thing'). The signature moment is the hero's hand-wobbled rings drawing themselves in, with a staggered stroke-dashoffset of 1.6s plus i*0.09s, and a pointer-driven scrubber on the Northlight timeline art. Both are motion, so they are unverified. The project section is still a standard alternating split layout.",
+          "content": "Every fact comes from the brief: four projects with their years and details as tags, three services, the coastal town, opening in January, and the email. The voice is plain and understated ('We keep the work small, plain-spoken, and considered'). The content is thin. Services are bare labels with no description, the studio section is one paragraph, and the only journey is a mailto link, so there are no other states to handle."
+        },
+        "unverified": [
+          "Hero ring draw-in animation (stroke-dashoffset transition) and scroll-linked ring scale",
+          "Northlight Archive pointer-follow scrubber interaction",
+          "Quality of focus styling beyond the checker's heuristic"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      }
+    ]
+  },
+  {
+    "brief": "studio-portfolio",
+    "code": "site-05",
+    "condition": "with-skill",
+    "run": 1,
+    "passes": [
+      {
+        "pass": 1,
+        "cost_usd": 0.4543256,
+        "duration_ms": 31185,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 3.0,
+          "usability": 2.5,
+          "creativity": 3.0,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "The design pairs Gelasio display type with Rethink Sans. The hero headline is set at about 96px at 1440 width, and the colour system is warm paper (#f8f3e8) with dark ink and one muted blue accent (frame-0), all of which suit 'quiet things'. Section headers repeat the same pattern: a large serif title, an uppercase tracked label on the right, and a rule underneath. Each project gets a typographic SVG sketch instead of fake photos, such as the hand-cut 'Marrow' wordmark on stacked paper in frame-1. Two things hold it back from 4. The 'What we do' three-column grid and the studio fact table are fairly conventional. At 320px, the footer wordmark ('white-space: nowrap' inside 'overflow: hidden') is cut off at 'Hollow Oa'.",
+          "usability": "The checker run is clean: 0 blockers, all 21 tab stops change on focus, there is a designed ':focus-visible { outline: 3px solid var(--color-accent) }' style, a skip link, and 0.19 MB across 7 requests. Content is readable with JS off (the work index is built from native <details name=\"work\">), and a full reduced-motion override is in place. It loses half a point because in the 320px screenshot the contact email 'hello@hollowoak.example' in the dark band is clipped at the right edge: '.band { overflow: hidden }' hides the overflow, so the checker reports no sideways scrolling. That email is the site's main call to action.",
+          "creativity": "The big idea is tree growth rings, which ties directly to 'Hollow Oak'. The rings are drawn as SVG paths in code and show up in three places: the hero (frame-0), the favicon and brand mark (concentric circles), and the contact band (frame-4). The idea also reaches the type and the copy. The signature moment is the numbered accordion work index, where each project opens to a typographic sketch that acts out the brief: 'one photograph' as an empty dashed frame, blue marginalia, and a timeline scrubber for Northlight. The ring draw-on animation, staggered by 45ms per ring, and the scroll-linked swell are unverified. Below the hero, the services and studio layouts are standard patterns, so this does not reach 4.",
+          "content": "All facts come from the brief: four people, a coastal town, three services, four projects with their years and details, and open from January. The copy is understated and plain-spoken, for example 'Four of us, on the coast.' and 'Projects begin in January. If you have one in mind, write to us.' Each sketch is captioned honestly as 'A typographic sketch of the idea, not the delivered work.' The services section cross-links each service to the project it appears in, so the section has a reason to exist. There are no forms, so no form states needed handling."
+        },
+        "unverified": [
+          "Ring draw-on animation and the scroll-linked 'swell' on the hero rings (judged from the source only)",
+          "Hero text rise animation and the details-open 'rise' animation",
+          "Interactive behaviour of the Northlight timeline scrubber",
+          "Contrast for 18 elements the checker could not measure, including text over the rings and the contact band; these are unknowns, not passes"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      },
+      {
+        "pass": 2,
+        "cost_usd": 0.39771120000000004,
+        "duration_ms": 28182,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 3.0,
+          "usability": 3.0,
+          "creativity": 3.0,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "The type is a deliberate choice. Gelasio serif sets the 3-line hero 'We make quiet things that are hard to forget.' at about 100px over a small spaced-caps label in Rethink Sans. The palette is warm paper with dark brown ink and one slate-blue accent, used again in the tree-ring line art, the ring logo mark and the dark contact band. Hairline rules form a consistent system across the project index, the facts table and the three service columns (frame-3). It falls short of 4 because of rough spots. The open Marrow row leaves a large empty left column under two short lines (frame-1). At 320px the footer wordmark is cut off as 'Hollow Oa', because styles.css:181 sets 'white-space: nowrap' and the footer has overflow hidden.",
+          "usability": "The checker found no blockers and every check passed. It reports no overflow and no mid-word breaks at 320, 768 or 1440. All 21 tab stops show focus, and focus is designed: ':focus-visible { outline: 3px solid var(--color-accent) }', with a lighter outline colour on the dark band. A skip link is present. The projects are native <details> elements, and main.js opens one from the URL hash. Reduced motion turns off all animations and transitions, and 125% of the page text shows without JavaScript. 18 contrast elements could not be measured, so their contrast is unknown, not passed. The clipped footer wordmark at 320 and the email running almost to the edge of the dark band keep this below 4.",
+          "creativity": "The idea comes from the name: tree rings for a hollow oak. It shows up in the hand-drawn rings in the hero, the rings again in the dark contact band, the ring logo mark and favicon, and the footer line 'The rings are drawn in code'. Instead of fake photos, each project gets a 'typographic sketch'. Marrow has a tilted card with the wordmark, Field Notes has SVG marginalia, and Northlight has a timeline scrubber built in main.js. That makes the rings a clear signature that would not survive a brand swap. The layout is still a familiar pattern: an accordion project index, a split studio section and three service columns. The hero ring draw-in animation is unverified.",
+          "content": "Every fact comes from the brief: four people, a coastal town, three services, the four projects with their correct years and details, the email, and 'Open for projects from January'. The voice is plain and understated ('Four of us, on the coast.', 'Projects begin in January. If you have one in mind, write to us.'). The 'Seen in' links tie each service to the matching projects. Each sketch is honestly captioned 'A typographic sketch of the idea, not the delivered work.' The footer's 'fictional studio created for evaluation' note is meta copy that breaks the brand voice a little. There is no form, so there are no form states to judge."
+        },
+        "unverified": [
+          "Hero ring draw-in animation (pathLength-based) and the details 'rise' animation: motion quality not seen running",
+          "Northlight timeline scrubber interaction: built in main.js, not visible open in the screenshots",
+          "Contrast of 18 elements the checker could not measure"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      }
+    ]
+  },
+  {
+    "brief": "studio-portfolio",
+    "code": "site-06",
+    "condition": "with-skill",
+    "run": 3,
+    "passes": [
+      {
+        "pass": 1,
+        "cost_usd": 0.2899846,
+        "duration_ms": 27452,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 3.0,
+          "usability": 3.0,
+          "creativity": 2.5,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "The type pairing is deliberate. The Prata serif hero sets 'We make quiet things that are hard to forget.' at roughly 90px with tight leading, and the last line is in forest green (frame-0). It sits over a set of concentric hand-drawn rings, which also appear as the logo, the favicon and the per-project 'pip' icons. That makes a consistent tree-ring system. The Marrow plate in frame-1 is a drawn SVG on warm paper with a displacement-filtered wordmark, which fits the brief's ban on fake photography. One thing holds it back from 4: the pale blue-grey background (#eef4fa), the hairline rules and the three-column 'What we do' block in frame-3 are fairly standard studio-portfolio choices.",
+          "usability": "The site-check run is completely clean. All 33 checks pass, including overflow and word-break at 320, 768 and 1440, all 23 tab stops showing focus, 95% of text visible without JavaScript, and 0.07 MB across 5 requests. The work list uses native <details name=\"work\"> elements, which work without JavaScript. There is a skip link and a :focus-visible outline in style.css at line 46. The copy button reports 'Copied…' or 'Could not copy' through a role=status region, and reduced motion turns off the reveals and the ring rotation. One flaw keeps it from 4: `.finale :focus-visible{outline-color:#9fd1ae}` puts a pale green outline on the light footer background, so focus is weak there. Also, 11 contrast elements could not be measured. Those are unknowns, not passes.",
+          "creativity": "There is a real idea: oak growth rings stand for 'quiet things that are hard to forget'. It shows up in the hero rings, the logo, the 01–04 pip icons (each highlights a different ring) and the outlined 'Hollow Oak' footer wordmark. The signature moment is the set of per-project plates drawn from each project's own rules: a hand-cut Marrow wordmark, a 'Menu' page with one photo frame, two-colour marginalia, and a timeline. But only one plate shows at a time in the accordion. Strip out the rings and plates and the layout is a common hero, index, about, services, CTA band and footer sequence. Ring rotation on scroll is unverified.",
+          "content": "The copy is plain-spoken and close to the brief, for example 'Quiet does not mean timid. A single hand-cut wordmark, one photograph on a page, a wide margin…'. All four projects keep the brief's details and years. Each service links to its example project, which gives the structure a reason. The copy button has success and failure states. The writing is mostly a restatement of the brief, and the hero line appears three times (title, hero and pull quote). I found no invented testimonials, clients, statistics or awards."
+        },
+        "unverified": [
+          "Ring rotation on scroll (rings.style.rotate = scrollY*0.03deg) and the IntersectionObserver reveal motion were judged from source only",
+          "Contrast for the 11 text elements the checker could not measure",
+          "Whether clipboard copy works in a real browser"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      },
+      {
+        "pass": 2,
+        "cost_usd": 0.31466659999999996,
+        "duration_ms": 32411,
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "ok": true,
+        "scores": {
+          "design": 2.5,
+          "usability": 3.5,
+          "creativity": 2.5,
+          "content": 3.0
+        },
+        "reasons": {
+          "design": "Type and colour are deliberate choices. Prata serif display headings sit over Wix Madefor Text body copy, on a pale #eef4fa background with a #4b7859 green accent. The green repeats in the h1 phrase \"hard to forget.\", the hot ring, the pip icons and the pull quote. The four SVG project plates share one bordered treatment while each follows its own project's rules, for example the rough hand-cut 'Marrow' wordmark on warm paper. There are flaws a reviewer would fix first. In frame-0 and the 768 screenshot, the grey and green hero rings run straight through the headline glyphs ('quiet', 'are', 'forget') and the sub-copy. The services section has thin vertical rules that stop short of the text, and the studio and services sections have large empty bands (frame-2, frame-3). The pale blue-grey palette with a pill button and an outlined footer wordmark is also a fairly common studio-template look. Cohesive and refined, but not yet distinctive enough for a 3.",
+          "usability": "The checker found no blockers and passed every check: no overflow or mid-word breaks at 320, 768 or 1440; all 23 tab stops change on focus; all 10 internal links resolve; total page weight is 0.07 MB; 95% of text shows with JavaScript off; and reduced-motion checks pass. Focus styling is designed, not left to the browser: ':focus-visible{outline:3px solid var(--color-accent-deep);outline-offset:3px}', with a lighter #9fd1ae outline on the dark band and footer. There is a skip link. The work index uses native <details name=\"work\">, so it works by keyboard and without JavaScript. The copy button reports its result through role=status and has a failure message. Contrast for 11 elements could not be measured (9 have another element painted behind them, which may include the text crossed by the hero rings), so those are unknowns, not passes. That keeps the score below 4.",
+          "creativity": "There is an identifiable idea: concentric tree rings, a play on the oak in the studio name. It appears in the hero SVG, the logo, the favicon and the numbered pips, where each project highlights a different ring (class=\"a\" moves from r=10 to r=2.5). The project plates drawn in each project's own visual rules are the strongest moment. Beyond that the layout follows a familiar pattern: split hero, accordion index, centred studio text, three service columns, a dark CTA band and a giant outlined wordmark footer. Swapping the rings for another motif would leave a generic studio template. Motion is only a scroll-linked ring rotation ('rings.style.rotate = scrollY*0.03') plus fade-in reveals (unverified).",
+          "content": "Copy is plain-spoken and understated, in the brief's voice. Every fact matches the brief: four projects with correct years and descriptions, the services, the coastal town, 'open from January', and the hello@hollowoak.example address. The site says openly that the plates are not photographs: 'none is a photograph of the delivered work.' States are handled for the copy-email action ('Copied …' / 'Could not copy. Select the address above instead.'). The structure repeats itself, though: the tagline appears in the h1, again as the studio pull quote, and in the title, and 'Open for projects from January' appears four times. Minor embellishments such as 'move along the line, and the collection follows' go a little beyond the brief."
+        },
+        "unverified": [
+          "Scroll-linked hero ring rotation and IntersectionObserver reveal animations: judged only from main.js and CSS, not seen running",
+          "Contrast of 11 elements reported as 'could not be measured', including text likely overlapped by the hero ring SVG"
+        ],
+        "invented_claims": 0,
+        "invented_claims_found": [],
+        "blockers": []
+      }
+    ]
+  }
+]

@@ -4,7 +4,7 @@ This is how to find out whether the skill makes the generated websites better, i
 
 One single-run pilot has been done ([`pilots/studio-portfolio`](pilots/studio-portfolio/README.md)). It tested the process and is **not evidence** that the skill works: one build per condition on one brief, scored by the same kind of model that built the sites.
 
-A first measured batch has also been run: [Plan A](pilots/plan-a/README.md), 18 builds across three briefs, measured for convergence without a judge. With the skill, builds left the baseline's fonts and page structure. They also converged on new defaults of their own: one dealt font pair and a sticky split layout. No builder did the skill's reference research. [Plan B](pilots/plan-b/README.md) repeated it after fixing those three things. The fixed defaults went away, but convergence moved to new ones (Young Serif, a dark ground with a green accent on the studio brief), the sticky split stayed on 6 of 9 pages, and research was attempted everywhere but stayed shallow. [Plan C](pilots/plan-c/README.md) fixed those in turn: the dealer assigns the direction, the site checker warns about page structure, and research must measure real sites. With-skill builds then used 8 display fonts in 9 builds, the sticky split fell to 3 of 9 pages, and 7 of 9 builders kept measurements of real sites. No site has been scored, so the quality comparison is still to do.
+A first measured batch has also been run: [Plan A](pilots/plan-a/README.md), 18 builds across three briefs, measured for convergence without a judge. With the skill, builds left the baseline's fonts and page structure. They also converged on new defaults of their own: one dealt font pair and a sticky split layout. No builder did the skill's reference research. [Plan B](pilots/plan-b/README.md) repeated it after fixing those three things. The fixed defaults went away, but convergence moved to new ones (Young Serif, a dark ground with a green accent on the studio brief), the sticky split stayed on 6 of 9 pages, and research was attempted everywhere but stayed shallow. [Plan C](pilots/plan-c/README.md) fixed those in turn: the dealer assigns the direction, the site checker warns about page structure, and research must measure real sites. With-skill builds then used 8 display fonts in 9 builds, the sticky split fell to 3 of 9 pages, and 7 of 9 builders kept measurements of real sites. Those 18 sites were then scored blind with a model judge: with-skill builds scored 8.8 points higher on 100, clearly on two briefs and barely on the third (see the Plan C page for what that does not show).
 
 ## What is here
 
@@ -13,9 +13,10 @@ A first measured batch has also been run: [Plan A](pilots/plan-a/README.md), 18 
 | [`briefs/`](briefs/) | Five fixed briefs with the facts the site may use and what it must not invent: SaaS landing, studio portfolio, local business, developer docs, and a bilingual Arabic and English nonprofit. |
 | [`rubric.md`](rubric.md) | Scoring rubric. Weights follow the Awwwards evaluation page (Design 40, Usability 30, Creativity 20, Content 10); the sub-criteria are this repository's own interpretation. |
 | [`check_site.py`](check_site.py) | Measures a generated site: overflow and words split mid-word at 320, 768 and 1440, semantics, computed contrast, keyboard focus, content without JavaScript, reduced motion, link validity, weight, and page structure (neighbouring sections with one layout, more than one sticky split). Saves screenshots. |
-| [`check_report.py`](check_report.py) | Checks the agent's final report for the skill's required parts and for overclaiming, and warns when the reference table cites gallery pages instead of sites or no reference was measured with `analyze_site.py`. |
+| [`check_report.py`](check_report.py) | Checks the agent's final report for the skill's required parts and for overclaiming, and warns when the reference table cites gallery pages instead of sites or no reference was measured with `analyze_site.py`. With `--project`, it also compares the report's seeds with the dealer's draw log (`deals.jsonl`) and a claim to have measured with the `teardown.md` files kept in the project. |
 | [`judge-prompt.md`](judge-prompt.md) | Instructions for a model or human judge. |
 | [`blind_copy.py`](blind_copy.py) | Builds the blinded copies a judge sees: anonymous shuffled folders, comments stripped from the source, `target` removed from `site-check.json`, the brief's Prompt section removed, a leak scan, and the answer key kept outside the judged folder. |
+| [`run_judges.py`](run_judges.py) | Runs the judge prompt on each blinded site, several passes each, in read-only containers, then unblinds and averages them into result files. |
 | [`aggregate.py`](aggregate.py) | Combines scored runs into a baseline-versus-skill table. |
 | [`run_builds.py`](run_builds.py) | Runs the builds headless with `claude -p`, each in a throwaway Docker container built from [`docker/Dockerfile`](docker/Dockerfile) (or on this machine): one isolated folder per run, the skill installed from a git commit for with-skill runs, the same prompt apart from its first sentence, a spending cap per run, and an interleaved order. Records each build's cost, time, tokens, and denied commands, and writes the manifests the other tools take. See [Running the builds](#running-the-builds). |
 | [`convergence.py`](convergence.py) | Measures how much a set of built sites resemble each other, with no judge: fonts, accent colour, ground, and the order and layout of sections, within each brief and condition, against the baseline, and across briefs. Saves annotated screenshots so its classification can be checked by eye. |
@@ -35,7 +36,7 @@ A first measured batch has also been run: [Plan A](pilots/plan-a/README.md), 18 
    ```bash
    pip install playwright && python3 -m playwright install chromium
    python3 evals/check_site.py runs/saas-landing/baseline-1/site --out evals/out/saas-landing/baseline-1
-   python3 evals/check_report.py runs/saas-landing/baseline-1/report.md
+   python3 evals/check_report.py runs/saas-landing/baseline-1/report.md --project runs/saas-landing/baseline-1/work
    ```
    A site that needs a CDN (for a library) needs network access during the check.
    Then measure how alike the builds are, which needs no judge and is the cheap test of whether the skill moves builds off their defaults:
@@ -48,7 +49,12 @@ A first measured batch has also been run: [Plan A](pilots/plan-a/README.md), 18 
    python3 evals/blind_copy.py manifest.json --out judging/
    ```
    Each run becomes an anonymous `judging/site-NN/` folder holding the brief, the rubric, the screenshots, `site-check.json`, and the source. The script strips every comment from the HTML, CSS and JavaScript, removes `target` from `site-check.json`, drops the brief's Prompt section, and scans the copy for words that give the process away (for example "recipe" or "big idea"). Read its leak report: a hit on real page copy is fine, a hit that describes how the site was built is not. The answer key is written beside the output folder, never inside it; keep it from the judges until they have reported. Run `check_site.py` on the **original** site, as in step 4, so the screenshots are of what was built.
-   Give each judge one `site-NN` folder and [`judge-prompt.md`](judge-prompt.md). Score each site at least twice with a model judge, or use a human for the final numbers.
+   Give each judge one `site-NN` folder and [`judge-prompt.md`](judge-prompt.md). Score each site at least twice with a model judge, or use a human for the final numbers. [`run_judges.py`](run_judges.py) does this headless: put each brief's blinded folder and its key side by side (`ROOT/<brief>/site-NN/`, `ROOT/<brief>.key.json`), and it runs every pass in a throwaway container that sees one site folder, read-only, with file reading as its only tool. `collect` opens the keys, averages the passes, and writes the result files for step 6:
+   ```bash
+   python3 evals/run_judges.py run ROOT --env-file ../token.env --passes 2 --jobs 3      # --dry-run first; --limit 1 to price one pass
+   python3 evals/run_judges.py collect ROOT --out evals/results
+   ```
+   The judge model defaults to `claude-opus-5-5`, not the builders' model, so no site is scored by the model that built it.
    Stripping comments does not change what a site does or how it is laid out; it is tested against real browser renders. One narrow exception: a comment inside running text (`word <!-- x -->word`) splits a text node, and removing it can shift glyphs by a subpixel. Layout is identical, and the judge's screenshots come from the original anyway.
 6. **Record each score** as one JSON file under `evals/results/<brief>/`:
    ```json

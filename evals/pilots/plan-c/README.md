@@ -1,6 +1,6 @@
 # Plan C: the same batch after Plan B's three fixes
 
-**This repeats [Plan B](../plan-b/README.md) after changing the skill to remove what Plan B found, and it measures similarity between builds, not quality.** No judge scored these sites. Same briefs, same model, same runner, same Docker image, and three builds per cell; only the skill changed.
+**This repeats [Plan B](../plan-b/README.md) after changing the skill to remove what Plan B found, and it measures similarity between builds, then quality.** The sites were scored afterwards by a blind model judge ([Quality, scored blind](#quality-scored-blind)). Same briefs, same model, same runner, same Docker image, and three builds per cell; only the skill changed.
 
 ## What changed in the skill
 
@@ -58,24 +58,61 @@ The baseline did not stay still. Its builds used 5 display fonts against 2 in Pl
   - **Galleries.** One table cites a gallery page, against three in Plan B.
 - **The studio concept did not move, and probably should not.** All six studio builds, baseline and with skill, build on the hollow oak and its rings. The studio in the brief is called Hollow Oak, so this is a concept the brief hands every builder, not a default the skill can remove.
 
+## Quality, scored blind
+
+After the convergence analysis, all 18 sites were scored against the [rubric](../../rubric.md) with [`run_judges.py`](../../run_judges.py).
+- **Blinding.** [`blind_copy.py`](../../blind_copy.py) made the judge's copies, and its leak scan found nothing.
+- **The judge.** `claude-opus-5-5`, not the builders' model, ran twice on each site. Each pass ran in a container that could read one site's folder and nothing else.
+- **What the judge saw.** The brief, the rubric, the screenshots, the checker's results, and the source. It did not see the builder's report, which would give the condition away, so false test claims were not judged.
+- **Cost.** 36 passes cost $8.93, about 30 seconds each.
+
+| Brief | Baseline, mean (min to max) | With skill, mean (min to max) | Difference |
+| --- | --- | --- | --- |
+| docs-product | 54.6 (53.1 to 55.6) | 65.0 (65.0 to 65.0) | +10.4 |
+| local-business | 55.4 (54.4 to 56.9) | 69.6 (65.0 to 76.9) | +14.2 |
+| studio-portfolio | 72.1 (71.2 to 73.1) | 74.0 (71.9 to 76.9) | +1.9 |
+
+Scores are 0 to 100, weighted as the rubric says. Each cell holds three builds, and each build's score is the mean of two passes. [`scores.md`](scores/scores.md) has the full aggregate, [`judge-passes.json`](scores/judge-passes.json) every pass with its reasons, and [`keys/`](scores/keys/) the answer keys.
+
+| Criterion (0 to 4) | Weight | Baseline | With skill |
+| --- | --- | --- | --- |
+| Design | 40% | 2.28 | 2.69 |
+| Usability | 30% | 2.86 | 3.11 |
+| Creativity | 20% | 1.86 | 2.33 |
+| Content | 10% | 2.86 | 3.03 |
+
+What it says:
+- **Two of the three briefs moved clearly.** On docs-product and local-business, every with-skill build outscored every baseline build. For the baselines, the judge's reasons describe the rubric's "competent but generic": system fonts, no web fonts loaded, and one centred column. For the with-skill builds, they call the type and colour choices deliberate. Even so, most of their Creativity reasons still call the page sequence a familiar pattern, and Creativity is the lowest criterion in both conditions.
+- **The studio brief barely moved.** Its baseline already scored 72, with Creativity at 3.0 in every build. The brief names the studio Hollow Oak, and every builder, with the skill or without, built on the oak. A brief that hands every builder its concept leaves the skill little to add.
+- **No blockers in either condition.** One pass of one build counted an invented claim: a lede that says "every apply can be undone", where the brief says undo reverses the last apply. The other pass of the same build did not count it.
+- **The two passes agreed.** 57 of 72 criterion scores were identical between passes, and none differed by more than 0.5.
+
+What it does not say:
+- **One judge, and no human.** Agreement between two passes of one model is consistency, not validity. A spot check by eye (docs-product, baseline 3 against with-skill 1) agrees with the order, but nobody has checked the scores themselves.
+- **More time, or the method?** A with-skill build ran 6.9 minutes against 1.3 and cost $0.43 against $0.17. This cannot separate the skill's method from the extra work it makes the builder do.
+- **Stills only.** The judge saw still screenshots, so motion is judged from the source and marked unverified.
+- **Small sample.** Three builds per cell. On docs-product and local-business the two conditions do not overlap. On studio-portfolio they do.
+
 ## Why this does not show the skill works
 
 - **Small sample.** Three builds per cell. The baseline moved between batches by as much as some of these differences.
-- **Similarity is not quality.** No build was scored. Plan C shows the with-skill builds are less alike, not that they are better.
+- **Similarity is not quality.** The convergence numbers show the with-skill builds are less alike, not that they are better. The blind scores above are the evidence for better, from one model judge.
 - **Claims are not checked.** Builders report what they measured and why they overrode; only the teardown folders were checked against those claims.
 - **Seeds.** Two builders passed their own seeds (5502 and 41) instead of letting the dealer pick one. The dealer allows that. Nothing in these reports suggests a builder tried seeds until it liked the result, but nothing would show it if one had.
 
 ## What to try next
 
-1. **Score quality.** Convergence is now down on every measure this batch can see. Whether the sites are better needs the blind judge: [`blind_copy.py`](../../blind_copy.py) and the [rubric](../../rubric.md), on these 18 sites.
-2. **Take the seed out of the builder's hands.** Tell the builder not to pass `--seed` on a first deal (it exists to repeat a draw), or have the dealer record every draw in a file the report must quote.
-3. **Keep the evidence.** Ask for teardowns under the project folder, which the skill already shows, and say why: a claim without its output cannot be checked.
+1. **Score quality.** Done after this page was first written; see [Quality, scored blind](#quality-scored-blind). A human check of a sample of the scores is still to do.
+2. **Take the seed out of the builder's hands.** Done since: [`diverge.py`](../../../scripts/diverge.py) refuses a seed the builder chooses unless it repeats a logged draw, and appends every draw to `deals.jsonl` in the project.
+3. **Keep the evidence.** Done since: the skill asks for teardowns in the project folder, and `check_report.py --project` compares a report's seeds and measurement claims with the files kept. Run on this batch, it flags the same two builds that [`research.json`](research.json) lists without teardowns.
+4. **Separate the method from the effort.** A baseline told to take as long, research, and check its work would show how much of the score difference is the skill's method.
 
 ## Files and reproduction
 
 The layout matches Plans A and B:
 - [`sites/`](sites/), [`reports/`](reports/), and [`site-checks/`](site-checks/): the sites, the builders' reports, and the checker results.
 - [`convergence/`](convergence/convergence.md): the convergence report, its fingerprints, and downscaled annotated screenshots.
+- [`scores/`](scores/): the blind judge's results, one file per build, every pass with its reasons, the answer keys, and the aggregate.
 - [`research.json`](research.json): which with-skill builds kept teardowns, by folder name. The teardowns measure third-party sites, so they are not copied here.
 - [`costs.md`](costs.md), [`runs.json`](runs.json), [`plan.json`](plan.json), and [`manifest.json`](manifest.json).
 
