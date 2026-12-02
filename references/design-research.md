@@ -55,6 +55,8 @@ python3 scripts/analyze_site.py https://example.com --out teardown/example
 python3 scripts/analyze_site.py https://example.com --out teardown/example-rm --reduced-motion
 ```
 
+Run it from the project folder, so `teardown/` is kept with the project, not in `/tmp` or a scratch folder. A measurement whose output is gone cannot be checked: in [Plan C](../evals/pilots/plan-c/README.md) two of nine builders said they measured references and kept nothing, so their claims could not be told from invention. `python3 evals/check_report.py report.md --project <folder>` warns when a report says it measured and the folder holds no `teardown.md`.
+
 It writes `teardown.md`, `teardown.json`, and screenshots at successive scroll depths. The report covers the type scale and fonts, text and background colors, vertical rhythm and gaps, CSS transition timing and easing, detected libraries (GSAP, Lenis, Three.js, and others), WebGL canvases, and page structure.
 
 How to use the output:
@@ -81,6 +83,6 @@ Before writing a new design or implementing a redesign, report a compact table b
 | --- | --- | --- | --- |
 | Actual visited source | Specific typography, composition, navigation, or interaction observed | The distinct implementation idea for this project (not a clone) | How it supports the audience, task, and brand |
 
-For each row, use the URL of the site itself, not of a gallery page about it, and mark whether the row was measured with `analyze_site.py` or only read. Avoid vague praise such as "modern" or "clean"; describe observable attributes. Never present guessed interactions as if tested.
+For each row, use the URL of the site itself, not of a gallery page about it, and mark whether the row was measured with `analyze_site.py` (name its `teardown/<name>` folder) or only read. Avoid vague praise such as "modern" or "clean"; describe observable attributes. Never present guessed interactions as if tested.
 
 **When browsing is unavailable:** This means no web search tool, no web fetch tool, no browser, and no shell with network access. If any one of them works, browsing is available and the research is required. State "No external reference verified" and which tool was missing. Use local screenshots, existing pages, or supplied materials if present, label them as local/brief-supplied, and never fabricate external browsing. If there are no usable references, say so and proceed from the project brief.

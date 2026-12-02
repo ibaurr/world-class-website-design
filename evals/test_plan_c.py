@@ -6,12 +6,14 @@ one of these fail, regenerate the recorded output and update the page; do not ed
 """
 import json
 import re
+import statistics
 import sys
 import unittest
 from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import aggregate  # noqa: E402
 import check_report as cr  # noqa: E402
 import convergence as cv  # noqa: E402
 from test_plan_b import load_items  # noqa: E402
@@ -150,6 +152,72 @@ class StatedFacts(unittest.TestCase):
     def test_every_studio_build_uses_the_oak_motif(self):
         for path in sorted((BATCH / "reports" / "studio-portfolio").glob("*.md")):
             self.assertRegex(path.read_text(encoding="utf-8").lower(), r"growth rings?|tree[- ]rings?|trunk|bark|hollow oak", path.name)
+
+
+class QualityScores(unittest.TestCase):
+    """The blind judge's scores, as the page's Quality section states them."""
+
+    SCORES = BATCH / "scores"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.runs, problems = aggregate.load(cls.SCORES / "results")
+        assert not problems, problems
+        cls.passes = json.loads((cls.SCORES / "judge-passes.json").read_text(encoding="utf-8"))
+
+    def totals(self, brief, condition):
+        return [aggregate.total(aggregate.effective_scores(r)) for r in self.runs
+                if r["brief"] == brief and r["condition"] == condition]
+
+    def test_every_build_was_scored_twice_by_a_model_other_than_the_builders(self):
+        self.assertEqual(len(self.runs), 18)
+        self.assertEqual({r["judge_passes"] for r in self.runs}, {2})
+        self.assertTrue(all("claude-opus-5-5" in r["judge"] for r in self.runs))
+        plan = json.loads((BATCH / "plan.json").read_text(encoding="utf-8"))
+        self.assertNotEqual(plan["model"], "claude-opus-5-5")
+
+    def test_the_keys_match_the_results(self):
+        for key_file in (self.SCORES / "keys").glob("*.key.json"):
+            codes = json.loads(key_file.read_text(encoding="utf-8"))["codes"]
+            brief = key_file.name.removesuffix(".key.json")
+            self.assertEqual(sorted((c["condition"], c["run"]) for c in codes.values()),
+                             sorted((r["condition"], r["run"]) for r in self.runs if r["brief"] == brief))
+            recorded = {(p["brief"], p["code"]): (p["condition"], p["run"]) for p in self.passes}
+            self.assertTrue(all(recorded[(brief, code)] == (c["condition"], c["run"]) for code, c in codes.items()))
+
+    def test_the_table(self):
+        stated = {"docs-product": (54.6, 65.0, 10.4), "local-business": (55.4, 69.6, 14.2),
+                  "studio-portfolio": (72.1, 74.0, 1.9)}
+        diffs = []
+        for brief, (base, skill, diff) in stated.items():
+            b, s = statistics.fmean(self.totals(brief, "baseline")), statistics.fmean(self.totals(brief, "with-skill"))
+            self.assertEqual((round(b, 1), round(s, 1), round(s - b, 1)), (base, skill, diff), brief)
+            diffs.append(s - b)
+        self.assertEqual(round(statistics.fmean(diffs), 1), 8.8)
+
+    def test_two_briefs_do_not_overlap_and_the_studio_brief_does(self):
+        for brief in ("docs-product", "local-business"):
+            self.assertGreater(min(self.totals(brief, "with-skill")), max(self.totals(brief, "baseline")), brief)
+        self.assertLess(min(self.totals("studio-portfolio", "with-skill")), max(self.totals("studio-portfolio", "baseline")))
+        self.assertEqual({r["scores"]["creativity"] for r in self.runs if r["brief"] == "studio-portfolio" and r["condition"] == "baseline"}, {3.0})
+
+    def test_criteria(self):
+        stated = {"design": (2.28, 2.69), "usability": (2.86, 3.11), "creativity": (1.86, 2.33), "content": (2.86, 3.03)}
+        for c, values in stated.items():
+            got = tuple(round(statistics.fmean(r["scores"][c] for r in self.runs if r["condition"] == cond), 2)
+                        for cond in ("baseline", "with-skill"))
+            self.assertEqual(got, values, c)
+
+    def test_agreement_integrity_and_cost(self):
+        pairs = [(r["passes"][0]["scores"][c], r["passes"][1]["scores"][c]) for r in self.passes for c in aggregate.WEIGHTS]
+        self.assertEqual(sum(a == b for a, b in pairs), 57)
+        self.assertEqual(len(pairs), 72)
+        self.assertEqual(max(abs(a - b) for a, b in pairs), 0.5)
+        self.assertFalse(any(r.get("blockers") for r in self.runs))
+        invented = [(r["condition"], p["invented_claims"]) for r in self.passes for p in r["passes"] if p["invented_claims"]]
+        self.assertEqual(invented, [("with-skill", 1)])
+        self.assertEqual(round(sum(p["cost_usd"] for r in self.passes for p in r["passes"]), 2), 8.93)
+
 
 
 if __name__ == "__main__":

@@ -127,6 +127,7 @@ world-class-website-design/
 │   ├── blind_copy.py          (blinded judge copies and answer key)
 │   ├── convergence.py         (how alike builds are, with no judge)
 │   ├── run_builds.py          (runs the builds headless and records their cost)
+│   ├── run_judges.py          (scores blinded sites with a model judge, headless)
 │   ├── docker/                (the container each build runs in)
 │   ├── aggregate.py
 │   └── fixtures/              (sites used to test the tooling)
@@ -151,8 +152,10 @@ Two independent builds of one brief chose the same fonts, the same peach accent,
 
 ```bash
 python3 scripts/diverge.py --tone calm,literary --sections list,narrative,facts,cta,footer
-python3 scripts/diverge.py --scripts latin,arabic --has two-sides --seed 7     # a bilingual brief; repeatable
+python3 scripts/diverge.py --scripts latin,arabic --has two-sides              # a bilingual brief
 ```
+
+Every draw is appended to `deals.jsonl` in the current folder, and `--seed` only repeats a draw already logged there, so the builder cannot pick a seed it likes.
 
 It prints three directions, each a type pairing, a palette, a hero, and a pattern for every section. The type pool is verified against Google Fonts and leaves out the most popular hundred families; the palettes are computed with contrast floors enforced (ink 12:1, muted ink and accent 4.5:1) and avoid the peach and violet hues generated sites default to; the patterns come from [`references/composition.md`](references/composition.md), and none that needs an asset the project lacks is dealt. Read [diverging from the defaults](references/divergence.md) for the method and for what this does and does not guarantee. A first batch of 18 builds ([Plan A](evals/pilots/plan-a/README.md)) found that it moves builds off the baseline's fonts and page structure, and that it creates defaults of its own. Whether it improves results has not been measured; the [evaluation](evals/README.md) is how to find out.
 
@@ -186,7 +189,7 @@ python3 evals/check_site.py path/to/site --out evals/out/my-run     # needs Play
 python3 evals/aggregate.py evals/results
 ```
 
-The tooling is built and tested. One single-run pilot has been done (see [`evals/pilots/studio-portfolio`](evals/pilots/studio-portfolio/README.md)), and three 18-build convergence batches, each after fixing what the one before found (see [`evals/pilots/plan-a`](evals/pilots/plan-a/README.md), [`evals/pilots/plan-b`](evals/pilots/plan-b/README.md), and [`evals/pilots/plan-c`](evals/pilots/plan-c/README.md)). None scored the sites, so there is still no measured evidence that the skill improves results.
+The tooling is built and tested. One single-run pilot has been done (see [`evals/pilots/studio-portfolio`](evals/pilots/studio-portfolio/README.md)), and three 18-build convergence batches, each after fixing what the one before found (see [`evals/pilots/plan-a`](evals/pilots/plan-a/README.md), [`evals/pilots/plan-b`](evals/pilots/plan-b/README.md), and [`evals/pilots/plan-c`](evals/pilots/plan-c/README.md)). Plan C's 18 sites were then scored blind by a model judge (`claude-opus-5-5`, two passes each). With-skill builds scored 8.8 points higher on a 100-point scale: +10.4 and +14.2 on two briefs, where every with-skill build beat every baseline, and +1.9 on the third. That is one model judge with no human check, three builds per cell, and with-skill builds that ran about five times as long, so it is evidence, not proof.
 
 ## Testing and verification
 

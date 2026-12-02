@@ -136,7 +136,9 @@ require("Eval rubric (word breaks)", read("evals/rubric.md"), ["words broken mid
 require("Evals README (convergence)", read("evals/README.md"), ["convergence.py", "similarity between builds", "not a quality score", "cannot separate"])
 require("README (convergence)", readme, ["convergence.py"])
 require("Evals README (runner)", read("evals/README.md"), ["run_builds.py", "--max-budget-usd", "What it cannot control", "fake claude"])
-require("README (runner)", readme, ["run_builds.py"])
+require("README (runner)", readme, ["run_builds.py", "run_judges.py"])
+require("Evals README (judges)", read("evals/README.md"), ["run_judges.py", "read-only", "not the builders' model"])
+require("Plan C (scores)", read("evals/pilots/plan-c/README.md"), ["Quality, scored blind", "scores/scores.md", "More time, or the method?"])
 require("Evals README (Plan A)", read("evals/README.md"), ["pilots/plan-a/README.md", "test_plan_a", "pilots/plan-b/README.md", "test_plan_b",
                                                          "pilots/plan-c/README.md", "test_plan_c"])
 for plan in ("plan-b", "plan-c"):
@@ -152,12 +154,15 @@ require("SKILL.md (research)", skill, ["web search or web fetch tool", "not reas
                                        "never cite a gallery page", "without its styles", "two or three of the real sites",
                                        "display and text fonts"])
 require("SKILL.md (divergence)", skill, ["references/divergence.md", "references/composition.md", "scripts/diverge.py", "obvious answer",
-                                         "build the one it assigns", "preference is not a reason"])
+                                         "build the one it assigns", "preference is not a reason", "Do not pass `--seed`",
+                                         "deals.jsonl", "never in `/tmp`"])
 require("SKILL.md (structure)", skill, ["page structure", "every structure warning"])
 require("Divergence", read("references/divergence.md"), [
     "obvious", "scripts/diverge.py", "scripts/refresh_font_pool.py", "common tier", "does not show how strong",
     "contrast", "has not yet been measured", "Build the assigned direction", "not reasons", "record every seed",
+    "deals.jsonl", "do not pass `--seed`",
 ])
+require("Design research (evidence)", read("references/design-research.md"), ["Run it from the project folder", "--project"])
 require("Composition", read("references/composition.md"), [
     "no two neighbouring sections share a pattern", "tokens.css", "test_composition", "checks rules 1 and 5",
 ])

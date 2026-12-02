@@ -1,0 +1,23 @@
+{
+  "brief": "studio-portfolio",
+  "condition": "with-skill",
+  "run": 2,
+  "judge": "llm:claude-opus-5-5 (claude -p, blind, read-only)",
+  "judge_passes": 2,
+  "scores": {
+    "design": 3.0,
+    "usability": 3.25,
+    "creativity": 3.0,
+    "content": 3.0
+  },
+  "spread": {
+    "design": 0.0,
+    "usability": 0.5,
+    "creativity": 0.0,
+    "content": 0.0
+  },
+  "integrity": {
+    "invented_claims": 0
+  },
+  "blockers": []
+}

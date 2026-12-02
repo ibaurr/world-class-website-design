@@ -1,0 +1,23 @@
+{
+  "brief": "docs-product",
+  "condition": "baseline",
+  "run": 2,
+  "judge": "llm:claude-opus-5-5 (claude -p, blind, read-only)",
+  "judge_passes": 2,
+  "scores": {
+    "design": 2.0,
+    "usability": 2.75,
+    "creativity": 1.5,
+    "content": 3.0
+  },
+  "spread": {
+    "design": 0.0,
+    "usability": 0.5,
+    "creativity": 0.0,
+    "content": 0.0
+  },
+  "integrity": {
+    "invented_claims": 0
+  },
+  "blockers": []
+}

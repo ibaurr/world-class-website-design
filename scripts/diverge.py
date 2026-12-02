@@ -25,10 +25,15 @@ seed too. Override the assignment, whole or one axis of it, only with a written 
 it fails: the content, the audience, the scripts, or accessibility. "I prefer" is not a reason. A direction is good
 only if it fits the brand, the audience, and the content, and still meets the accessibility floor.
 
+The seed is not the builder's to choose either. Each draw is appended to a log (deals.jsonl in the current folder, or
+--log), and --seed is refused unless it repeats a seed already in that log: in Plan C two builders passed seeds of
+their own, and nothing showed whether they had tried others first. The brief and the final report quote the log.
+
 Usage:
     python3 scripts/diverge.py --sections list,narrative,facts,cta,footer
-    python3 scripts/diverge.py --tone calm,literary --seed 7 --n 3
+    python3 scripts/diverge.py --tone calm,literary --n 3
     python3 scripts/diverge.py --scripts latin,arabic --has two-sides --json
+    python3 scripts/diverge.py --seed 1234567          # repeat a draw that is already in deals.jsonl
 """
 from __future__ import annotations
 
@@ -38,6 +43,7 @@ import math
 import random
 import secrets
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent / "data"
@@ -74,6 +80,7 @@ TONE_PALETTE = {
     "classical": {"ground": ["warm paper", "cool paper"], "chroma": ["muted"]},
 }
 DEFAULT_SECTIONS = "list,narrative,features,cta,footer"
+DEFAULT_LOG = Path("deals.jsonl")
 
 
 class DealError(Exception):
@@ -333,6 +340,32 @@ def deal(seed: int, n: int = 3, tones: list[str] | None = None, scripts: list[st
 
 
 # --------------------------------------------------------------------------
+# The draw log.
+# --------------------------------------------------------------------------
+def read_log(path: Path) -> list[dict]:
+    """Every draw recorded in the log, oldest first. A missing log has none."""
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def log_entry(result: dict, draw: int, seed_given: bool) -> dict:
+    """One line of the log: enough to repeat the draw and to see what it dealt."""
+    return {"draw": draw, "time": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "seed": result["seed"],
+            "repeat": seed_given, "n": len(result["directions"]), "tones": result["tones"], "scripts": result["scripts"],
+            "sections": result["sections"], "has": result["has"], "allow_common": result["allow_common"],
+            "assigned": chr(65 + result["assigned"]),
+            "directions": [f"{d['pair']['display']['family']} / {d['pair']['text']['family']}, {d['palette']['mode']} "
+                           f"{d['palette']['hue_family']}, {d['layout']['hero']['id']}" for d in result["directions"]]}
+
+
+def append_log(path: Path, entry: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+
+
+# --------------------------------------------------------------------------
 # Output.
 # --------------------------------------------------------------------------
 def anchor(pattern: dict) -> str:
@@ -354,6 +387,9 @@ def render_markdown(result: dict) -> str:
             f"Assets the project has: {', '.join(result['has']) or 'none of the optional ones (images, notes, a second language, a hero object)'}.", ""]
     for note in result["notes"]:
         out += [f"> Note: {note}", ""]
+    if result.get("log"):
+        out += [f"Draw {result['draw']}, recorded in `{result['log']}`. Quote every draw in that file in the brief and the "
+                "final report, re-deals included.", ""]
     size = result["catalogue_size"]
     for i, d in enumerate(result["directions"]):
         name, pair, pal, lay = chr(65 + i), d["pair"], d["palette"], d["layout"]
@@ -388,7 +424,8 @@ def render_markdown(result: dict) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--seed", type=int, help="random seed (default: random, and printed so the draw can be repeated)")
+    ap.add_argument("--seed", type=int, help="repeat a draw whose seed is already in the log (default: a random seed, "
+                    "printed and logged). Not for a first deal: the seed is not yours to choose")
     ap.add_argument("--n", type=int, default=3, help="number of directions (2 to 5, default 3)")
     ap.add_argument("--tone", default="", help="comma-separated feel words, such as calm,literary (see the pool's feel tags)")
     ap.add_argument("--scripts", default="latin", help="comma-separated scripts the type must cover, such as latin,arabic")
@@ -396,15 +433,28 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--has", default="", help="optional assets the project really has: object, images, notes, two-sides")
     ap.add_argument("--allow-common", action="store_true", help="include common-tier fonts and the default accent hue bands")
     ap.add_argument("--json", action="store_true", help="print JSON instead of Markdown")
+    ap.add_argument("--log", type=Path, default=DEFAULT_LOG, help="where every draw is appended (default: ./%(default)s)")
+    ap.add_argument("--no-log", action="store_true", help="do not log, and allow any --seed (for documentation and tests, "
+                    "not for a project)")
     args = ap.parse_args(argv)
     if not 2 <= args.n <= 5:
         ap.error("--n must be between 2 and 5")
     split = lambda s: [x.strip() for x in s.split(",") if x.strip()]  # noqa: E731
+    try:
+        logged = [] if args.no_log else read_log(args.log)
+    except (OSError, json.JSONDecodeError) as exc:
+        sys.exit(f"error: cannot read the draw log {args.log}: {exc}")
+    if args.seed is not None and not args.no_log and args.seed not in {e.get("seed") for e in logged}:
+        sys.exit(f"error: --seed repeats a draw already in {args.log}, and {args.seed} is not there. Leave --seed out on a "
+                 "first deal: a seed you choose is a choice by taste, and the point of the deal is that it is not.")
     seed = args.seed if args.seed is not None else secrets.randbelow(2 ** 31)
     try:
         result = deal(seed, args.n, split(args.tone), split(args.scripts), split(args.sections), set(split(args.has)), args.allow_common)
     except DealError as exc:
         sys.exit(f"error: {exc}")
+    if not args.no_log:
+        result["draw"], result["log"] = len(logged) + 1, args.log.as_posix()
+        append_log(args.log, log_entry(result, result["draw"], args.seed is not None))
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     print(json.dumps(result, indent=2) if args.json else render_markdown(result))

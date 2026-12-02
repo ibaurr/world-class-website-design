@@ -9,6 +9,7 @@ import copy
 import io
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -331,11 +332,12 @@ class Output(unittest.TestCase):
     def test_cli_markdown_and_json(self):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            self.assertEqual(dv.main(["--seed", "3", "--tone", "loud"]), 0)
+            self.assertEqual(dv.main(["--seed", "3", "--tone", "loud", "--no-log"]), 0)
         self.assertIn("Direction A", out.getvalue())
+        self.assertNotIn("recorded in", out.getvalue())
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            self.assertEqual(dv.main(["--seed", "3", "--json"]), 0)
+            self.assertEqual(dv.main(["--seed", "3", "--json", "--no-log"]), 0)
         data = json.loads(out.getvalue())
         self.assertEqual(data["seed"], 3)
         self.assertEqual(len(data["directions"]), 3)
@@ -343,9 +345,68 @@ class Output(unittest.TestCase):
 
     def test_cli_rejects_a_bad_count_and_bad_sections(self):
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
-            dv.main(["--n", "9"])
+            dv.main(["--n", "9", "--no-log"])
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
-            dv.main(["--sections", "list,carousel"])
+            dv.main(["--sections", "list,carousel", "--no-log"])
+
+
+class DrawLog(unittest.TestCase):
+    """Plan C: two builders passed seeds of their own. The seed is not the builder's to choose, and every draw is kept."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.log = Path(self.dir.name) / "deals.jsonl"
+
+    def tearDown(self):
+        self.dir.cleanup()
+
+    def run_cli(self, *args: str) -> str:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(dv.main([*args, "--log", str(self.log)]), 0)
+        return out.getvalue()
+
+    def test_every_draw_is_appended_with_what_it_dealt(self):
+        first = self.run_cli("--tone", "calm")
+        second = self.run_cli("--json")
+        entries = dv.read_log(self.log)
+        self.assertEqual([e["draw"] for e in entries], [1, 2])
+        self.assertEqual(entries[0]["tones"], ["calm"])
+        self.assertFalse(any(e["repeat"] for e in entries))
+        self.assertIn(f"seed {entries[0]['seed']}", first)
+        self.assertIn("Draw 1, recorded in", first)
+        self.assertIn(f"## Direction {entries[0]['assigned']} (assigned)", first)
+        data = json.loads(second)
+        self.assertEqual((data["seed"], data["draw"]), (entries[1]["seed"], 2))
+        self.assertEqual(entries[1]["directions"][0].split(" / ")[0], data["directions"][0]["pair"]["display"]["family"])
+
+    def test_a_seed_of_the_builders_own_is_refused(self):
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as cm:
+            self.run_cli("--seed", "5502")
+        self.assertIn("Leave --seed out", str(cm.exception.code))
+        self.assertFalse(self.log.exists())  # a refused draw is not logged
+
+    def test_a_logged_seed_repeats_its_draw_and_the_repeat_is_logged(self):
+        self.run_cli("--tone", "warm")
+        seed = dv.read_log(self.log)[0]["seed"]
+        again = json.loads(self.run_cli("--seed", str(seed), "--tone", "warm", "--json"))
+        entries = dv.read_log(self.log)
+        self.assertEqual(len(entries), 2)
+        self.assertTrue(entries[1]["repeat"])
+        self.assertEqual(entries[0]["directions"], entries[1]["directions"])
+        self.assertEqual(chr(65 + again["assigned"]), entries[0]["assigned"])
+
+    def test_a_failed_deal_is_not_logged(self):
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            self.run_cli("--sections", "list,carousel")
+        self.assertFalse(self.log.exists())
+
+    def test_no_log_writes_nothing(self):
+        with mock.patch.object(dv, "append_log") as append:
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                dv.main(["--no-log"])
+        append.assert_not_called()
 
 
 if __name__ == "__main__":

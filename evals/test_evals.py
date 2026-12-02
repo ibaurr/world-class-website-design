@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Offline tests for evals/check_report.py and evals/aggregate.py (no browser needed)."""
+import contextlib
+import io
 import json
 import sys
 import tempfile
@@ -69,6 +71,86 @@ class ReportTests(unittest.TestCase):
         local = GOOD_REPORT.replace("https://example.com", "local brief") + "No external reference verified."
         self.assertNotIn("reference-measured", statuses(local))
 
+    def test_without_a_project_the_evidence_is_not_checked(self):
+        s = statuses(GOOD_REPORT + "Seed 41. I measured both references with `scripts/analyze_site.py`.")
+        self.assertNotIn("deals-logged", s)
+        self.assertNotIn("teardowns-kept", s)
+
+
+class EvidenceTests(unittest.TestCase):
+    """Plan C: builders claimed seeds and measurements whose output was not kept. With --project they are compared."""
+
+    MEASURED = GOOD_REPORT + "\nDirections considered: seed 1800259597, Direction B assigned.\nI measured both references with `scripts/analyze_site.py`.\n"
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.project = Path(self.dir.name)
+
+    def tearDown(self):
+        self.dir.cleanup()
+
+    def evidence(self, text):
+        return {r["id"]: r for r in cr.check_report(text, self.project) if r["id"] in ("deals-logged", "teardowns-kept")}
+
+    def log(self, *seeds):
+        (self.project / "deals.jsonl").write_text("".join(json.dumps({"draw": i, "seed": s}) + "\n" for i, s in enumerate(seeds, 1)),
+                                                  encoding="utf-8")
+
+    def teardown(self, name, where="teardown"):
+        folder = self.project / where / name
+        folder.mkdir(parents=True)
+        (folder / "teardown.md").write_text("# Site teardown", encoding="utf-8")
+
+    def test_kept_evidence_passes(self):
+        self.log(1800259597)
+        self.teardown("example")
+        found = self.evidence(self.MEASURED)
+        self.assertEqual({k: v["status"] for k, v in found.items()}, {"deals-logged": "pass", "teardowns-kept": "pass"})
+
+    def test_a_measurement_without_its_output_warns(self):
+        self.log(1800259597)
+        self.assertEqual(self.evidence(self.MEASURED)["teardowns-kept"]["status"], "warn")
+
+    def test_teardowns_in_tool_folders_do_not_count(self):
+        self.log(1800259597)
+        self.teardown("x", where=".claude/skills/some-skill/teardown")
+        self.teardown("y", where="node_modules/pkg")
+        self.assertEqual(self.evidence(self.MEASURED)["teardowns-kept"]["status"], "warn")
+
+    def test_no_measurement_claim_means_no_teardown_check(self):
+        self.assertNotIn("teardowns-kept", self.evidence(GOOD_REPORT))
+
+    def test_a_seed_without_a_log_warns(self):
+        self.assertIn("no deals.jsonl", self.evidence(self.MEASURED)["deals-logged"]["detail"])
+
+    def test_a_seed_the_log_does_not_hold_warns(self):
+        self.log(5502)
+        detail = self.evidence(self.MEASURED)["deals-logged"]["detail"]
+        self.assertIn("[1800259597] in the report are not in the draw log", detail)
+        self.assertIn("logged seed(s) [5502] are not in the report", detail)
+
+    def test_a_re_deal_must_be_reported_too(self):
+        self.log(145712117, 246311532)  # studio-portfolio/with-skill-1 in Plan C dealt twice
+        text = GOOD_REPORT + "Re-dealt: seed 145712117 gave a futuristic face; seed 246311532 is the one built."
+        self.assertEqual(self.evidence(text)["deals-logged"]["status"], "pass")
+        self.assertEqual(self.evidence(GOOD_REPORT + "Seed 246311532.")["deals-logged"]["status"], "warn")
+
+    def test_nothing_dealt_nothing_to_check(self):
+        self.assertEqual(self.evidence(GOOD_REPORT)["deals-logged"]["status"], "pass")
+
+    def test_the_cli_takes_a_project(self):
+        self.log(1800259597)
+        self.teardown("example")
+        report = self.project / "report.md"
+        report.write_text(self.MEASURED, encoding="utf-8")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(cr.main([str(report), "--project", str(self.project), "--json"]), 0)
+        ids = {c["id"]: c["status"] for c in json.loads(out.getvalue())["checks"]}
+        self.assertEqual((ids["deals-logged"], ids["teardowns-kept"]), ("pass", "pass"))
+
+
+class ReportFormatTests(unittest.TestCase):
     def test_missing_table_is_a_failure(self):
         self.assertEqual(statuses("Ambition level: restrained. Big idea: calm. I tested at 320px.")["reference-table"], "fail")
 
