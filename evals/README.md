@@ -12,8 +12,8 @@ A first measured batch has also been run: [Plan A](pilots/plan-a/README.md), 18 
 | --- | --- |
 | [`briefs/`](briefs/) | Five fixed briefs with the facts the site may use and what it must not invent: SaaS landing, studio portfolio, local business, developer docs, and a bilingual Arabic and English nonprofit. |
 | [`rubric.md`](rubric.md) | Scoring rubric. Weights follow the Awwwards evaluation page (Design 40, Usability 30, Creativity 20, Content 10); the sub-criteria are this repository's own interpretation. |
-| [`check_site.py`](check_site.py) | Measures a generated site: overflow and words split mid-word at 320, 768 and 1440, semantics, computed contrast, keyboard focus, content without JavaScript, reduced motion, link validity, weight. Saves screenshots. |
-| [`check_report.py`](check_report.py) | Checks the agent's final report for the skill's required parts and for overclaiming. |
+| [`check_site.py`](check_site.py) | Measures a generated site: overflow and words split mid-word at 320, 768 and 1440, semantics, computed contrast, keyboard focus, content without JavaScript, reduced motion, link validity, weight, and page structure (neighbouring sections with one layout, more than one sticky split). Saves screenshots. |
+| [`check_report.py`](check_report.py) | Checks the agent's final report for the skill's required parts and for overclaiming, and warns when the reference table cites gallery pages instead of sites or no reference was measured with `analyze_site.py`. |
 | [`judge-prompt.md`](judge-prompt.md) | Instructions for a model or human judge. |
 | [`blind_copy.py`](blind_copy.py) | Builds the blinded copies a judge sees: anonymous shuffled folders, comments stripped from the source, `target` removed from `site-check.json`, the brief's Prompt section removed, a leak scan, and the answer key kept outside the judged folder. |
 | [`aggregate.py`](aggregate.py) | Combines scored runs into a baseline-versus-skill table. |

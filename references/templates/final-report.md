@@ -14,7 +14,7 @@ Big idea: This site feels like [___] because [___].
 
 Signature moment: [trigger, change, timing, reduced-motion and mobile alternatives]. (Required for expressive and experimental; write "none, restrained project" otherwise.)
 
-Directions considered: [three, one line each]. Obvious default: [what you would have reached for], rejected or kept because [one sentence]. (Required for expressive and experimental.)
+Directions considered: [three, one line each, and the seed]. Assigned: [letter], overridden: [no, or the axis and the brief requirement it failed]. Obvious default: [what you would have reached for], rejected or kept because [one sentence]. (Required for expressive and experimental.)
 
 Key decisions: [typography, color, layout, imagery, and the reason for each.]
 

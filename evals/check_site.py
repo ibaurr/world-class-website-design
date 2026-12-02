@@ -3,7 +3,8 @@
 
 Gives a scorer evidence that screenshots cannot: sideways overflow and words
 broken mid-word at three widths, semantics, computed text contrast, keyboard focus visibility, content
-without JavaScript, behavior under reduced motion, link validity, and weight.
+without JavaScript, behavior under reduced motion, link validity, weight, and page structure (neighbouring
+sections with the same layout, and more than one sticky split).
 
 It is not an accessibility audit. Passing it does not mean a site is accessible,
 and several checks are heuristics (marked in each detail). Use it as evidence
@@ -318,11 +319,216 @@ WORD_BREAK_JS = r"""
 """
 
 
+# The page's top-level sections, measured at the current viewport: how many columns, whether a group repeats and how
+# many of it share a row, whether a narrow element stays sticky, and how big the type is. classify_section turns each
+# one into a layout token. evals/convergence.py uses the same measurement to compare builds.
+SECTIONS_JS = r"""
+() => {
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'LINK', 'META', 'HEAD']);
+  const rgbOf = (c) => {
+    const m = c.match(/rgba?\(([^)]+)\)/);
+    if (!m) return null;
+    const p = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number);
+    if (p.length >= 4 && p[3] < 0.05) return null;
+    return [Math.round(p[0]), Math.round(p[1]), Math.round(p[2])];
+  };
+  const canvas = rgbOf(getComputedStyle(document.body).backgroundColor) || rgbOf(getComputedStyle(document.documentElement).backgroundColor) || [255, 255, 255];
+
+  // ---- sections ----
+  const block = (el) => { const cs = getComputedStyle(el); const r = el.getBoundingClientRect();
+    return !SKIP.has(el.tagName) && cs.display !== 'none' && cs.visibility !== 'hidden' && cs.position !== 'fixed' && r.width > 0 && r.height >= 40; };
+  const kids = (el) => Array.from(el.children).filter(block);
+  let root = document.querySelector('main') || document.body;
+  for (let i = 0; i < 3; i++) {
+    const k = kids(root);
+    if (k.length === 1 && k[0].getBoundingClientRect().height >= 0.8 * root.getBoundingClientRect().height && k[0].tagName === 'DIV') root = k[0]; else break;  // only a plain div is a wrapper
+  }
+  let secs = kids(root).filter((e) => !/^(NAV)$/.test(e.tagName) && !(e.tagName === 'HEADER' && !(e.querySelector('h1') && e.getBoundingClientRect().height >= 0.4 * vh)));
+  const header = document.body.querySelector(':scope > header');
+  if (header && header.querySelector('h1') && block(header) && header.getBoundingClientRect().height >= 0.4 * vh && !secs.includes(header)) secs.unshift(header);
+  const footer = document.body.querySelector(':scope > footer') || root.querySelector(':scope > footer');
+  if (footer && block(footer) && !secs.includes(footer)) secs.push(footer);
+  secs = secs.slice(0, 14);
+
+  const lum = (rgb) => (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255;
+  const groundLum = lum(canvas);
+  const sections = secs.map((sec) => {
+    const rect = sec.getBoundingClientRect();
+    const all = Array.from(sec.querySelectorAll('*')).slice(0, 600);
+    const inText = (e) => e.parentElement && e.parentElement.closest('h1,h2,h3,h4,h5,h6,p,button,label');
+    // Content items: block-level boxes with their own text or media. Words and letters wrapped in spans by split-text
+    // effects belong to their heading or paragraph, so they are not items.
+    const items = all.filter((e) => {
+      if (SKIP.has(e.tagName)) return false;
+      const cs = getComputedStyle(e); const r = e.getBoundingClientRect();
+      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.display === 'inline' || r.width < 24 || r.height < 12) return false;
+      if (r.width >= rect.width * 0.85 || inText(e)) return false;
+      const own = Array.from(e.childNodes).some((n) => n.nodeType === 3 && n.textContent.trim().length > 1);
+      return own || /^(IMG|SVG|CANVAS|VIDEO|PICTURE)$/i.test(e.tagName);
+    });
+    const boxes = items.map((e) => e.getBoundingClientRect());
+    const leaf = boxes.filter((b, i) => !items.some((o, j) => j !== i && items[i].contains(o)));
+    // Columns: the most items that sit side by side, counted only where together they span at least half the section.
+    // That is what separates a real split from two small labels in the corners of a hero.
+    let cols = 1;
+    for (const b of leaf) {
+      const y = (b.top + b.bottom) / 2;
+      const row = leaf.filter((o) => o.top <= y && o.bottom >= y);
+      const span = row.reduce((t, o) => t + o.width, 0);
+      if (row.length > cols && span >= 0.5 * rect.width) cols = row.length;
+    }
+    // The repeated group that covers the most of the section (not the largest count, which latches onto decoration such
+    // as the twelve ticks of a timeline drawn inside an illustration). Siblings of one tag, so variants with different
+    // class names still count. perRow is the most of them that share a row, by vertical overlap.
+    let repeat = 0, perRow = 0, rowPx = 0, bestArea = 0;
+    for (const parent of [sec, ...all]) {
+      if (parent.closest('h1,h2,h3,h4,h5,h6,p,button,label')) continue;
+      const groups = {};
+      for (const c of parent.children) {
+        if (SKIP.has(c.tagName)) continue;
+        const cs = getComputedStyle(c); const r = c.getBoundingClientRect();
+        if (cs.display === 'none' || cs.display === 'inline' || r.width * r.height < 0.008 * vw * vh) continue;
+        // Repeated structure has structure of its own (a card, a list row, a figure). Bare paragraphs and links do not.
+        if (c.querySelectorAll('*').length < 2 && !/^(IMG|SVG|CANVAS|VIDEO|PICTURE)$/i.test(c.tagName)) continue;
+        (groups[c.tagName] = groups[c.tagName] || []).push(r);
+      }
+      for (const g of Object.values(groups)) {
+        if (g.length < 3) continue;
+        const area = g.reduce((t, r) => t + r.width * r.height, 0);
+        if (area >= 0.08 * rect.width * rect.height && area > bestArea) {
+          bestArea = area; repeat = g.length; rowPx = Math.round(g.reduce((t, r) => t + r.height, 0) / g.length);
+          const overlap = (r, o) => Math.min(r.bottom, o.bottom) - Math.max(r.top, o.top) >= 0.4 * Math.min(r.height, o.height);
+          perRow = Math.max(...g.map((r) => g.filter((o) => overlap(r, o)).length));
+        }
+      }
+    }
+    // A sticky element narrower than the section is a sidebar that stays while the rest scrolls.
+    let stickySide = false;
+    for (const e of [sec, ...all.slice(0, 200)]) {
+      if (getComputedStyle(e).position === 'sticky' && e.getBoundingClientRect().width < 0.7 * rect.width) { stickySide = true; break; }
+    }
+    const bg = rgbOf(getComputedStyle(sec).backgroundColor);
+    const band = !!bg && rect.width >= 0.95 * vw && Math.abs(lum(bg) - groundLum) > 0.2;
+    let maxFont = 0, chars = 0;
+    for (const e of [sec, ...all]) {
+      let c = 0;
+      for (const n of e.childNodes) if (n.nodeType === 3) c += n.textContent.trim().length;
+      if (c > 0) { chars += c; maxFont = Math.max(maxFont, parseFloat(getComputedStyle(e).fontSize)); }
+    }
+    return { tag: sec.tagName.toLowerCase(), top: Math.round(rect.top + window.scrollY), px: Math.round(rect.height), height: +(rect.height / vh).toFixed(2),
+             cols: Math.min(cols, 6), repeat, perRow, rowPx, stickySide, band, maxFont, chars, vw, vh, hasH1: !!sec.querySelector('h1'),
+             heading: ((sec.querySelector('h1,h2,h3') || {}).textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40) };
+  });
+  return sections;
+}
+"""
+
+
 # --------------------------------------------------------------------------
 # Result helpers.
 # --------------------------------------------------------------------------
 def check(id_: str, status: str, detail: str, **extra) -> dict:
     return {"id": id_, "status": status, "detail": detail, **extra}
+
+
+COMPACT_ROW = 0.3  # rows shorter than this fraction of the viewport height make an index, not feature rows
+
+
+def classify_section(s: dict, index: int, last: int) -> str:
+    """One token per section, from how it is laid out: a role, a colon, and a layout."""
+    if s["tag"] == "footer" or (index == last and s["tag"] == "footer"):
+        role = "footer"
+    elif index == 0 and (s["hasH1"] or s["tag"] == "header"):
+        role = "hero"
+    else:
+        role = "section"
+    cols, repeat = s["cols"], s["repeat"]
+    big_type = s["maxFont"] >= 0.05 * s["vw"]
+    if s["stickySide"]:
+        layout = "split-sticky"
+    elif repeat >= 3 and s["perRow"] == 1:
+        # One member per row. Short rows are an index or list; tall rows are feature rows, and with two columns inside
+        # each one they are the alternating image-and-text rows.
+        layout = "index" if s["rowPx"] < COMPACT_ROW * s.get("vh", 900) else ("rows-split" if cols >= 2 else "rows")
+    elif repeat >= 3 and s["perRow"] >= 2:
+        layout = f"grid{min(s['perRow'], 4)}"
+    elif cols == 2:
+        layout = "split"
+    elif cols >= 3:
+        layout = "multi"
+    elif s["band"] and s["chars"] < 220:
+        layout = "band"
+    elif big_type and s["chars"] < 220:
+        layout = "statement"
+    else:
+        layout = "stack"
+    return f"{role}:{layout}"
+
+
+LAYOUT_NAMES = {
+    "split-sticky": "a split with a sticky side column", "index": "a list of short rows", "rows": "tall rows",
+    "rows-split": "alternating image-and-text rows", "grid2": "a grid of two", "grid3": "a grid of three",
+    "grid4": "a grid of four or more", "split": "two columns", "multi": "three or more columns",
+    "band": "a full-width band", "statement": "a large statement", "stack": "a single column",
+}
+
+
+BARE_TAGS = {"h1", "h2", "h3", "h4", "h5", "h6", "p", "img", "picture", "svg", "figure", "ul", "ol", "dl", "blockquote",
+             "a", "span", "button", "form", "table", "video", "canvas", "pre", "iframe"}
+
+
+def evaluate_structure(sections: list[dict]) -> list[dict]:
+    """Check the page against the skill's composition rules, from the measured layout of each top-level section.
+
+    Two rules, both warnings and heuristics: no two neighbouring sections share a layout, and the sticky split appears
+    at most once. The measurement sees layout, not intent, so two different patterns that look alike (an index list and
+    a spec table are both a list of short rows) count as the same layout. That is deliberate: they also read alike.
+    """
+    if not sections:
+        return [check("structure-neighbours", "warn", "No top-level sections were found, so the page structure could not be measured.")]
+    last = len(sections) - 1
+    tokens = [classify_section(s, i, last) for i, s in enumerate(sections)]
+    layouts = [t.split(":")[1] for t in tokens]
+    # A page whose <main> holds bare headings, paragraphs and images has no section containers to compare.
+    body = [i for i, t in enumerate(tokens) if not t.startswith("footer:") and sections[i]["tag"] not in BARE_TAGS]
+
+    def name(i: int) -> str:
+        heading = sections[i].get("heading")
+        return f"{i + 1} (\"{heading}\")" if heading else f"{i + 1} (<{sections[i]['tag']}>)"
+
+    runs, i = [], 0
+    while i < len(body):
+        j = i
+        while j + 1 < len(body) and layouts[body[j + 1]] == layouts[body[i]]:
+            j += 1
+        if j > i:
+            runs.append(body[i:j + 1])
+        i = j + 1
+    sequence = {"sequence": tokens}
+    if runs:
+        found = "; ".join(f"sections {', '.join(name(k) for k in run)} are {'both' if len(run) == 2 else 'all'} {LAYOUT_NAMES.get(layouts[run[0]], layouts[run[0]])}"
+                          for run in runs)
+        neighbours = check("structure-neighbours", "warn",
+                           f"Neighbouring sections share a layout at 1440px (heuristic; it measures layout, not pattern): {found}. "
+                           "Give each a different composition, or merge them if they are one section.", **sequence)
+    elif len(body) < 2:
+        neighbours = check("structure-neighbours", "pass",
+                           f"Fewer than two section containers were found ({len(body)}), so there are no neighbours to compare.",
+                           **sequence)
+    else:
+        neighbours = check("structure-neighbours", "pass",
+                           f"No two neighbouring sections share a layout at 1440px ({len(body)} sections measured; heuristic).", **sequence)
+    sticky = [i for i in body if layouts[i] == "split-sticky"]
+    if len(sticky) > 1:
+        stickies = check("structure-sticky", "warn",
+                         f"{len(sticky)} sections use a split with a sticky side column (sections {', '.join(name(k) for k in sticky)}). "
+                         "Use it at most once on a page; see references/composition.md for alternatives.")
+    else:
+        stickies = check("structure-sticky", "pass",
+                         "At most one section uses a split with a sticky side column." if sticky
+                         else "No section uses a split with a sticky side column.")
+    return [neighbours, stickies]
 
 
 def evaluate_word_breaks(width: int, found: dict) -> dict:
@@ -631,6 +837,13 @@ def run_checks(url: str, out: Path, browser) -> dict:
         except Exception as exc:  # one broken check must not hide the others
             checks.append(check(f"word-break-{width}", "warn",
                                 f"Could not run this check: {type(exc).__name__}: {str(exc)[:160]}"))
+        if width == 1440:
+            def structure():
+                result = evaluate_structure(p.evaluate(SECTIONS_JS))
+                metrics["sections"] = result[0].get("sequence", [])
+                return result
+
+            step("structure-neighbours", structure)
         name = f"screens/{width}.png"
         p.screenshot(path=str(out / name), full_page=True)
         screenshots.append(name)

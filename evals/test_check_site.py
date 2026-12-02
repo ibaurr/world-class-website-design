@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Browser tests for evals/check_site.py, using a clean and a deliberately broken fixture site.
+"""Browser tests for evals/check_site.py, using a clean and a deliberately broken fixture site, and smaller fixtures for single checks.
 
 The checker is only useful if it separates good from bad, so these tests assert the
 exact outcome for every defect planted in evals/fixtures/bad-site and that
@@ -32,7 +32,7 @@ def setUpModule():
         raise unittest.SkipTest("Playwright is not installed")
     _pw = sync_playwright().start()
     _browser = _pw.chromium.launch()
-    for name in ("good-site", "bad-site", "overlay-site", "scroll-site", "wordbreak-site"):
+    for name in ("good-site", "bad-site", "overlay-site", "scroll-site", "wordbreak-site", "structure-site"):
         server, base = check_site.serve(FIXTURES / name)
         try:
             with tempfile.TemporaryDirectory() as out:
@@ -64,7 +64,8 @@ class GoodSite(unittest.TestCase):
         for id_ in ("overflow-320", "overflow-768", "overflow-1440", "word-break-320", "word-break-768",
                     "word-break-1440", "contrast", "focus-visible",
                     "no-js-content", "reduced-motion-animations", "links-valid", "img-alt",
-                    "form-labels", "control-names", "page-errors", "console-errors"):
+                    "form-labels", "control-names", "page-errors", "console-errors", "structure-neighbours",
+                    "structure-sticky"):
             self.assertEqual(s[id_], "pass", f"{id_}: {s[id_]}")
 
     def test_it_saves_screenshots_at_every_width(self):
@@ -106,6 +107,30 @@ class BadSite(unittest.TestCase):
         detail = next(c for c in _results["bad-site"]["checks"] if c["id"] == "links-valid")["detail"]
         self.assertIn("#nowhere", detail)
         self.assertIn("/does-not-exist.html", detail)
+
+
+class StructureSite(unittest.TestCase):
+    """Two neighbouring lists of short rows and two sticky splits, and no other defect."""
+
+    def _check(self, id_):
+        return next(c for c in _results["structure-site"]["checks"] if c["id"] == id_)
+
+    def test_only_the_structure_rules_are_reported(self):
+        flagged = sorted(c["id"] for c in _results["structure-site"]["checks"] if c["status"] != "pass")
+        self.assertEqual(flagged, ["structure-neighbours", "structure-sticky"])
+
+    def test_the_measured_sequence_is_recorded(self):
+        self.assertEqual(_results["structure-site"]["metrics"]["sections"],
+                         ["hero:statement", "section:split-sticky", "section:index", "section:index", "section:grid3",
+                          "section:split-sticky"])
+
+    def test_the_neighbours_are_named_by_their_headings(self):
+        self.assertIn('3 ("Opening hours"), 4 ("Price list") are both a list of short rows', self._check("structure-neighbours")["detail"])
+
+    def test_both_sticky_splits_are_named(self):
+        detail = self._check("structure-sticky")["detail"]
+        self.assertIn('"First sticky split"', detail)
+        self.assertIn('"Second sticky split"', detail)
 
 
 class OverlaySite(unittest.TestCase):

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structure fixture</title>
+<style>
+  /* Breaks the two composition rules check_site.py measures, and nothing else:
+     two neighbouring sections laid out as the same list of short rows, and two sticky splits on one page. */
+  body { margin: 0; background: #fff; color: #111; font: 1.125rem/1.6 Georgia, serif; }
+  main { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
+  header { min-height: 60vh; display: grid; align-content: center; }
+  h1 { font-size: 5rem; line-height: 1; margin: 0; }
+  section { padding: 4rem 0; }
+  .split { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; align-items: start; }
+  .split h2 { position: sticky; top: 1rem; margin: 0; }
+  .split p { margin: 0 0 40vh; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; justify-content: space-between; padding: 1rem 0; border-top: 1px solid #111; }
+  li span { display: block; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .grid article { border: 1px solid #111; padding: 1.5rem; min-height: 14rem; }
+  .grid article h3 { margin: 0 0 0.5rem; }
+  .grid article p { margin: 0; }
+  @media (max-width: 48rem) { h1 { font-size: 2.5rem; } .split, .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <header id="top"><h1>Structure fixture</h1></header>
+  <section class="split">
+    <h2>First sticky split</h2>
+    <div><p>A long column of text scrolls past the heading, which stays in place.</p><p>Another paragraph keeps the column tall.</p></div>
+  </section>
+  <section>
+    <h2>Opening hours</h2>
+    <ul>
+      <li><span>Monday</span><span>9 to 5</span></li>
+      <li><span>Tuesday</span><span>9 to 5</span></li>
+      <li><span>Wednesday</span><span>9 to 5</span></li>
+      <li><span>Thursday</span><span>9 to 7</span></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Price list</h2>
+    <ul>
+      <li><span>Small</span><span>4</span></li>
+      <li><span>Medium</span><span>6</span></li>
+      <li><span>Large</span><span>8</span></li>
+      <li><span>Family</span><span>12</span></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Three things</h2>
+    <div class="grid">
+      <article><h3>One</h3><p>The first of three cards.</p></article>
+      <article><h3>Two</h3><p>The second of three cards.</p></article>
+      <article><h3>Three</h3><p>The third of three cards.</p></article>
+    </div>
+  </section>
+  <section class="split">
+    <h2>Second sticky split</h2>
+    <div><p>The same layout again, further down the page.</p><p>Another paragraph keeps the column tall.</p></div>
+  </section>
+</main>
+<footer><p>Footer text for the fixture. <a href="#top">Back to top</a></p></footer>
+</body>
+</html>

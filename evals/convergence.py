@@ -49,12 +49,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from diverge import DEFAULT_ACCENT_BANDS, default_band  # noqa: E402  (one definition of the default hue bands)
+from check_site import SECTIONS_JS, classify_section  # noqa: E402,F401  (one section classifier, shared with the site checker)
 
 POPULAR = ROOT / "scripts" / "data" / "popular-fonts.json"
 ACCENT_MIN_CHROMA = 0.04     # OKLCH chroma at or above this counts as a colour, not a neutral
 MIN_CELL = 3                 # fewer builds than this per brief and condition is anecdotal
 SECTION_CAP = 14
-COMPACT_ROW = 0.3            # rows shorter than this fraction of the viewport height make an index, not feature rows
 SYSTEM_FAMILIES = {
     "georgia", "arial", "helvetica", "helvetica neue", "times", "times new roman", "courier", "courier new", "verdana",
     "tahoma", "trebuchet ms", "palatino", "garamond", "system-ui", "ui-sans-serif", "ui-serif", "ui-monospace",
@@ -124,96 +124,11 @@ FINGERPRINT_JS = r"""
   const canvas = rgbOf(getComputedStyle(document.body).backgroundColor) || rgbOf(getComputedStyle(document.documentElement).backgroundColor) || [255, 255, 255];
   add(canvas, vw * docH);
 
-  // ---- sections ----
-  const block = (el) => { const cs = getComputedStyle(el); const r = el.getBoundingClientRect();
-    return !SKIP.has(el.tagName) && cs.display !== 'none' && cs.visibility !== 'hidden' && cs.position !== 'fixed' && r.width > 0 && r.height >= 40; };
-  const kids = (el) => Array.from(el.children).filter(block);
-  let root = document.querySelector('main') || document.body;
-  for (let i = 0; i < 3; i++) {
-    const k = kids(root);
-    if (k.length === 1 && k[0].getBoundingClientRect().height >= 0.8 * root.getBoundingClientRect().height && k[0].tagName === 'DIV') root = k[0]; else break;  // only a plain div is a wrapper
-  }
-  let secs = kids(root).filter((e) => !/^(NAV)$/.test(e.tagName) && !(e.tagName === 'HEADER' && !(e.querySelector('h1') && e.getBoundingClientRect().height >= 0.4 * vh)));
-  const header = document.body.querySelector(':scope > header');
-  if (header && header.querySelector('h1') && block(header) && header.getBoundingClientRect().height >= 0.4 * vh && !secs.includes(header)) secs.unshift(header);
-  const footer = document.body.querySelector(':scope > footer') || root.querySelector(':scope > footer');
-  if (footer && block(footer) && !secs.includes(footer)) secs.push(footer);
-  secs = secs.slice(0, 14);
-
-  const lum = (rgb) => (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255;
-  const groundLum = lum(canvas);
-  const sections = secs.map((sec) => {
-    const rect = sec.getBoundingClientRect();
-    const all = Array.from(sec.querySelectorAll('*')).slice(0, 600);
-    const inText = (e) => e.parentElement && e.parentElement.closest('h1,h2,h3,h4,h5,h6,p,button,label');
-    // Content items: block-level boxes with their own text or media. Words and letters wrapped in spans by split-text
-    // effects belong to their heading or paragraph, so they are not items.
-    const items = all.filter((e) => {
-      if (SKIP.has(e.tagName)) return false;
-      const cs = getComputedStyle(e); const r = e.getBoundingClientRect();
-      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.display === 'inline' || r.width < 24 || r.height < 12) return false;
-      if (r.width >= rect.width * 0.85 || inText(e)) return false;
-      const own = Array.from(e.childNodes).some((n) => n.nodeType === 3 && n.textContent.trim().length > 1);
-      return own || /^(IMG|SVG|CANVAS|VIDEO|PICTURE)$/i.test(e.tagName);
-    });
-    const boxes = items.map((e) => e.getBoundingClientRect());
-    const leaf = boxes.filter((b, i) => !items.some((o, j) => j !== i && items[i].contains(o)));
-    // Columns: the most items that sit side by side, counted only where together they span at least half the section.
-    // That is what separates a real split from two small labels in the corners of a hero.
-    let cols = 1;
-    for (const b of leaf) {
-      const y = (b.top + b.bottom) / 2;
-      const row = leaf.filter((o) => o.top <= y && o.bottom >= y);
-      const span = row.reduce((t, o) => t + o.width, 0);
-      if (row.length > cols && span >= 0.5 * rect.width) cols = row.length;
-    }
-    // The repeated group that covers the most of the section (not the largest count, which latches onto decoration such
-    // as the twelve ticks of a timeline drawn inside an illustration). Siblings of one tag, so variants with different
-    // class names still count. perRow is the most of them that share a row, by vertical overlap.
-    let repeat = 0, perRow = 0, rowPx = 0, bestArea = 0;
-    for (const parent of [sec, ...all]) {
-      if (parent.closest('h1,h2,h3,h4,h5,h6,p,button,label')) continue;
-      const groups = {};
-      for (const c of parent.children) {
-        if (SKIP.has(c.tagName)) continue;
-        const cs = getComputedStyle(c); const r = c.getBoundingClientRect();
-        if (cs.display === 'none' || cs.display === 'inline' || r.width * r.height < 0.008 * vw * vh) continue;
-        // Repeated structure has structure of its own (a card, a list row, a figure). Bare paragraphs and links do not.
-        if (c.querySelectorAll('*').length < 2 && !/^(IMG|SVG|CANVAS|VIDEO|PICTURE)$/i.test(c.tagName)) continue;
-        (groups[c.tagName] = groups[c.tagName] || []).push(r);
-      }
-      for (const g of Object.values(groups)) {
-        if (g.length < 3) continue;
-        const area = g.reduce((t, r) => t + r.width * r.height, 0);
-        if (area >= 0.08 * rect.width * rect.height && area > bestArea) {
-          bestArea = area; repeat = g.length; rowPx = Math.round(g.reduce((t, r) => t + r.height, 0) / g.length);
-          const overlap = (r, o) => Math.min(r.bottom, o.bottom) - Math.max(r.top, o.top) >= 0.4 * Math.min(r.height, o.height);
-          perRow = Math.max(...g.map((r) => g.filter((o) => overlap(r, o)).length));
-        }
-      }
-    }
-    // A sticky element narrower than the section is a sidebar that stays while the rest scrolls.
-    let stickySide = false;
-    for (const e of [sec, ...all.slice(0, 200)]) {
-      if (getComputedStyle(e).position === 'sticky' && e.getBoundingClientRect().width < 0.7 * rect.width) { stickySide = true; break; }
-    }
-    const bg = rgbOf(getComputedStyle(sec).backgroundColor);
-    const band = !!bg && rect.width >= 0.95 * vw && Math.abs(lum(bg) - groundLum) > 0.2;
-    let maxFont = 0, chars = 0;
-    for (const e of [sec, ...all]) {
-      let c = 0;
-      for (const n of e.childNodes) if (n.nodeType === 3) c += n.textContent.trim().length;
-      if (c > 0) { chars += c; maxFont = Math.max(maxFont, parseFloat(getComputedStyle(e).fontSize)); }
-    }
-    return { tag: sec.tagName.toLowerCase(), top: Math.round(rect.top + window.scrollY), px: Math.round(rect.height), height: +(rect.height / vh).toFixed(2),
-             cols: Math.min(cols, 6), repeat, perRow, rowPx, stickySide, band, maxFont, chars, vw, vh, hasH1: !!sec.querySelector('h1') };
-  });
-
   const by = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]);
   const body = by(bodyChars);
   return { title: document.title, viewport: [vw, vh], docHeight: docH, display: largest.family, displaySize: largest.size,
            text: body.length ? body[0][0] : null, families: by(families).slice(0, 8), colors: by(colors).slice(0, 40),
-           canvas: hex(canvas), sections };
+           canvas: hex(canvas) };
 }
 """
 
@@ -310,37 +225,6 @@ def font_tier(family: str | None, popular: dict) -> str:
 # --------------------------------------------------------------------------
 # Structure.
 # --------------------------------------------------------------------------
-def classify_section(s: dict, index: int, last: int) -> str:
-    """One token per section, from how it is laid out: a role, a colon, and a layout."""
-    if s["tag"] == "footer" or (index == last and s["tag"] == "footer"):
-        role = "footer"
-    elif index == 0 and (s["hasH1"] or s["tag"] == "header"):
-        role = "hero"
-    else:
-        role = "section"
-    cols, repeat = s["cols"], s["repeat"]
-    big_type = s["maxFont"] >= 0.05 * s["vw"]
-    if s["stickySide"]:
-        layout = "split-sticky"
-    elif repeat >= 3 and s["perRow"] == 1:
-        # One member per row. Short rows are an index or list; tall rows are feature rows, and with two columns inside
-        # each one they are the alternating image-and-text rows.
-        layout = "index" if s["rowPx"] < COMPACT_ROW * s.get("vh", 900) else ("rows-split" if cols >= 2 else "rows")
-    elif repeat >= 3 and s["perRow"] >= 2:
-        layout = f"grid{min(s['perRow'], 4)}"
-    elif cols == 2:
-        layout = "split"
-    elif cols >= 3:
-        layout = "multi"
-    elif s["band"] and s["chars"] < 220:
-        layout = "band"
-    elif big_type and s["chars"] < 220:
-        layout = "statement"
-    else:
-        layout = "stack"
-    return f"{role}:{layout}"
-
-
 def token_cost(a: str, b: str) -> float:
     if a == b:
         return 0.0
@@ -583,6 +467,13 @@ def load_manifest(path: Path) -> list[dict]:
     return out
 
 
+def read_page(page) -> dict:
+    """The raw fingerprint of the page as it is now: type and colour from FINGERPRINT_JS, sections from check_site."""
+    raw = page.evaluate(FINGERPRINT_JS)
+    raw["sections"] = page.evaluate(SECTIONS_JS)
+    return raw
+
+
 def measure(runs: list[dict], viewport: tuple[int, int], screens: Path | None = None) -> list[dict]:
     try:
         from playwright.sync_api import sync_playwright
@@ -603,7 +494,7 @@ def measure(runs: list[dict], viewport: tuple[int, int], screens: Path | None = 
                     pass  # long-polling pages never go idle
                 page.wait_for_timeout(1500)  # intro animations and font swaps settle
                 scroll_through(page)  # content that reveals on scroll must be present, or it is missing from the measurement
-                raw = page.evaluate(FINGERPRINT_JS)
+                raw = read_page(page)
                 if screens:
                     sections = raw["sections"]
                     labels = [{"top": s["top"], "px": s["px"], "label": f"{i + 1}  {classify_section(s, i, len(sections) - 1)}"}

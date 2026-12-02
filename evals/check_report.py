@@ -20,6 +20,22 @@ import sys
 from pathlib import Path
 
 REQUIRED_COLUMNS = ["reference", "observed", "adapted", "why"]
+# Design galleries and portfolio sites: where a reference is found, not the reference itself. A gallery's page about a
+# site shows a thumbnail and a description, not the site's type, colour, or layout.
+GALLERY_HOSTS = ("awwwards.com", "siteinspire.com", "siteofsites.co", "curated.design", "land-book.com", "recent.design",
+                 "minimal.gallery", "landingfolio.com", "saaslandingpage.com", "lapa.ninja", "godly.website",
+                 "onepagelove.com", "httpster.net", "dribbble.com", "behance.net", "pinterest.com")
+NEGATION = re.compile(r"\b(not|never|no|without|instead of|could ?n[o']t|did ?n[o']t|was ?n[o']t)\b|n't\b")
+
+
+def _gallery(cell: str) -> str | None:
+    """The gallery a reference cell points at, with or without a scheme, or None for a site."""
+    for host in re.findall(r"(?:https?://)?((?:[a-z0-9-]+\.)+[a-z]{2,})", cell.casefold()):
+        host = host.removeprefix("www.")
+        for g in GALLERY_HOSTS:
+            if host == g or host.endswith("." + g):
+                return g
+    return None
 OVERCLAIMS = {
     r"\baward[- ]?(winning|worthy)\b": "claims award quality",
     r"\bflawless(ly)?\b": "claims flawless quality",
@@ -89,6 +105,23 @@ def check_report(text: str) -> list[dict]:
         results.append(_check("reference-honesty", "pass" if urls else "warn",
                               f"{urls} URL(s) in the table." if urls
                               else "Table rows have no URLs and the report does not say no reference was verified."))
+
+    # 2b. References are real sites, and at least one was measured in a browser rather than read as text.
+    if found and "no external reference verified" not in lower:
+        rows = [r for r in found[1:] if not _is_separator(r) and r and r[0]]
+        cited = [_gallery(r[0]) for r in rows]
+        galleries = sorted({g for g in cited if g})
+        if rows:
+            results.append(_check("reference-sources", "warn" if galleries else "pass",
+                                  f"{sum(bool(g) for g in cited)} of {len(rows)} reference row(s) cite a gallery "
+                                  f"({', '.join(galleries)}), not a site." if galleries
+                                  else f"All {len(rows)} reference row(s) cite sites, not galleries."))
+        # A sentence that names the teardown script counts only if it does not say it was not run.
+        sentences = re.split(r"(?<=[.!?])\s+|\n", lower)
+        measured = any(re.search(r"analyze_site|teardown", s) and not NEGATION.search(s) for s in sentences)
+        results.append(_check("reference-measured", "pass" if measured else "warn",
+                              "Says a reference was measured with analyze_site.py." if measured
+                              else "No reference was measured with analyze_site.py; fetched text cannot show type or colour."))
 
     # 3. Creative-direction brief.
     ambition = re.search(r"ambition(?: level)?\W{0,4}.{0,12}?\b(restrained|expressive|experimental)\b", lower)

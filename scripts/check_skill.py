@@ -60,7 +60,7 @@ require("Art direction", read("references/art-direction.md"), [
 require("Design research", research, [
     "| Reference", "| Observed", "| Adapted", "| Why",
     "No external reference verified", "scripts/analyze_site.py", "--reduced-motion", "no web search tool",
-    "not measured",
+    "not measured", "without its styles", "not of a gallery page",
 ])
 require("Creative ambition", ambition, [
     "restrained", "expressive", "experimental", "big idea", "signature moment",
@@ -81,6 +81,7 @@ require("Testing", testing, [
     "320px", "768px", "1440px", "python3 scripts/check_skill.py",
     "manual", "documentation contract test",
     "evals/check_site.py", "could not be measured", "heuristics", "does **not** test whether forms work",
+    "page structure",
 ])
 require("README", readme, [
     ".claude/skills/world-class-website-design",
@@ -145,17 +146,21 @@ if not (ROOT / "scripts" / "data" / "popular-fonts.json").is_file():
     errors.append("Missing scripts/data/popular-fonts.json")
 require("Eval judge prompt (blinding)", read("evals/judge-prompt.md"), ["blind_copy.py"])
 require("README evals", readme, ["evals/README.md"])
-require("SKILL.md (research)", skill, ["web search or web fetch tool", "not reasons to skip it", "No external reference verified"])
-require("SKILL.md (divergence)", skill, ["references/divergence.md", "references/composition.md", "scripts/diverge.py", "obvious answer"])
+require("SKILL.md (research)", skill, ["web search or web fetch tool", "not reasons to skip it", "No external reference verified",
+                                       "never cite a gallery page", "without its styles", "two or three of the real sites",
+                                       "display and text fonts"])
+require("SKILL.md (divergence)", skill, ["references/divergence.md", "references/composition.md", "scripts/diverge.py", "obvious answer",
+                                         "build the one it assigns", "preference is not a reason"])
+require("SKILL.md (structure)", skill, ["page structure", "every structure warning"])
 require("Divergence", read("references/divergence.md"), [
     "obvious", "scripts/diverge.py", "scripts/refresh_font_pool.py", "common tier", "does not show how strong",
-    "contrast", "has not yet been measured",
+    "contrast", "has not yet been measured", "Build the assigned direction", "not reasons", "record every seed",
 ])
 require("Composition", read("references/composition.md"), [
-    "no two neighbouring sections share a pattern", "tokens.css", "test_composition",
+    "no two neighbouring sections share a pattern", "tokens.css", "test_composition", "checks rules 1 and 5",
 ])
 require("README (divergence)", readme, ["scripts/diverge.py", "references/divergence.md", "refresh_font_pool.py"])
-require("Brief template", read("references/templates/brief.md"), ["Directions considered", "Obvious default"])
+require("Brief template", read("references/templates/brief.md"), ["Directions considered", "Obvious default", "Assigned direction"])
 require("Final report template", read("references/templates/final-report.md"), ["Directions considered", "Obvious default"])
 for data_file in ("font-pool.json", "font-pairs-source.json", "composition-patterns.json"):
     if not (ROOT / "scripts" / "data" / data_file).is_file():

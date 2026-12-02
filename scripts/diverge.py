@@ -19,9 +19,11 @@ Each direction is three constraints to react to, not a design:
     neighbouring sections share a pattern, and a pattern that needs images, notes, a second language, or an object is
     dealt only when you say the project has one.
 
-Read the three, pick the one that fits the concept (or take pieces from each), and record in the brief what
-you rejected and why. Do not take a direction because it is unusual. A direction is good only if it fits the
-brand, the audience, and the content, and still meets the accessibility floor.
+The seed also assigns one of the directions. Build that one. Given a choice of three, builds kept choosing by the
+model's own taste and converged again (Plan B: one display face in 4 of 9 builds), so the choice is taken from the
+seed too. Override the assignment, whole or one axis of it, only with a written reason that names what in the brief
+it fails: the content, the audience, the scripts, or accessibility. "I prefer" is not a reason. A direction is good
+only if it fits the brand, the audience, and the content, and still meets the accessibility floor.
 
 Usage:
     python3 scripts/diverge.py --sections list,narrative,facts,cta,footer
@@ -319,11 +321,13 @@ def deal(seed: int, n: int = 3, tones: list[str] | None = None, scripts: list[st
         heroes.add(layout["hero"]["id"])
         used |= {s["pattern"]["id"] for s in layout["sections"]}
         directions.append({"pair": pair, "palette": palette, "layout": layout})
+    # Drawn last, so the directions a seed deals are the same as before assignment existed.
+    assigned = rng.randrange(len(directions))
     unknown_tones = [t for t in tones if t not in TONE_PALETTE and not any(t in p["feel"] for p in pool["pairs"])]
     if unknown_tones:
         notes.append(f"Tone(s) {unknown_tones} are not in the pool's vocabulary and had no effect.")
     return {"seed": seed, "tones": tones, "scripts": scripts, "sections": sections, "has": sorted(has),
-            "allow_common": allow_common, "directions": directions, "notes": notes,
+            "allow_common": allow_common, "directions": directions, "assigned": assigned, "notes": notes,
             "common_fonts": sorted({f["family"] for p in pool["pairs"] for f in (p["display"], p["text"]) if f["common"]}),
             "cutoff": pool["common_rank_cutoff"], "catalogue_size": pool["catalogue_size"]}
 
@@ -336,10 +340,14 @@ def anchor(pattern: dict) -> str:
 
 
 def render_markdown(result: dict) -> str:
+    chosen = chr(65 + result["assigned"])
     out = [f"# Dealt directions (seed {result['seed']})", "",
-           "These are starting points to react to, not decisions. Pick the direction that fits the concept, or combine "
-           "pieces from several, then record in the brief what you rejected and why. A direction is good only if it fits "
-           "the brand, the audience, and the content. Do not take one because it is unusual.", ""]
+           f"**Build Direction {chosen}.** The seed assigned it, so the choice does not come from your own taste. Make it "
+           "fit the concept: the type, colour, and composition are constraints to design with, not a finished design. "
+           "Override it, whole or one axis of it (type, colour, or composition), only if it fails something the brief "
+           "states, such as the content, the audience, the scripts, or accessibility, and write that reason in the brief. "
+           "\"I prefer\" or \"it fits the mood better\" is not a reason. Then take the same axis from the next direction in "
+           "order (after the last, the first), not the one you like best.", ""]
     if result["tones"]:
         out += [f"Tones asked for: {', '.join(result['tones'])}.", ""]
     out += [f"Scripts: {', '.join(result['scripts'])}. Section kinds, in order: {', '.join(result['sections'])}. "
@@ -352,7 +360,7 @@ def render_markdown(result: dict) -> str:
         disp, text = pair["display"], pair["text"]
         faces = f"**{disp['family']}** alone" if pair["single_family"] else f"**{disp['family']}** (display) with **{text['family']}** (text)"
         r = pal["roles"]
-        out += [f"## Direction {name}", "",
+        out += [f"## Direction {name}" + (" (assigned)" if i == result["assigned"] else ""), "",
                 f"**Type.** {faces}. Feels: {', '.join(pair['feel'])}. Suits: {pair['suits']}. "
                 f"Popularity rank {disp['rank']}" + ("" if pair["single_family"] else f" and {text['rank']}") + f" of {size}; license directory `{disp['license_dir']}` in google/fonts"
                 + ". Confirm the license on each family's page before shipping, and check glyph coverage for your content.", "",
@@ -373,7 +381,8 @@ def render_markdown(result: dict) -> str:
             f"(Caveat, rank 83), a warm cream or dark ground with a peach accent, and the same section sequence: hero, work, studio, contact, footer. "
             f"If your choice matches that, or matches any of the {len(result['common_fonts'])} common-tier families in the pool "
             f"({', '.join(result['common_fonts'])}), say what the concept gains from it, or choose again.", "",
-            "Record in the brief: the three directions considered (one line each), the obvious default you rejected, and what replaced it.", ""]
+            f"Record in the brief: the seed, the directions dealt (one line each), that Direction {chosen} was assigned, any override "
+            "and the brief requirement it rests on, and the obvious default you rejected.", ""]
     return "\n".join(out)
 
 

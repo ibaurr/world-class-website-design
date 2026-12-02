@@ -16,21 +16,23 @@ This is one brief and two builds. It shows that the pattern exists. It does not 
 ## The method
 
 1. **Write down the obvious answer first.** Before looking at anything, note what you would reach for on each axis: the concept, the display face, the text face, the palette, the hero, and the section sequence. This is the thing to beat. If you skip this step you cannot tell later whether you chose or defaulted.
-2. **Deal directions you did not choose.** Your own habits cannot produce a draw outside your habits, so take it from outside:
+2. **Deal directions, and take the one assigned.** Your own habits cannot produce a draw outside your habits, so take it from outside:
 
    ```bash
    python3 scripts/diverge.py --tone calm,literary --sections list,narrative,facts,cta,footer
    ```
 
-   It deals three directions from a pool of hand-picked pairings verified against Google Fonts, from palettes computed with the contrast floors enforced, and from the [composition patterns](composition.md). Tell it the tones you want, the kinds of sections the page has, the scripts it must set (`--scripts latin,arabic`), and which optional assets the project really has (`--has images,notes,two-sides,object`). A pattern that needs an asset you do not have is never dealt. Without Python, write three directions by hand that differ in type category, light or dark ground, accent hue family, and hero composition, and avoid the families in the common tier.
-3. **React, do not obey.** Each direction is a constraint to push against. Choose the one that fits the concept, or take the type from one and the composition from another. For each direction you reject, write one sentence on why it does not fit. If none fits, deal again with different tones, and record that you did. Dealing again is fine. Dealing again until the obvious answer returns is not.
+   It deals three directions from a pool of hand-picked pairings verified against Google Fonts, from palettes computed with the contrast floors enforced, and from the [composition patterns](composition.md). Tell it the tones you want, the kinds of sections the page has, the scripts it must set (`--scripts latin,arabic`), and which optional assets the project really has (`--has images,notes,two-sides,object`). A pattern that needs an asset you do not have is never dealt. Without Python, write three directions by hand that differ in type category, light or dark ground, accent hue family, and hero composition, and avoid the families in the common tier. Then build the first one you wrote, before comparing them, so the choice is not made by taste.
+3. **Build the assigned direction.** The seed assigns one of the three, and the output says which. Design with its type, colour, and composition as constraints: they are a starting point you make fit the concept, not a finished design. Choosing among three by fit sounds right, but in [Plan B](../evals/pilots/plan-b/README.md) it let the model's taste choose again: one display face came back in 4 of 9 builds, paired with three different text faces.
+   - **Overriding.** Replace the whole direction, or one axis of it (type, colour, or composition), only when it fails something the brief states: the content, the audience, the scripts, or accessibility. Write that reason in the brief. "I prefer", "it fits the mood better", or "it feels more premium" are not reasons. Take the replacement from the next direction in order (after C, A), not from the one you like best.
+   - **Dealing again.** Deal again only for a reason of the same kind, such as tones that did not describe the brief, and record every seed. Dealing again until the obvious answer returns is not allowed.
 4. **Beat the default, or earn it.** Compare the result with the obvious answer from step 1. If they match, say what the concept gains from it. If you cannot, choose again.
 5. **Verify what the dealer cannot.**
    - Glyph coverage for the real text, including accents, numerals, and every script on the site.
    - The font's license on its own page, and a loading plan from [typography](typography.md).
    - Contrast on the real combinations in use. The dealer guarantees the palette's role pairs; it knows nothing about your text over an image or a gradient.
    - That the composition suits the real content. A pattern is a structure, not a reason.
-6. **Record it.** Put the directions considered, the obvious default, and what replaced it in the [brief](templates/brief.md), and repeat them in the final report.
+6. **Record it.** Put the seed, the directions dealt, the assigned direction, any override with its reason, and the obvious default in the [brief](templates/brief.md), and repeat them in the final report.
 
 ## What the dealer guarantees, and what it does not
 
@@ -40,6 +42,7 @@ It guarantees, in code and under test:
 - Ink on the ground is at least 12:1, muted ink and the accent are at least 4.5:1, and strong lines are at least 3:1, with the numbers shown for each palette.
 - The default hue bands (peach and orange, indigo and violet) and the most popular hundred families are left out unless you pass `--allow-common`.
 - The three directions differ in display face, accent hue family, mode and ground, and hero.
+- The assigned direction comes from the seed, each direction equally likely, and drawing it does not change what a seed deals.
 - No two neighbouring sections share a pattern, and no pattern is dealt for an asset you said you lack.
 
 It does not guarantee that a direction is tasteful, that it fits your brand, or that it is better than the default. Unusual is not the same as good. A direction is good only if it serves the audience and the content and still meets the accessibility floor.
@@ -53,4 +56,7 @@ It does not guarantee that a direction is tasteful, that it fits your brand, or 
   - **What moved:** with this step, builds left the baseline's fonts and page structure.
   - **What converged:** they converged on something else. One pairing (Besley with Geologica) recurred on two briefs, because filtering by tone narrowed the pool, and a sticky split layout appeared in 7 of 9 builds, because it was dealt in every direction for the default sections.
   - **The lesson:** a dealt option that keeps being chosen becomes the new default.
-  - **What changed since:** the pool now has at least five pairings outside the common tier for every tone. A tone makes its pairings about three times likelier instead of up to 144 times. Three asset-free patterns ([long read](composition.md#long-read-long-read), [spec table](composition.md#spec-table-spec-table), [disclosure list](composition.md#disclosure-list-disclosure-list)) widen the choice for stories, features, and steps. Whether that is enough has to be measured again.
+  - **What changed since:** the pool now has at least five pairings outside the common tier for every tone. A tone makes its pairings about three times likelier instead of up to 144 times. Three asset-free patterns ([long read](composition.md#long-read-long-read), [spec table](composition.md#spec-table-spec-table), [disclosure list](composition.md#disclosure-list-disclosure-list)) widen the choice for stories, features, and steps. [Plan B](../evals/pilots/plan-b/README.md) measured that:
+  - **What moved:** Besley with Geologica disappeared, and every builder attempted the research.
+  - **What converged:** Young Serif took its place in 4 of 9 builds, chosen by the builder from the three it was dealt, and the sticky split was still on 6 of 9 pages.
+  - **What changed since:** the seed now assigns the direction to build, the site checker warns when neighbouring sections share a layout or a page has more than one sticky split, and the research must measure real sites, not galleries. Whether that is enough has to be measured again.

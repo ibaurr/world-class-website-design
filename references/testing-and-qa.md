@@ -31,7 +31,7 @@ It needs Playwright (`pip install playwright && python3 -m playwright install ch
 
 It tests one page per run, so run it for each important page. It prints every check that did not pass, and saves `site-check.json` plus screenshots at 320, 768, and 1440 px and at five scroll depths. Open the screenshots; the numbers do not replace looking.
 
-What it measures: sideways overflow at three widths; page language, title, viewport, headings, landmarks, image alt text, control names, and form labels; text contrast; whether keyboard focus is visibly different; how much text is visible with JavaScript off; infinite animations and self-moving elements under reduced motion; broken internal links; console and network errors; page weight.
+What it measures: sideways overflow at three widths; page language, title, viewport, headings, landmarks, image alt text, control names, and form labels; text contrast; whether keyboard focus is visibly different; how much text is visible with JavaScript off; infinite animations and self-moving elements under reduced motion; broken internal links; console and network errors; page weight; and page structure at 1440 px, which warns when neighbouring sections share a layout or more than one section is a sticky split (the [composition](composition.md) page rules 1 and 5). The structure check measures layout, not intent: an index list and a spec table are both rows of short items, so it counts them as one layout, because they also look like one. The detail names the sections by heading.
 
 How to read it:
 
