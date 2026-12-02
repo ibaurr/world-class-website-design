@@ -55,7 +55,7 @@ Web research is available whenever you have a web search or web fetch tool, a br
 - https://www.lapa.ninja/
 - https://www.framer.com/startups/ycombinator
 
-Inspect actual pages and interactions where possible, not just thumbnails or search snippets. When a shell and Python are available, measure each chosen reference with `python3 scripts/analyze_site.py <url> --out teardown/<name>`: it records the fonts, type scale, colors, spacing, CSS motion timing, detected libraries, and scroll-depth screenshots the page actually renders. Treat the numbers as evidence for the table, not as a spec to copy, and see [design research](references/design-research.md) for its limits.
+The galleries are for finding references, not for being them: open the real sites they list, and never cite a gallery page as a reference. A web fetch tool returns a page's text without its styles, so it cannot show typography, colour, or layout; do not describe a site's type or colour from fetched text. When a shell with Python and Playwright is available (the site checker needs the same), measure two or three of the real sites you chose with `python3 scripts/analyze_site.py <url> --out teardown/<name>`. It records the fonts, type scale, colors, spacing, CSS motion timing, detected libraries, and scroll-depth screenshots the page actually renders. Look at the screenshots, and if a site will not load, choose another. Treat the numbers as evidence for the table, not as a spec to copy, and see [design research](references/design-research.md) for its limits. In the [Plan B batch](evals/pilots/plan-b/README.md), every builder fetched pages, five of nine cited gallery pages, and only one measured a site, so most tables described type and colour that nobody had seen.
 
 Study:
 - Art direction and brand expression.
@@ -71,7 +71,7 @@ Study:
 
 Select references for specific reasons. Do not reproduce another site's distinctive design wholesale.
 
-**Required research output:** Before implementing, produce a small **reference-comparison table** with columns `Reference (URL)`, `Observed`, `Adapted`, and `Why`. Usually include 2–4 genuinely inspected references. Explain exactly which idea is useful, how it will be transformed for this brand, and why. Distinguish direct observations from assumptions. Only if none of those tools exists, write "No external reference verified", name what was missing, and make a brief table based only on locally accessible project examples, explicitly labeling them as such. Time, cost, or a brief without photographs are not reasons to skip it. Follow [design research](references/design-research.md).
+**Required research output:** Before implementing, produce a small **reference-comparison table** with columns `Reference (URL)`, `Observed`, `Adapted`, and `Why`. Usually include 2–4 genuinely inspected references. Explain exactly which idea is useful, how it will be transformed for this brand, and why. Distinguish direct observations from assumptions. For each measured reference, `Observed` names its display and text fonts and its main colours from `teardown.md`; say which references were measured and which were only read as text. Only if none of those tools exists, write "No external reference verified", name what was missing, and make a brief table based only on locally accessible project examples, explicitly labeling them as such. Time, cost, or a brief without photographs are not reasons to skip it. Follow [design research](references/design-research.md).
 
 If external browsing is unavailable, do not claim to have inspected these galleries. Work from available project context and state the limitation when relevant.
 
@@ -96,7 +96,7 @@ Record a concise creative-direction brief before implementation: audience, prima
 
 Also choose an **ambition level** (restrained, expressive, or experimental), state the **big idea** in one sentence, and, for expressive or experimental projects, specify one **signature moment**. Add all three to the brief and use them to judge the rendered result. Follow [creative ambition](references/creative-ambition.md); ambition never overrides accessibility, performance, or usable content.
 
-**Diverge before you commit.** Write down the obvious answer you would reach for (concept, fonts, palette, hero, section sequence), then deal three directions you did not choose with `python3 scripts/diverge.py`, choose by fit to the concept, and record what you rejected. Builds of the same brief converged on the same fonts, accent, and page structure, so this step is required, not optional. Follow [diverging from the defaults](references/divergence.md).
+**Diverge before you commit.** Write down the obvious answer you would reach for (concept, fonts, palette, hero, section sequence), then deal three directions with `python3 scripts/diverge.py` and build the one it assigns. Override the assignment, whole or one axis, only with a written reason that names what in the brief it fails; preference is not a reason. Record the seed, the assignment, and any override. Builds of the same brief converged on the same fonts, accent, and page structure, so this step is required, not optional. Follow [diverging from the defaults](references/divergence.md).
 
 Avoid defaulting to:
 - Generic SaaS landing-page structures.
@@ -206,7 +206,7 @@ When tools and environment permit:
 
 If browser inspection or a particular test is unavailable, say so rather than claiming it passed.
 
-Measure before you judge: run `python3 evals/check_site.py <site folder or dev-server URL> --out qa/site-check` (path relative to this skill's folder; needs Playwright) to check overflow at 320, 768, and 1440, semantics, contrast, keyboard focus, content without JavaScript, reduced motion, and links, and to save screenshots. Fix every failure and re-run. Treat "could not be measured" as unknown, never as a pass.
+Measure before you judge: run `python3 evals/check_site.py <site folder or dev-server URL> --out qa/site-check` (path relative to this skill's folder; needs Playwright) to check overflow at 320, 768, and 1440, semantics, contrast, keyboard focus, content without JavaScript, reduced motion, links, and page structure (neighbouring sections with the same layout, more than one sticky split), and to save screenshots. Fix every failure and every structure warning, and re-run. Treat "could not be measured" as unknown, never as a pass.
 
 Use the repeatable evaluation plan in [testing and QA](references/testing-and-qa.md). For the skill repository itself, run `python3 scripts/check_skill.py` to validate documentation contracts; this cannot replace functional or browser QA of a generated website.
 

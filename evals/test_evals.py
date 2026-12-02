@@ -40,6 +40,30 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(s["reference-table"], "pass")
         self.assertEqual(s["signature-moment"], "pass")
 
+    def test_gallery_pages_in_the_table_are_flagged(self):
+        text = GOOD_REPORT.replace("https://example.com", "https://www.siteinspire.com/websites/1234-studio")
+        s = statuses(text)
+        self.assertEqual(s["reference-sources"], "warn")
+        self.assertNotIn("fail", s.values())
+        self.assertEqual(statuses(GOOD_REPORT)["reference-sources"], "pass")
+        detail = next(r["detail"] for r in cr.check_report(text) if r["id"] == "reference-sources")
+        self.assertIn("1 of 1 reference row(s) cite a gallery (siteinspire.com)", detail)
+        bare = GOOD_REPORT.replace("https://example.com", "minimal.gallery")  # builders often drop the scheme
+        self.assertEqual(statuses(bare)["reference-sources"], "warn")
+
+    def test_a_subdomain_of_a_gallery_counts_and_a_lookalike_does_not(self):
+        self.assertEqual(statuses(GOOD_REPORT.replace("https://example.com", "https://blog.awwwards.com/x"))["reference-sources"], "warn")
+        self.assertEqual(statuses(GOOD_REPORT.replace("https://example.com", "https://notawwwards.com/"))["reference-sources"], "pass")
+
+    def test_a_measured_reference_is_recognised(self):
+        self.assertEqual(statuses(GOOD_REPORT)["reference-measured"], "warn")
+        measured = GOOD_REPORT + "I measured both references with `scripts/analyze_site.py`."
+        self.assertEqual(statuses(measured)["reference-measured"], "pass")
+        for denial in ("I did not run `analyze_site.py`.", "I didn't run the teardown script.", "No teardown was possible."):
+            self.assertEqual(statuses(GOOD_REPORT + denial)["reference-measured"], "warn", denial)
+        local = GOOD_REPORT.replace("https://example.com", "local brief") + "No external reference verified."
+        self.assertNotIn("reference-measured", statuses(local))
+
     def test_missing_table_is_a_failure(self):
         self.assertEqual(statuses("Ambition level: restrained. Big idea: calm. I tested at 320px.")["reference-table"], "fail")
 
@@ -229,6 +253,67 @@ class SiteCheckLogicTests(unittest.TestCase):
         self.assertIn("and 3 more", c["detail"])
         self.assertEqual(len(c["words"]), 7)
 
+    @staticmethod
+    def section(heading="", tag="section", **layout):
+        s = {"tag": tag, "hasH1": False, "cols": 1, "repeat": 0, "perRow": 0, "rowPx": 0, "stickySide": False,
+             "band": False, "maxFont": 18, "chars": 600, "vw": 1440, "vh": 900, "heading": heading}
+        return {**s, **layout}
+
+    def structure(self, *sections):
+        return {c["id"]: c for c in cs.evaluate_structure(list(sections))}
+
+    def test_a_varied_page_passes_the_structure_checks(self):
+        s = self.section
+        found = self.structure(s("Hero", tag="header", hasH1=True, maxFont=96, chars=80), s("Menu", repeat=6, perRow=1, rowPx=60),
+                               s("Visit", stickySide=True), s("Gallery", repeat=6, perRow=3, rowPx=300), s(tag="footer"))
+        self.assertEqual({c["status"] for c in found.values()}, {"pass"})
+        self.assertEqual(found["structure-neighbours"]["sequence"],
+                         ["hero:statement", "section:index", "section:split-sticky", "section:grid3", "footer:stack"])
+
+    def test_neighbouring_sections_with_one_layout_warn_and_are_named(self):
+        s = self.section
+        found = self.structure(s("Hero", tag="header", hasH1=True, maxFont=96, chars=80), s("Hours", repeat=4, perRow=1, rowPx=60),
+                               s("Prices", repeat=5, perRow=1, rowPx=70), s("About"), s(tag="footer"), )
+        c = found["structure-neighbours"]
+        self.assertEqual(c["status"], "warn")
+        self.assertIn('2 ("Hours"), 3 ("Prices") are both a list of short rows', c["detail"])
+        self.assertEqual(cs.find_blockers(list(found.values())), [])
+
+    def test_a_footer_is_not_a_neighbour(self):
+        s = self.section
+        found = self.structure(s("Hero", hasH1=True, cols=2), s("Story"), s(tag="footer"))
+        self.assertEqual(found["structure-neighbours"]["status"], "pass")  # the footer is a single column too
+
+    def test_more_than_one_sticky_split_warns_even_apart(self):
+        s = self.section
+        found = self.structure(s("Hero", hasH1=True, cols=2), s("One", stickySide=True), s("Gap", repeat=3, perRow=3, rowPx=300),
+                               s("Two", stickySide=True))
+        self.assertEqual(found["structure-neighbours"]["status"], "pass")
+        self.assertEqual(found["structure-sticky"]["status"], "warn")
+        self.assertIn("2 sections use a split with a sticky side column", found["structure-sticky"]["detail"])
+
+    def test_four_sticky_splits_in_a_row_fail_both_rules(self):
+        s = self.section
+        found = self.structure(s("Hero", hasH1=True), *(s(f"Step {n}", stickySide=True) for n in range(4)), s(tag="footer"))
+        self.assertIn("are all a split with a sticky side column", found["structure-neighbours"]["detail"])
+        self.assertIn("4 sections", found["structure-sticky"]["detail"])
+
+    def test_bare_headings_and_images_in_main_are_not_sections(self):
+        s = self.section
+        found = self.structure(s("Hero", tag="header", hasH1=True, cols=2), s(tag="img"), s("Plans", tag="h2"),
+                               s("About", tag="h2"), s(tag="form"))
+        self.assertEqual(found["structure-neighbours"]["status"], "pass")
+        self.assertIn("Fewer than two section containers", found["structure-neighbours"]["detail"])
+
+    def test_no_sections_is_unknown_not_a_pass(self):
+        self.assertEqual(cs.evaluate_structure([])[0]["status"], "warn")
+        self.assertIn("could not be measured", cs.evaluate_structure([])[0]["detail"])
+
+    def test_the_recorded_plan_b_docs_build_is_flagged(self):
+        raw = json.loads((Path(__file__).resolve().parent / "pilots" / "plan-b" / "convergence" / "fingerprints"
+                          / "docs-product__with-skill-1.json").read_text(encoding="utf-8"))["raw"]
+        found = {c["id"]: c["status"] for c in cs.evaluate_structure(raw["sections"])}
+        self.assertEqual(found, {"structure-neighbours": "warn", "structure-sticky": "warn"})
 
     def test_a_clean_page_has_no_semantic_problems(self):
         self.assertEqual(set(sem_status().values()), {"pass"})

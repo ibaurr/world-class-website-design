@@ -421,7 +421,7 @@ class BrowserFingerprints(unittest.TestCase):
                     page.goto(f"{base}/index.html")
                     page.wait_for_timeout(300)
                     scroll_through(page)
-                    cls.fps[name] = cv.fingerprint(page.evaluate(cv.FINGERPRINT_JS), POPULAR)
+                    cls.fps[name] = cv.fingerprint(cv.read_page(page), POPULAR)
                     page.close()
                 finally:
                     server.shutdown()
@@ -538,7 +538,7 @@ class CompositionGroundTruth(unittest.TestCase):
                 page = browser.new_page(viewport={"width": 1440, "height": 900})
                 page.set_content(cls.page_for(holder, pattern))
                 page.wait_for_timeout(60)
-                cls.found[pid] = cv.fingerprint(page.evaluate(cv.FINGERPRINT_JS), POPULAR)["sequence"]
+                cls.found[pid] = cv.fingerprint(cv.read_page(page), POPULAR)["sequence"]
                 page.close()
             browser.close()
 
@@ -582,7 +582,7 @@ class PilotSites(unittest.TestCase):
                         pass
                     page.wait_for_timeout(1500)
                     scroll_through(page)
-                    cls.fps[name] = cv.fingerprint(page.evaluate(cv.FINGERPRINT_JS), POPULAR)
+                    cls.fps[name] = cv.fingerprint(cv.read_page(page), POPULAR)
                     page.close()
                 finally:
                     server.shutdown()

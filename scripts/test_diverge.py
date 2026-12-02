@@ -266,6 +266,39 @@ class Dealing(unittest.TestCase):
             self.assertEqual(len(self.deal(3, n=n)["directions"]), n)
 
 
+class Assignment(unittest.TestCase):
+    """The seed picks the direction to build, so the model's taste does not (Plan B: one display face in 4 of 9 builds)."""
+
+    def test_the_assignment_is_one_of_the_directions_and_repeats_with_the_seed(self):
+        for n in (2, 3, 5):
+            for seed in range(40):
+                result = dv.deal(seed, n=n)
+                self.assertIn(result["assigned"], range(len(result["directions"])))
+                self.assertEqual(dv.deal(seed, n=n)["assigned"], result["assigned"])
+
+    def test_every_direction_is_assigned_about_as_often(self):
+        counts = [0, 0, 0]
+        for seed in range(600):
+            counts[dv.deal(seed)["assigned"]] += 1
+        for c in counts:
+            self.assertTrue(150 <= c <= 250, counts)
+
+    def test_the_assignment_does_not_change_what_a_seed_deals(self):
+        # It is drawn after everything else. Seed 7 dealt Host Grotesk alone first before assignment existed.
+        self.assertEqual(dv.deal(7)["directions"][0]["pair"]["display"]["family"], "Host Grotesk")
+
+    def test_the_markdown_names_one_assigned_direction_and_the_override_rule(self):
+        for seed in range(20):
+            result = dv.deal(seed)
+            md = dv.render_markdown(result)
+            letter = chr(65 + result["assigned"])
+            self.assertEqual(md.count("(assigned)"), 1)
+            self.assertIn(f"## Direction {letter} (assigned)", md)
+            self.assertIn(f"**Build Direction {letter}.**", md)
+            self.assertIn('"I prefer"', md)
+            self.assertIn(f"that Direction {letter} was assigned", md)
+
+
 class Output(unittest.TestCase):
     def setUp(self):
         self.result = dv.deal(11, tones=["calm", "literary"], sections=["list", "facts", "cta", "footer"])
@@ -306,6 +339,7 @@ class Output(unittest.TestCase):
         data = json.loads(out.getvalue())
         self.assertEqual(data["seed"], 3)
         self.assertEqual(len(data["directions"]), 3)
+        self.assertIn(data["assigned"], (0, 1, 2))
 
     def test_cli_rejects_a_bad_count_and_bad_sections(self):
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
