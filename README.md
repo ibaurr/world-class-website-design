@@ -21,25 +21,54 @@ It gives compatible coding agents a repeatable process for understanding a proje
 
 ## Installation
 
-Prerequisites: Git and a compatible installation of Claude Code or Codex. Run one of the following **from the root of the website project** where you want the skill available. These commands install the skill at project scope; the skill is available only to that project's agent sessions. Windows users can run them in Git Bash or WSL.
+Prerequisites: Git 2.37 or later and a compatible installation of Claude Code or Codex. Windows users can run the commands in Git Bash or WSL.
+
+The commands below are a sparse clone: they check out `SKILL.md`, `references/`, and `scripts/` (about 0.6 MB), which is everything the skill uses. They leave out `evals/`, which holds the evaluation tooling and every site the pilots built. Those are for developing the skill, and an agent reading them would see the very defaults the skill steers away from. Updates still work with `git pull`.
 
 ### Claude Code (project-level)
 
+Run this **from the root of the website project**. The skill is then available only to that project's agent sessions.
+
 ```bash
-mkdir -p .claude/skills
-git clone --depth 1 https://github.com/ibaurr/world-class-website-design.git .claude/skills/world-class-website-design
+git clone --depth 1 --filter=blob:none --sparse https://github.com/ibaurr/world-class-website-design.git .claude/skills/world-class-website-design
+git -C .claude/skills/world-class-website-design sparse-checkout set references scripts
 ```
 
 **Verification:** Confirm the file exists with `test -f .claude/skills/world-class-website-design/SKILL.md && echo "Skill installed"`. Start a fresh Claude Code session in this project and ask, "Which website design skill is available?" If your version supports the skills listing or slash-command discovery, check for `world-class-website-design`. Ask Claude Code to use the skill on a test page and verify it follows the research/design/QA workflow. Skill discovery and invocation can vary by client version.
 
-### Codex (project-level)
+### Claude Code (user-level)
+
+To have the skill in every project without a copy in each, install it once in your home folder instead:
 
 ```bash
-mkdir -p .agents/skills
-git clone --depth 1 https://github.com/ibaurr/world-class-website-design.git .agents/skills/world-class-website-design
+git clone --depth 1 --filter=blob:none --sparse https://github.com/ibaurr/world-class-website-design.git ~/.claude/skills/world-class-website-design
+git -C ~/.claude/skills/world-class-website-design sparse-checkout set references scripts
+```
+
+### Codex (project-level)
+
+Run this **from the root of the website project**:
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/ibaurr/world-class-website-design.git .agents/skills/world-class-website-design
+git -C .agents/skills/world-class-website-design sparse-checkout set references scripts
 ```
 
 **Verification:** Confirm the file exists with `test -f .agents/skills/world-class-website-design/SKILL.md && echo "Skill installed"`. Start a fresh Codex session from the project directory and request, "Use the $world-class-website-design skill to review this website." Where supported, use Codex's skill picker/listing to confirm discovery. Validate that it produces an actual reference-comparison table and reports tests performed, rather than merely claiming it used the skill.
+
+### Your project's own Git repository
+
+A project-level install is a Git clone inside your project's repository. Do not commit it as it is: Git records only a pointer to the nested clone, without the information needed to fetch it, so teammates and CI get an empty folder. Choose one:
+
+- **Each person installs it.** Add the folder to the project's `.gitignore` (`.claude/skills/world-class-website-design/` or `.agents/skills/world-class-website-design/`), or use the user-level install.
+- **The project pins it.** Add it as a submodule instead of cloning it:
+
+  ```bash
+  git submodule add https://github.com/ibaurr/world-class-website-design.git .claude/skills/world-class-website-design
+  git -C .claude/skills/world-class-website-design sparse-checkout set references scripts
+  ```
+
+  The submodule records the exact commit, so everyone gets the same version. Teammates fetch it with `git submodule update --init`. The sparse checkout is a local setting, so each of them runs the second command too, or they also get `evals/`.
 
 ### Updating an existing installation
 
@@ -51,7 +80,9 @@ git -C .agents/skills/world-class-website-design pull --ff-only
 
 These commands assume the destination is a Git clone. If the directory already exists and is not a clone, inspect or remove it before running the installation command; do not overwrite local files blindly.
 
-For alternative global/user-level installations or changes in discovery behavior, consult the current [Claude Code skills docs](https://code.claude.com/docs/en/skills) and [Codex skills docs](https://developers.openai.com/codex/skills).
+An installation made before the sparse install has all of `evals/`. To trim it, run the `sparse-checkout set references scripts` command above on it once.
+
+For other installation locations or changes in discovery behavior, consult the current [Claude Code skills docs](https://code.claude.com/docs/en/skills) and [Codex skills docs](https://developers.openai.com/codex/skills).
 
 ## Usage
 
@@ -115,15 +146,15 @@ world-class-website-design/
 │   ├── refresh_font_pool.py   (verifies the font pool against Google Fonts)
 │   ├── test_font_pool.py
 │   ├── test_composition.py
+│   ├── check_site.py          (measures a built site; the skill runs it in QA)
+│   ├── check_report.py        (checks the final report and its evidence files)
 │   ├── data/                  (font pool, pattern list)
 │   └── check_skill.py
-├── evals/
+├── evals/                     (not installed: for developing the skill)
 │   ├── README.md              (how to run a baseline-versus-skill evaluation)
 │   ├── rubric.md
 │   ├── judge-prompt.md
 │   ├── briefs/                (five fixed test briefs)
-│   ├── check_site.py          (measures a generated site)
-│   ├── check_report.py
 │   ├── blind_copy.py          (blinded judge copies and answer key)
 │   ├── convergence.py         (how alike builds are, with no judge)
 │   ├── run_builds.py          (runs the builds headless and records their cost)
@@ -185,7 +216,7 @@ These tests run in Chromium only, and the pinned-sequence demo loads GSAP from a
 [`evals/README.md`](evals/README.md) describes how to test whether the skill actually improves generated websites. It provides five fixed briefs, a scoring rubric, a checker that measures a generated site (overflow, words split mid-word, semantics, contrast, keyboard focus, no-JavaScript content, reduced motion, links, weight), a runner that does the builds headless in isolated folders and records what each one cost, a tool that builds blinded copies for judges, a convergence metric that measures how alike builds are without a judge, and an aggregator that compares a baseline with a with-skill condition without averaging away critical blockers.
 
 ```bash
-python3 evals/check_site.py path/to/site --out evals/out/my-run     # needs Playwright
+python3 scripts/check_site.py path/to/site --out evals/out/my-run     # needs Playwright
 python3 evals/aggregate.py evals/results
 ```
 

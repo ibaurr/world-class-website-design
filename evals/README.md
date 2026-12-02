@@ -12,8 +12,8 @@ A first measured batch has also been run: [Plan A](pilots/plan-a/README.md), 18 
 | --- | --- |
 | [`briefs/`](briefs/) | Five fixed briefs with the facts the site may use and what it must not invent: SaaS landing, studio portfolio, local business, developer docs, and a bilingual Arabic and English nonprofit. |
 | [`rubric.md`](rubric.md) | Scoring rubric. Weights follow the Awwwards evaluation page (Design 40, Usability 30, Creativity 20, Content 10); the sub-criteria are this repository's own interpretation. |
-| [`check_site.py`](check_site.py) | Measures a generated site: overflow and words split mid-word at 320, 768 and 1440, semantics, computed contrast, keyboard focus, content without JavaScript, reduced motion, link validity, weight, and page structure (neighbouring sections with one layout, more than one sticky split). Saves screenshots. |
-| [`check_report.py`](check_report.py) | Checks the agent's final report for the skill's required parts and for overclaiming, and warns when the reference table cites gallery pages instead of sites or no reference was measured with `analyze_site.py`. With `--project`, it also compares the report's seeds with the dealer's draw log (`deals.jsonl`) and a claim to have measured with the `teardown.md` files kept in the project. |
+| [`check_site.py`](../scripts/check_site.py) | Ships with the skill, in `scripts/`, because the skill runs it in QA. Measures a generated site: overflow and words split mid-word at 320, 768 and 1440, semantics, computed contrast, keyboard focus, content without JavaScript, reduced motion, link validity, weight, and page structure (neighbouring sections with one layout, more than one sticky split). Saves screenshots. |
+| [`check_report.py`](../scripts/check_report.py) | Ships with the skill, in `scripts/`. Checks the agent's final report for the skill's required parts and for overclaiming, and warns when the reference table cites gallery pages instead of sites or no reference was measured with `analyze_site.py`. With `--project`, it also compares the report's seeds with the dealer's draw log (`deals.jsonl`) and a claim to have measured with the `teardown.md` files kept in the project. |
 | [`judge-prompt.md`](judge-prompt.md) | Instructions for a model or human judge. |
 | [`blind_copy.py`](blind_copy.py) | Builds the blinded copies a judge sees: anonymous shuffled folders, comments stripped from the source, `target` removed from `site-check.json`, the brief's Prompt section removed, a leak scan, and the answer key kept outside the judged folder. |
 | [`run_judges.py`](run_judges.py) | Runs the judge prompt on each blinded site, several passes each, in read-only containers, then unblinds and averages them into result files. |
@@ -35,8 +35,8 @@ A first measured batch has also been run: [Plan A](pilots/plan-a/README.md), 18 
 4. **Measure it.**
    ```bash
    pip install playwright && python3 -m playwright install chromium
-   python3 evals/check_site.py runs/saas-landing/baseline-1/site --out evals/out/saas-landing/baseline-1
-   python3 evals/check_report.py runs/saas-landing/baseline-1/report.md --project runs/saas-landing/baseline-1/work
+   python3 scripts/check_site.py runs/saas-landing/baseline-1/site --out evals/out/saas-landing/baseline-1
+   python3 scripts/check_report.py runs/saas-landing/baseline-1/report.md --project runs/saas-landing/baseline-1/work
    ```
    A site that needs a CDN (for a library) needs network access during the check.
    Then measure how alike the builds are, which needs no judge and is the cheap test of whether the skill moves builds off their defaults:
@@ -103,12 +103,12 @@ python3 evals/convergence.py ../wcwd-runs/plan-a/manifest.json --out ../wcwd-run
 
 **What it isolates.**
 - **The builder's folder.** Each builder works in an empty `work/` folder, and the prompt, results, and notes live beside it. In Docker that folder is all the builder can see.
-- **The skill copy.** For with-skill runs, the skill is installed at `work/.claude/skills/world-class-website-design/`, the way the main README's installation does it. It comes from a git commit, recorded in `plan.json` (uncommitted changes are not included). The copy leaves out `evals/` except `check_site.py`, so the builder cannot read the rubric, the briefs, the judge prompt, or the pilot's sites. The skill's links to the pilot are dead in that copy.
+- **The skill copy.** For with-skill runs, the skill is installed at `work/.claude/skills/world-class-website-design/`, the way the main README's installation does it. It comes from a git commit, recorded in `plan.json` (uncommitted changes are not included). The copy holds what the README's sparse install checks out (the files at the root, `references/`, and `scripts/`) and none of `evals/`, so the builder cannot read the rubric, the briefs, the judge prompt, or the pilots' sites. The skill's links to the pilots point at GitHub, so a builder with web access could still follow them to a pilot's README.
 - **The batch folder.** `prepare` refuses a batch folder inside this repository. Without Docker, it also refuses one with a `CLAUDE.md`, `AGENTS.md`, or project skills in any folder above it.
 
 **Without Docker** (omit `--docker`; `run` then needs `claude` on PATH and no `--env-file`), three things are not controlled:
 - **Your user-level setup.** Your `~/.claude/CLAUDE.md`, user skills, and plugins reach both conditions. That is fair between them, but it is not a clean machine.
-- **Python for the with-skill builder.** The skill tells it to run `python3 evals/check_site.py`, so it needs a `python3` with Playwright on PATH. `prepare` warns if there is none.
+- **Python for the with-skill builder.** The skill tells it to run `python3 scripts/check_site.py`, so it needs a `python3` with Playwright on PATH. `prepare` warns if there is none.
 - **Windows shells.** The allowed commands are written as Bash prefix rules. The first smoke test, on Windows, had nearly every command denied: builders reached for PowerShell and compound commands. Neither build could run a check, so neither was a fair test.
 
 **What it cannot control.**

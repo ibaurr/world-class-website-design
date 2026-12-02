@@ -16,7 +16,7 @@ Limit the project to two families, a display face and a text face, plus an optio
 
 ## The common picks, and how to leave them
 
-**These are the faces generated sites converge on. Do not start here.** In the [pilot](../evals/pilots/studio-portfolio/README.md), two independent builds of one brief chose the same families, and two of the three were on the list that used to open this section. Against the 1,961 families in the Google Fonts catalogue, Instrument Serif ranks 51, Fraunces 61, and Geist 77 (metadata read on 2026-12-01). A short closed list only reinforces a default.
+**These are the faces generated sites converge on. Do not start here.** In the [pilot](https://github.com/ibaurr/world-class-website-design/blob/main/evals/pilots/studio-portfolio/README.md), two independent builds of one brief chose the same families, and two of the three were on the list that used to open this section. Against the 1,961 families in the Google Fonts catalogue, Instrument Serif ranks 51, Fraunces 61, and Geist 77 (metadata read on 2026-12-01). A short closed list only reinforces a default.
 
 Deal from the wider verified pool instead: run `python3 scripts/diverge.py` and follow [diverging from the defaults](divergence.md). Use a row below only when the project's concept earns it, and write down what it gains over the alternatives you were dealt.
 

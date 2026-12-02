@@ -49,7 +49,7 @@ require("SKILL.md", skill, [
     "references/accessibility.md", "references/content-design.md",
     "references/testing-and-qa.md", "references/creative-ambition.md",
     "ambition level", "big idea", "signature moment", "scripts/analyze_site.py",
-    "evals/check_site.py", "could not be measured",
+    "scripts/check_site.py", "could not be measured",
     "references/art-direction.md", "references/templates/brief.md",
     "references/templates/final-report.md", "references/templates/tokens.css",
 ])
@@ -80,7 +80,7 @@ require("Content design", content, [
 require("Testing", testing, [
     "320px", "768px", "1440px", "python3 scripts/check_skill.py",
     "manual", "documentation contract test",
-    "evals/check_site.py", "could not be measured", "heuristics", "does **not** test whether forms work",
+    "scripts/check_site.py", "could not be measured", "heuristics", "does **not** test whether forms work",
     "page structure",
 ])
 require("README", readme, [
@@ -91,6 +91,24 @@ require("README", readme, [
     "references/recipes/README.md", "scripts/sync_recipes.py", "scripts.test_recipes",
 ])
 require("SKILL.md recipes", skill, ["references/recipes/README.md"])
+require("README (install)", readme, [
+    "--sparse", "sparse-checkout set references scripts", "~/.claude/skills/world-class-website-design",
+    "git submodule add", ".gitignore", "empty folder",
+])
+
+# The install checks out only the root files, references/, and scripts/. What the agent reads must not point into the
+# rest: a relative link to evals/ is dead in an installed copy, and a command there cannot run.
+INSTALLED_DOCS = [ROOT / "SKILL.md", *sorted((ROOT / "references").rglob("*.md"))]
+for doc in INSTALLED_DOCS:
+    rel = doc.relative_to(ROOT).as_posix()
+    text = doc.read_text(encoding="utf-8")
+    for target in re.findall(r"\]\(((?:\.\./)*evals/[^)\s]*)\)", text):
+        errors.append(f"{rel}: relative link to {target} is dead in an installed copy; link to GitHub instead")
+    for script in sorted(set(re.findall(r"python3? ((?:evals|scripts)/[\w/.-]+\.py)", text))):
+        if script.startswith("evals/"):
+            errors.append(f"{rel}: tells the agent to run {script}, which is not installed; it belongs in scripts/")
+        elif not (ROOT / script).is_file():
+            errors.append(f"{rel}: tells the agent to run {script}, which does not exist")
 
 # Recipe library: every recipe has the required sections, appears in the index,
 # has a demo page, and its code blocks match that demo exactly.
@@ -184,8 +202,8 @@ for script in sorted([*(ROOT / "scripts").glob("*.py"), *(ROOT / "evals").glob("
 analyze = read("scripts/analyze_site.py")
 if re.search(r"^(import|from)\s+playwright", analyze, re.M):
     errors.append("scripts/analyze_site.py: playwright must be imported lazily inside capture()")
-if re.search(r"^(import|from)\s+playwright", read("evals/check_site.py"), re.M):
-    errors.append("evals/check_site.py: playwright must be imported lazily inside main()")
+if re.search(r"^(import|from)\s+playwright", read("scripts/check_site.py"), re.M):
+    errors.append("scripts/check_site.py: playwright must be imported lazily inside main()")
 if not (ROOT / ".github/workflows/skill-checks.yml").is_file():
     errors.append("Missing GitHub Actions regression workflow")
 

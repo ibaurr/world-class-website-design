@@ -9,9 +9,9 @@ With --project it also checks two claims against the files they should have left
 the dealer's draw log (deals.jsonl), and a claim to have measured references against the teardown.md files kept.
 
 Usage:
-    python3 evals/check_report.py report.md          # human-readable
-    python3 evals/check_report.py report.md --json   # machine-readable
-    python3 evals/check_report.py report.md --project path/to/project
+    python3 scripts/check_report.py report.md          # human-readable
+    python3 scripts/check_report.py report.md --json   # machine-readable
+    python3 scripts/check_report.py report.md --project path/to/project
 
 Exit status is 1 if any check fails (warnings do not fail).
 """

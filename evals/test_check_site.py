@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Browser tests for evals/check_site.py, using a clean and a deliberately broken fixture site, and smaller fixtures for single checks.
+"""Browser tests for scripts/check_site.py, using a clean and a deliberately broken fixture site, and smaller fixtures for single checks.
 
 The checker is only useful if it separates good from bad, so these tests assert the
 exact outcome for every defect planted in evals/fixtures/bad-site and that
@@ -14,6 +14,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))  # check_site and check_report ship with the skill
 import check_site  # noqa: E402
 
 try:

@@ -212,13 +212,12 @@ class Isolation(unittest.TestCase):
             dest = Path(tmp) / "skill"
             n = rb.install_skill(dest, "HEAD")
             self.assertGreater(n, 20)
-            for present in ("SKILL.md", "references/composition.md", "scripts/diverge.py", "scripts/data/font-pool.json",
-                            "evals/check_site.py"):
+            for present in ("SKILL.md", "LICENSE", "references/composition.md", "scripts/diverge.py",
+                            "scripts/data/font-pool.json", "scripts/check_site.py", "scripts/check_report.py"):
                 self.assertTrue((dest / present).is_file(), present)
-            for absent in ("evals/rubric.md", "evals/briefs", "evals/judge-prompt.md", "evals/pilots", "evals/fixtures",
-                           "evals/convergence.py", "evals/run_builds.py"):
+            for absent in ("evals", ".github"):
                 self.assertFalse((dest / absent).exists(), absent)
-            self.assertEqual(sorted(p.name for p in (dest / "evals").iterdir()), ["check_site.py"])
+            self.assertEqual({p.name for p in dest.iterdir() if p.is_dir()}, {"references", "scripts"})
 
 
 @mock.patch.object(rb, "config_above", return_value=[])  # the developer's own folders may hold a CLAUDE.md

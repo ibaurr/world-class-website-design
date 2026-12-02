@@ -20,11 +20,11 @@ A critical blocker includes an inaccessible primary flow, a broken route/form, m
 
 ## Run the site checker
 
-`evals/check_site.py` (in this skill's folder) automates the measurable parts of steps 2, 4, and 5. Run it once the first version renders, fix what it finds, and run it again.
+`scripts/check_site.py` (in this skill's folder) automates the measurable parts of steps 2, 4, and 5. Run it once the first version renders, fix what it finds, and run it again.
 
 ```bash
-python3 evals/check_site.py path/to/site --out qa/site-check            # a folder containing index.html
-python3 evals/check_site.py http://localhost:3000 --out qa/site-check   # a running dev server
+python3 scripts/check_site.py path/to/site --out qa/site-check            # a folder containing index.html
+python3 scripts/check_site.py http://localhost:3000 --out qa/site-check   # a running dev server
 ```
 
 It needs Playwright (`pip install playwright && python3 -m playwright install chromium`). If it cannot be installed, say so in the report and perform those checks by hand; do not claim they passed.

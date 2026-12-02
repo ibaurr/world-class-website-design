@@ -11,8 +11,8 @@ and several checks are heuristics (marked in each detail). Use it as evidence
 for evals/rubric.md alongside the screenshots it saves, never in place of them.
 
 Usage:
-    python3 evals/check_site.py path/to/site --out evals/out/my-run
-    python3 evals/check_site.py https://example.com --out evals/out/ref
+    python3 scripts/check_site.py path/to/site --out evals/out/my-run
+    python3 scripts/check_site.py https://example.com --out evals/out/ref
 
 Requires: pip install playwright && python3 -m playwright install chromium
 Exit status is 1 when a critical blocker is found.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline tests for evals/check_report.py and evals/aggregate.py (no browser needed)."""
+"""Offline tests for scripts/check_report.py and evals/aggregate.py (no browser needed)."""
 import contextlib
 import io
 import json
@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))  # check_site and check_report ship with the skill
 import aggregate  # noqa: E402
 import check_report as cr  # noqa: E402
 

@@ -15,7 +15,7 @@ Three steps, each its own command:
             conditions. SPENDS MONEY. Each run is capped by --max-budget-usd, the same cap for both conditions.
   collect   Reads the results: status, cost, time, tokens, permission denials, and whether a site was built. Writes
             costs.md, runs.json, each builder's report, and the manifests evals/convergence.py and evals/blind_copy.py
-            take. With --check-sites it also runs evals/check_site.py on each built site.
+            take. With --check-sites it also runs scripts/check_site.py on each built site.
 
 Usage (the defaults are Plan A: three briefs, three runs each, two conditions, eighteen builds):
     python3 evals/run_builds.py prepare ../wcwd-runs/plan-a              # or add --docker wcwd-builder (recommended)
@@ -65,9 +65,10 @@ PLAN_A_BRIEFS = ("studio-portfolio", "local-business", "docs-product")  # three 
 DEFAULT_MODEL = "claude-sonnet-5-5"  # the pilot's builder model
 DEFAULT_BUDGET_USD = 5.0  # about three to six times the pilot's with-skill build; a cap, not an estimate
 DEFAULT_TIMEOUT_MIN = 60
-# What the skill copy keeps from evals/: the checker SKILL.md tells the builder to run. Everything else there is
-# scoring material (rubric, briefs, judge prompt), the pilot (with full sites for one of the briefs), or test tooling.
-EVALS_KEPT = ("evals/check_site.py",)
+# What the skill copy holds besides the files at the repository's root: the same folders the README's sparse install
+# checks out, so a with-skill builder gets what a user gets. evals/ is left out: it holds the scoring material
+# (rubric, briefs, judge prompt), the pilots (with every site they built), and test tooling.
+INSTALLED_DIRS = ("references", "scripts")
 # Agent configuration a builder would pick up from a folder above its working folder.
 ANCESTOR_CONFIG = ("CLAUDE.md", "CLAUDE.local.md", "AGENTS.md", ".claude/skills", ".claude/settings.json",
                    ".claude/settings.local.json", ".claude/agents", ".claude/commands", ".agents/skills")
@@ -322,15 +323,11 @@ def git(*args: str, repo: Path = REPO) -> bytes:
 
 
 def install_skill(dest: Path, commit: str, repo: Path = REPO) -> int:
-    """Extract the skill at `commit` into dest, as a git clone of it would be, minus the evals/ scoring material."""
+    """Extract the skill at `commit` into dest as the README's sparse install checks it out: the files at the root,
+    and the INSTALLED_DIRS folders."""
     archive = tarfile.open(fileobj=io.BytesIO(git("archive", "--format=tar", commit, repo=repo)))
-    keep = []
-    for member in archive.getmembers():
-        name = member.name
-        if name == "evals" or name.startswith("evals/"):
-            if name not in EVALS_KEPT and name != "evals":
-                continue
-        keep.append(member)
+    keep = [m for m in archive.getmembers()
+            if ("/" not in m.name and m.isfile()) or m.name.split("/", 1)[0] in INSTALLED_DIRS]
     dest.mkdir(parents=True, exist_ok=True)
     archive.extractall(dest, members=keep, filter="data")
     return sum(m.isfile() for m in keep)
@@ -345,7 +342,7 @@ def tool_version(cmd: list[str]) -> str | None:
 
 
 def preflight_python() -> str | None:
-    """SKILL.md tells the builder to run `python3 evals/check_site.py`, which needs Playwright. Without it the
+    """SKILL.md tells the builder to run `python3 scripts/check_site.py`, which needs Playwright. Without it the
     with-skill builder cannot run its checker, which changes what is being compared."""
     for exe in ("python3", "python"):
         path = shutil.which(exe)
@@ -360,7 +357,7 @@ def preflight_python() -> str | None:
         if ok:
             return ("`python3` is not on PATH, only `python`. The skill's instructions say `python3`; the builder will "
                     "usually adapt, but put a python3 with Playwright on PATH to avoid wasting its turns.")
-    return ("no Python with Playwright on PATH. With-skill builders will not be able to run evals/check_site.py. "
+    return ("no Python with Playwright on PATH. With-skill builders will not be able to run scripts/check_site.py. "
             "Install it (pip install playwright && python -m playwright install chromium) before `run`.")
 
 
@@ -434,7 +431,7 @@ def prepare(root: Path, briefs: list[str], runs: int, seed: int, model: str, bud
         "skill_commit": full,
         "skill_tree_dirty": dirty,
         "skill_files_installed": files_installed,
-        "evals_kept_in_skill_copy": list(EVALS_KEPT),
+        "skill_copy_dirs": list(INSTALLED_DIRS),
         "model": model,
         "max_budget_usd": budget,
         "seed": seed,
@@ -557,7 +554,7 @@ def collect(root: Path, check_sites: bool = False, python: str = sys.executable)
         for r in done:
             out = root / "checks" / r["brief"] / f"{r['condition']}-{r['run']}"
             if not (out / "site-check.json").is_file():
-                subprocess.run([python, str(REPO / "evals" / "check_site.py"), str(root / r["dir"] / "work" / "site"),
+                subprocess.run([python, str(REPO / "scripts" / "check_site.py"), str(root / r["dir"] / "work" / "site"),
                                 "--out", str(out)], check=False)
     manifest = {"runs": [{"brief": r["brief"], "condition": r["condition"], "run": r["run"], "site": f"{r['dir']}/work/site"}
                          for r in done]}
@@ -602,7 +599,7 @@ def main(argv: list[str] | None = None) -> int:
                    help="Docker runs: file with CLAUDE_CODE_OAUTH_TOKEN=... or ANTHROPIC_API_KEY=... for the containers")
     c = sub.add_parser("collect", help="summarize costs and write the manifests")
     c.add_argument("root", type=Path)
-    c.add_argument("--check-sites", action="store_true", help="also run evals/check_site.py on each built site (needs Playwright)")
+    c.add_argument("--check-sites", action="store_true", help="also run scripts/check_site.py on each built site (needs Playwright)")
     args = ap.parse_args(argv)
 
     try:

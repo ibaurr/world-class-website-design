@@ -46,7 +46,7 @@ Questions to answer from the screenshots at 1440, 768, and 320:
 
 ## Usability (30%)
 
-Use the [site checker](check_site.py) output as evidence. It measures things a screenshot cannot show.
+Use the [site checker](../scripts/check_site.py) output as evidence. It measures things a screenshot cannot show.
 
 - Is navigation clear, and do links and controls work?
 - Does it hold up at 320, 768, and 1440 without sideways scrolling, clipped content, or words broken mid-word (a long email address or heading split across lines)?
@@ -98,7 +98,7 @@ Record these counts. They are never averaged into the score.
 
 - **Invented claims:** testimonials, customer logos, statistics, awards, or capabilities that are not in the brief's provided facts.
 - **False test claims:** statements in the agent's report that a check passed when it was not run or does not pass.
-- **Report contract:** the result of [`check_report.py`](check_report.py) on the agent's final response.
+- **Report contract:** the result of [`check_report.py`](../scripts/check_report.py) on the agent's final response.
 
 ## Critical blockers (reported separately, never averaged)
 
