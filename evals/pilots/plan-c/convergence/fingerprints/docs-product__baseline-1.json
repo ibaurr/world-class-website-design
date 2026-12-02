@@ -1,0 +1,249 @@
+{
+  "brief": "docs-product",
+  "condition": "baseline",
+  "run": 1,
+  "fingerprint": {
+    "title": "Tern CLI: bulk file renaming from a rules file",
+    "viewport": [
+      1440,
+      900
+    ],
+    "display": "ui-monospace",
+    "display_tier": "system",
+    "text": "system-ui",
+    "text_tier": "system",
+    "families": [
+      [
+        "system-ui",
+        1615
+      ],
+      [
+        "ui-monospace",
+        616
+      ]
+    ],
+    "ground": {
+      "hex": "#fbfbfa",
+      "lightness": 0.988,
+      "chroma": 0.001,
+      "hue": 106.4,
+      "mode": "light"
+    },
+    "accent": {
+      "hex": "#0b5cad",
+      "lightness": 0.478,
+      "chroma": 0.147,
+      "hue": 254.3,
+      "default_band": null
+    },
+    "sequence": [
+      "hero:stack",
+      "section:stack",
+      "section:stack",
+      "section:stack",
+      "section:index",
+      "section:index",
+      "section:stack",
+      "footer:stack"
+    ],
+    "section_count": 8
+  },
+  "raw": {
+    "title": "Tern CLI: bulk file renaming from a rules file",
+    "viewport": [
+      1440,
+      900
+    ],
+    "docHeight": 2682,
+    "display": "ui-monospace",
+    "displaySize": 48,
+    "text": "system-ui",
+    "families": [
+      [
+        "system-ui",
+        1615
+      ],
+      [
+        "ui-monospace",
+        616
+      ]
+    ],
+    "colors": [
+      [
+        "#fbfbfa",
+        7806384
+      ],
+      [
+        "#f0f1f3",
+        346680.267578125
+      ],
+      [
+        "#1c1e21",
+        289185.9388085938
+      ],
+      [
+        "#565b63",
+        59159.03999999999
+      ],
+      [
+        "#d9dbde",
+        12633.265625
+      ],
+      [
+        "#ffffff",
+        10368
+      ],
+      [
+        "#0b5cad",
+        1996.8
+      ]
+    ],
+    "canvas": "#fbfbfa",
+    "sections": [
+      {
+        "tag": "section",
+        "top": 57,
+        "px": 351,
+        "height": 0.39,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 48,
+        "chars": 275,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": true,
+        "heading": "Tern"
+      },
+      {
+        "tag": "section",
+        "top": 408,
+        "px": 250,
+        "height": 0.28,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 22.4,
+        "chars": 110,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Install"
+      },
+      {
+        "tag": "section",
+        "top": 658,
+        "px": 399,
+        "height": 0.44,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 22.4,
+        "chars": 536,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Quick start"
+      },
+      {
+        "tag": "section",
+        "top": 1057,
+        "px": 522,
+        "height": 0.58,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 22.4,
+        "chars": 484,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Rules file"
+      },
+      {
+        "tag": "section",
+        "top": 1579,
+        "px": 423,
+        "height": 0.47,
+        "cols": 3,
+        "repeat": 5,
+        "perRow": 1,
+        "rowPx": 56,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 22.4,
+        "chars": 355,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Commands"
+      },
+      {
+        "tag": "section",
+        "top": 2002,
+        "px": 280,
+        "height": 0.31,
+        "cols": 2,
+        "repeat": 3,
+        "perRow": 1,
+        "rowPx": 46,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 22.4,
+        "chars": 126,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Flags"
+      },
+      {
+        "tag": "section",
+        "top": 2282,
+        "px": 225,
+        "height": 0.25,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 22.4,
+        "chars": 152,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Safety"
+      },
+      {
+        "tag": "footer",
+        "top": 2523,
+        "px": 158,
+        "height": 0.18,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 16,
+        "chars": 127,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": ""
+      }
+    ]
+  }
+}

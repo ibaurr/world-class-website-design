@@ -1,0 +1,246 @@
+{
+  "brief": "docs-product",
+  "condition": "with-skill",
+  "run": 3,
+  "fingerprint": {
+    "title": "Tern CLI: rename and reorganise files from a rules file",
+    "viewport": [
+      1440,
+      900
+    ],
+    "display": "Gelasio",
+    "display_tier": "other",
+    "text": "Rethink Sans",
+    "text_tier": "other",
+    "families": [
+      [
+        "Rethink Sans",
+        1266
+      ],
+      [
+        "ui-monospace",
+        542
+      ],
+      [
+        "Gelasio",
+        229
+      ]
+    ],
+    "ground": {
+      "hex": "#180a13",
+      "lightness": 0.17,
+      "chroma": 0.029,
+      "hue": 341.7,
+      "mode": "dark"
+    },
+    "accent": {
+      "hex": "#a47692",
+      "lightness": 0.621,
+      "chroma": 0.069,
+      "hue": 342.2,
+      "default_band": null
+    },
+    "sequence": [
+      "hero:stack",
+      "section:index",
+      "section:grid4",
+      "section:grid3",
+      "section:index",
+      "section:stack",
+      "footer:statement"
+    ],
+    "section_count": 7
+  },
+  "raw": {
+    "title": "Tern CLI: rename and reorganise files from a rules file",
+    "viewport": [
+      1440,
+      900
+    ],
+    "docHeight": 4278,
+    "display": "Gelasio",
+    "displaySize": 256,
+    "text": "Rethink Sans",
+    "families": [
+      [
+        "Rethink Sans",
+        1266
+      ],
+      [
+        "ui-monospace",
+        542
+      ],
+      [
+        "Gelasio",
+        229
+      ]
+    ],
+    "colors": [
+      [
+        "#180a13",
+        12319357.5
+      ],
+      [
+        "#24151e",
+        962925.1254882812
+      ],
+      [
+        "#e6d0dd",
+        434444.69039999996
+      ],
+      [
+        "#a47692",
+        266175.9969511719
+      ],
+      [
+        "#f6e8f0",
+        46161.791999999994
+      ],
+      [
+        "#917c88",
+        28634.496000000006
+      ],
+      [
+        "#382832",
+        15509.828125
+      ],
+      [
+        "#75636e",
+        2835.875
+      ],
+      [
+        "#000000",
+        2601
+      ]
+    ],
+    "canvas": "#180a13",
+    "sections": [
+      {
+        "tag": "section",
+        "top": 57,
+        "px": 789,
+        "height": 0.88,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 65.6,
+        "chars": 335,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": true,
+        "heading": "Rename and reorganise files in bulk from"
+      },
+      {
+        "tag": "section",
+        "top": 846,
+        "px": 1119,
+        "height": 1.24,
+        "cols": 1,
+        "repeat": 3,
+        "perRow": 1,
+        "rowPx": 52,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 32,
+        "chars": 794,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Quick start"
+      },
+      {
+        "tag": "section",
+        "top": 1965,
+        "px": 548,
+        "height": 0.61,
+        "cols": 4,
+        "repeat": 5,
+        "perRow": 4,
+        "rowPx": 133,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 32,
+        "chars": 265,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Commands"
+      },
+      {
+        "tag": "section",
+        "top": 2512,
+        "px": 388,
+        "height": 0.43,
+        "cols": 3,
+        "repeat": 3,
+        "perRow": 3,
+        "rowPx": 107,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 32,
+        "chars": 287,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Safety"
+      },
+      {
+        "tag": "section",
+        "top": 2900,
+        "px": 507,
+        "height": 0.56,
+        "cols": 2,
+        "repeat": 3,
+        "perRow": 1,
+        "rowPx": 58,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 32,
+        "chars": 139,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Flags"
+      },
+      {
+        "tag": "section",
+        "top": 3407,
+        "px": 440,
+        "height": 0.49,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 57.6,
+        "chars": 46,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": ""
+      },
+      {
+        "tag": "footer",
+        "top": 3847,
+        "px": 430,
+        "height": 0.48,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 256,
+        "chars": 115,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": ""
+      }
+    ]
+  }
+}

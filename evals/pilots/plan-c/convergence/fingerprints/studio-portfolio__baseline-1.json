@@ -1,0 +1,192 @@
+{
+  "brief": "studio-portfolio",
+  "condition": "baseline",
+  "run": 1,
+  "fingerprint": {
+    "title": "Hollow Oak Studio \u2014 Quiet things that are hard to forget",
+    "viewport": [
+      1440,
+      900
+    ],
+    "display": "Georgia",
+    "display_tier": "system",
+    "text": "Iowan Old Style",
+    "text_tier": "system",
+    "families": [
+      [
+        "Iowan Old Style",
+        1174
+      ],
+      [
+        "Georgia",
+        17
+      ]
+    ],
+    "ground": {
+      "hex": "#efe7d6",
+      "lightness": 0.93,
+      "chroma": 0.024,
+      "hue": 85.8,
+      "mode": "light"
+    },
+    "accent": {
+      "hex": "#9c4422",
+      "lightness": 0.497,
+      "chroma": 0.127,
+      "hue": 40.4,
+      "default_band": "peach, terracotta, and orange"
+    },
+    "sequence": [
+      "hero:multi",
+      "section:rows-split",
+      "section:grid3",
+      "section:statement",
+      "footer:stack"
+    ],
+    "section_count": 5
+  },
+  "raw": {
+    "title": "Hollow Oak Studio \u2014 Quiet things that are hard to forget",
+    "viewport": [
+      1440,
+      900
+    ],
+    "docHeight": 4954,
+    "display": "Georgia",
+    "displaySize": 124,
+    "text": "Iowan Old Style",
+    "families": [
+      [
+        "Iowan Old Style",
+        1174
+      ],
+      [
+        "Georgia",
+        17
+      ]
+    ],
+    "colors": [
+      [
+        "#efe7d6",
+        14366621.335250001
+      ],
+      [
+        "#231a12",
+        1602953.2497246095
+      ],
+      [
+        "#9c4422",
+        85717.34400000001
+      ],
+      [
+        "#17120e",
+        60299.885009765625
+      ],
+      [
+        "#5a3d24",
+        31496.54399999999
+      ],
+      [
+        "#ffffff",
+        11683.75
+      ],
+      [
+        "#e08a5c",
+        1327.1039999999998
+      ]
+    ],
+    "canvas": "#efe7d6",
+    "sections": [
+      {
+        "tag": "section",
+        "top": 64,
+        "px": 796,
+        "height": 0.88,
+        "cols": 3,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 115.2,
+        "chars": 311,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": true,
+        "heading": "We make quiet things that are hard to fo"
+      },
+      {
+        "tag": "section",
+        "top": 860,
+        "px": 2774,
+        "height": 3.08,
+        "cols": 2,
+        "repeat": 4,
+        "perRow": 1,
+        "rowPx": 650,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 124,
+        "chars": 575,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Selected work"
+      },
+      {
+        "tag": "section",
+        "top": 3634,
+        "px": 527,
+        "height": 0.59,
+        "cols": 3,
+        "repeat": 3,
+        "perRow": 3,
+        "rowPx": 148,
+        "stickySide": false,
+        "band": true,
+        "maxFont": 48,
+        "chars": 151,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "What we do"
+      },
+      {
+        "tag": "section",
+        "top": 4161,
+        "px": 718,
+        "height": 0.8,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 96,
+        "chars": 83,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Have something quiet in mind?"
+      },
+      {
+        "tag": "footer",
+        "top": 4879,
+        "px": 75,
+        "height": 0.08,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 15.2,
+        "chars": 76,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": ""
+      }
+    ]
+  }
+}

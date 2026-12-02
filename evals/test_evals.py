@@ -59,8 +59,13 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(statuses(GOOD_REPORT)["reference-measured"], "warn")
         measured = GOOD_REPORT + "I measured both references with `scripts/analyze_site.py`."
         self.assertEqual(statuses(measured)["reference-measured"], "pass")
-        for denial in ("I did not run `analyze_site.py`.", "I didn't run the teardown script.", "No teardown was possible."):
+        for denial in ("I did not run `analyze_site.py`.", "I didn't run the teardown script.", "No teardown was possible.",
+                       "I did not run the skill's teardown script.", "I did not run `analyze_site.py` teardowns on any reference."):
             self.assertEqual(statuses(GOOD_REPORT + denial)["reference-measured"], "warn", denial)
+        # Wordings from Plan C reports that do claim a measurement, including a "not" that governs something else.
+        for claim in ("The three sites were measured with `scripts/analyze_site.py`, but I only read their numbers, not their screenshots.",
+                      "I ran the measuring script on two bakery sites.", "These were measured with the skill's site analyser."):
+            self.assertEqual(statuses(GOOD_REPORT + claim)["reference-measured"], "pass", claim)
         local = GOOD_REPORT.replace("https://example.com", "local brief") + "No external reference verified."
         self.assertNotIn("reference-measured", statuses(local))
 

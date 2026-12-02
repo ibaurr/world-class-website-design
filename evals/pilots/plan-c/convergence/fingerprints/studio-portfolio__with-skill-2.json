@@ -1,0 +1,215 @@
+{
+  "brief": "studio-portfolio",
+  "condition": "with-skill",
+  "run": 2,
+  "fingerprint": {
+    "title": "Hollow Oak Studio \u2014 quiet things that are hard to forget",
+    "viewport": [
+      1440,
+      900
+    ],
+    "display": "Azeret Mono",
+    "display_tier": "other",
+    "text": "Literata",
+    "text_tier": "other",
+    "families": [
+      [
+        "Literata",
+        1402
+      ],
+      [
+        "Azeret Mono",
+        818
+      ]
+    ],
+    "ground": {
+      "hex": "#130f07",
+      "lightness": 0.171,
+      "chroma": 0.017,
+      "hue": 85.0,
+      "mode": "dark"
+    },
+    "accent": {
+      "hex": "#aa7582",
+      "lightness": 0.62,
+      "chroma": 0.069,
+      "hue": 3.2,
+      "default_band": null
+    },
+    "sequence": [
+      "hero:grid4",
+      "section:grid2",
+      "section:split-sticky",
+      "section:index",
+      "section:statement",
+      "footer:multi"
+    ],
+    "section_count": 6
+  },
+  "raw": {
+    "title": "Hollow Oak Studio \u2014 quiet things that are hard to forget",
+    "viewport": [
+      1440,
+      900
+    ],
+    "docHeight": 5956,
+    "display": "Azeret Mono",
+    "displaySize": 102.4,
+    "text": "Literata",
+    "families": [
+      [
+        "Literata",
+        1402
+      ],
+      [
+        "Azeret Mono",
+        818
+      ]
+    ],
+    "colors": [
+      [
+        "#130f07",
+        19150998.984375
+      ],
+      [
+        "#312d25",
+        2018033.65625
+      ],
+      [
+        "#1e1a12",
+        1304953.0588378906
+      ],
+      [
+        "#dfd7c5",
+        752786.952
+      ],
+      [
+        "#aa7582",
+        87920.82175
+      ],
+      [
+        "#8a8272",
+        39526.79999999999
+      ],
+      [
+        "#6a665c",
+        5395.65625
+      ],
+      [
+        "#000000",
+        1764
+      ]
+    ],
+    "canvas": "#130f07",
+    "sections": [
+      {
+        "tag": "section",
+        "top": 81,
+        "px": 914,
+        "height": 1.02,
+        "cols": 6,
+        "repeat": 4,
+        "perRow": 4,
+        "rowPx": 373,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 72,
+        "chars": 254,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": true,
+        "heading": "We make quiet things that are hard to fo"
+      },
+      {
+        "tag": "section",
+        "top": 995,
+        "px": 2157,
+        "height": 2.4,
+        "cols": 2,
+        "repeat": 4,
+        "perRow": 2,
+        "rowPx": 803,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 52,
+        "chars": 693,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Four projects, each built around one ide"
+      },
+      {
+        "tag": "section",
+        "top": 3153,
+        "px": 967,
+        "height": 1.07,
+        "cols": 2,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": true,
+        "band": false,
+        "maxFont": 52,
+        "chars": 574,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Four people, in a coastal town."
+      },
+      {
+        "tag": "section",
+        "top": 4120,
+        "px": 742,
+        "height": 0.82,
+        "cols": 2,
+        "repeat": 3,
+        "perRow": 1,
+        "rowPx": 137,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 24,
+        "chars": 364,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Services"
+      },
+      {
+        "tag": "section",
+        "top": 4862,
+        "px": 897,
+        "height": 1,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 102.4,
+        "chars": 123,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Open for projects from January."
+      },
+      {
+        "tag": "footer",
+        "top": 5759,
+        "px": 197,
+        "height": 0.22,
+        "cols": 6,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 14,
+        "chars": 155,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": ""
+      }
+    ]
+  }
+}

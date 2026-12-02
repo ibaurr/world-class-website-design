@@ -1,0 +1,154 @@
+{
+  "brief": "docs-product",
+  "condition": "baseline",
+  "run": 2,
+  "fingerprint": {
+    "title": "Tern CLI: bulk file renaming from a plain-text rules file",
+    "viewport": [
+      1440,
+      900
+    ],
+    "display": "system-ui",
+    "display_tier": "system",
+    "text": "system-ui",
+    "text_tier": "system",
+    "families": [
+      [
+        "system-ui",
+        1557
+      ],
+      [
+        "ui-monospace",
+        427
+      ]
+    ],
+    "ground": {
+      "hex": "#fbfbf9",
+      "lightness": 0.988,
+      "chroma": 0.003,
+      "hue": 106.4,
+      "mode": "light"
+    },
+    "accent": {
+      "hex": "#0b5cad",
+      "lightness": 0.478,
+      "chroma": 0.147,
+      "hue": 254.3,
+      "default_band": null
+    },
+    "sequence": [
+      "hero:stack",
+      "section:split-sticky",
+      "footer:stack"
+    ],
+    "section_count": 3
+  },
+  "raw": {
+    "title": "Tern CLI: bulk file renaming from a plain-text rules file",
+    "viewport": [
+      1440,
+      900
+    ],
+    "docHeight": 2641,
+    "display": "system-ui",
+    "displaySize": 40,
+    "text": "system-ui",
+    "families": [
+      [
+        "system-ui",
+        1557
+      ],
+      [
+        "ui-monospace",
+        427
+      ]
+    ],
+    "colors": [
+      [
+        "#fbfbf9",
+        7700125.5
+      ],
+      [
+        "#1c1f23",
+        278721.05471999996
+      ],
+      [
+        "#f0f1ed",
+        270569.3916015625
+      ],
+      [
+        "#555b63",
+        65254.621439999995
+      ],
+      [
+        "#d9dbd6",
+        5897.21875
+      ],
+      [
+        "#0b5cad",
+        5465.02880859375
+      ],
+      [
+        "#ffffff",
+        2304
+      ]
+    ],
+    "canvas": "#fbfbf9",
+    "sections": [
+      {
+        "tag": "section",
+        "top": 53,
+        "px": 439,
+        "height": 0.49,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 40,
+        "chars": 302,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": true,
+        "heading": "Rename and reorganise files in bulk from"
+      },
+      {
+        "tag": "div",
+        "top": 492,
+        "px": 2057,
+        "height": 2.29,
+        "cols": 3,
+        "repeat": 6,
+        "perRow": 1,
+        "rowPx": 285,
+        "stickySide": true,
+        "band": false,
+        "maxFont": 23.2,
+        "chars": 1580,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Quick start"
+      },
+      {
+        "tag": "footer",
+        "top": 2548,
+        "px": 92,
+        "height": 0.1,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 15.2,
+        "chars": 36,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": ""
+      }
+    ]
+  }
+}

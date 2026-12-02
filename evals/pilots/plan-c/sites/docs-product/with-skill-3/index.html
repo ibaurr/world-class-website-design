@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tern CLI: rename and reorganise files from a rules file</title>
+<meta name="description" content="Tern is a command-line tool that renames and reorganises files in bulk from a plain-text rules file. Install it, plan, apply, undo.">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:wght@500;600&family=Rethink+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Tern, top of page">tern</a>
+    <nav aria-label="Page sections">
+      <ul>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#quick-start">Quick start</a></li>
+        <li><a href="#commands">Commands</a></li>
+        <li><a href="#safety">Safety</a></li>
+        <li><a href="#flags">Flags</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap" id="top" aria-labelledby="h-hero">
+    <p class="eyebrow">Tern CLI &middot; macOS, Linux, Windows</p>
+    <h1 id="h-hero">Rename and reorganise files in bulk from a plain-text rules file.</h1>
+    <p class="lede">Write the rules once. Preview the result with <code>tern plan</code>. Apply it, and reverse it with <code>tern undo</code> if it is wrong.</p>
+
+    <div id="install" class="install">
+      <h2 class="label">Install</h2>
+      <figure class="code" data-copy>
+        <figcaption class="code-head"><span>Shell</span></figcaption>
+        <pre tabindex="0"><code>npm install --global tern-cli</code></pre>
+      </figure>
+      <p class="note">Also available as a single downloaded binary. Next: <a href="#quick-start">run the four-command quick start</a>.</p>
+    </div>
+  </section>
+
+  <section class="read wrap" id="quick-start" aria-labelledby="h-quick">
+    <h2 id="h-quick">Quick start</h2>
+    <p class="opening">Four commands take you from an empty directory to renamed files, and back again if you change your mind.</p>
+    <figure class="code" data-copy>
+      <figcaption class="code-head"><span>Shell</span></figcaption>
+<pre tabindex="0"><code>tern init              # creates tern.rules in the current directory
+tern plan              # shows what would change, without changing anything
+tern apply             # applies the plan
+tern undo              # reverses the last apply</code></pre>
+    </figure>
+
+    <h3>The rules file</h3>
+    <p><code>tern init</code> creates <code>tern.rules</code>. It is plain text. Each rule says which files to match, what to rename them to, and where to move them.</p>
+    <figure class="code" data-copy>
+      <figcaption class="code-head"><span>tern.rules</span></figcaption>
+<pre tabindex="0"><code>match: "*.jpeg"
+rename: "{date}-{name}.jpg"
+move-to: "photos/{year}/"</code></pre>
+    </figure>
+    <dl class="gloss">
+      <div><dt><code>match</code></dt><dd>Which files the rule applies to.</dd></div>
+      <div><dt><code>rename</code></dt><dd>The new file name.</dd></div>
+      <div><dt><code>move-to</code></dt><dd>The directory the file is moved into.</dd></div>
+    </dl>
+    <p>Not sure why a file was or was not touched? Run <code>tern explain &lt;file&gt;</code> to see which rule matched it and why.</p>
+  </section>
+
+  <section class="commands wrap" id="commands" aria-labelledby="h-cmd">
+    <h2 id="h-cmd">Commands</h2>
+    <ul class="grid">
+      <li><code class="cmd">tern init</code><p>Creates <code>tern.rules</code> in the current directory.</p></li>
+      <li><code class="cmd">tern plan</code><p>Shows what would change, without changing anything.</p></li>
+      <li><code class="cmd">tern apply</code><p>Applies the plan. Writes an undo log first.</p></li>
+      <li><code class="cmd">tern undo</code><p>Reverses the last apply.</p></li>
+      <li><code class="cmd">tern explain &lt;file&gt;</code><p>Shows which rule matched a file, and why.</p></li>
+    </ul>
+  </section>
+
+  <section class="safety wrap" id="safety" aria-labelledby="h-safe">
+    <h2 id="h-safe">Safety</h2>
+    <div class="cols">
+      <div>
+        <h3><code>plan</code> never touches files</h3>
+        <p>Use it as often as you like. <code>--dry-run</code> is an alias for <code>plan</code>.</p>
+      </div>
+      <div>
+        <h3><code>apply</code> writes an undo log first</h3>
+        <p>Every apply records how to reverse itself before it changes anything.</p>
+      </div>
+      <div>
+        <h3><code>undo</code> reverses the last apply</h3>
+        <p>One command returns the files from the most recent apply to where they were.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="flags wrap" id="flags" aria-labelledby="h-flags">
+    <h2 id="h-flags">Flags</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="h-flags">
+      <table>
+        <thead><tr><th scope="col">Flag</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>--dry-run</code></th><td>Alias for <code>plan</code>.</td></tr>
+          <tr><th scope="row"><code>--verbose</code></th><td>Prints more detail while the command runs.</td></tr>
+          <tr><th scope="row"><code>--config &lt;path&gt;</code></th><td>Uses the rules file at <code>&lt;path&gt;</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pull wrap" aria-label="Summary">
+    <p>Plan first. Apply second. Undo if you need to.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="wordmark" aria-hidden="true">tern</p>
+    <ul>
+      <li><a href="#install">Install</a></li>
+      <li><a href="#quick-start">Quick start</a></li>
+      <li><a href="#commands">Commands</a></li>
+      <li><a href="#top">Back to top</a></li>
+    </ul>
+    <p class="fine">Tern is released under the MIT licence. Runs on macOS, Linux, and Windows.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salt &amp; Ember Bakehouse · 14 Mill Lane, Harbourtown</title>
+  <meta name="description" content="Salt &amp; Ember Bakehouse: a neighbourhood bakery with a small seated cafe at 14 Mill Lane, Harbourtown. Open Tuesday to Sunday. Slow dough, hot oven.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="#top" aria-label="Salt and Ember Bakehouse, back to top">Salt <em>&amp;</em> Ember</a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="#visit">Hours</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#preorder">Pre-order</a></li>
+          <li><a href="#find">Find us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap">
+        <p class="eyebrow">Salt &amp; Ember Bakehouse</p>
+        <h1 id="hero-title">Slow dough,<br> hot oven.</h1>
+        <p class="lede">A neighbourhood bakery with a small seated cafe. Come in for bread, stay for a coffee.</p>
+        <p class="hero-facts">
+          <span>14 Mill Lane, Harbourtown</span>
+          <span>Open Tuesday to Sunday · closed Monday</span>
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#preorder">Pre-order for pick-up</a>
+          <a class="btn btn-ghost" href="tel:5550142">Call 555 0142</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="visit" aria-labelledby="visit-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <h2 id="visit-title">When we’re open</h2>
+          <p>The oven is on early. On Monday it gets a rest, and so do we.</p>
+        </header>
+        <table class="spec reveal">
+          <caption class="sr-only">Opening hours</caption>
+          <thead class="sr-only"><tr><th scope="col">Day</th><th scope="col">Hours</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Tuesday to Friday</th><td><time>7:30</time> to <time>16:00</time></td></tr>
+            <tr><th scope="row">Saturday</th><td><time>8:00</time> to <time>15:00</time></td></tr>
+            <tr><th scope="row">Sunday</th><td><time>8:00</time> to <time>13:00</time></td></tr>
+            <tr class="is-closed"><th scope="row">Monday</th><td>Closed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="menu" aria-labelledby="menu-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <h2 id="menu-title">What’s on the counter</h2>
+          <p>A few favourites. Want something set aside? <a href="#preorder">Pre-order it</a>.</p>
+        </header>
+        <div class="menu-groups">
+          <div class="reveal">
+            <h3>From the oven</h3>
+            <ul class="menu">
+              <li>
+                <div class="menu-line"><span class="item">Sourdough loaf</span><span class="price">6.50</span></div>
+                <p class="desc">24-hour ferment</p>
+              </li>
+              <li><div class="menu-line"><span class="item">Cardamom bun</span><span class="price">3.75</span></div></li>
+              <li><div class="menu-line"><span class="item">Seeded rye</span><span class="price">7.00</span></div></li>
+              <li><div class="menu-line"><span class="item">Salted caramel tart</span><span class="price">4.50</span></div></li>
+            </ul>
+          </div>
+          <div class="reveal">
+            <h3>To drink</h3>
+            <ul class="menu">
+              <li><div class="menu-line"><span class="item">Filter coffee</span><span class="price">3.00</span></div></li>
+              <li><div class="menu-line"><span class="item">Flat white</span><span class="price">3.80</span></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="preorder" aria-labelledby="preorder-title">
+      <div class="wrap narrow">
+        <header class="section-head reveal">
+          <h2 id="preorder-title">Pre-order for pick-up</h2>
+          <p>Tell us what you’d like and when you’ll collect it. We take pre-orders until <strong>18:00 the day before</strong>.</p>
+        </header>
+
+        <div id="error-summary" class="error-summary" role="alert" tabindex="-1" hidden>
+          <h3 id="error-title">Nearly there. Please check these:</h3>
+          <ul id="error-list"></ul>
+        </div>
+
+        <form id="preorder-form" class="form" novalidate>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err">
+            <p class="err" id="name-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="phone-err">
+            <p class="err" id="phone-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="date">Pick-up date</label>
+            <p class="hint" id="date-hint">Tuesday to Sunday. Closed Mondays.</p>
+            <input id="date" name="date" type="date" required aria-describedby="date-hint date-err">
+            <p class="err" id="date-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="items">What would you like?</label>
+            <p class="hint" id="items-hint">For example: 1 sourdough loaf, 2 cardamom buns.</p>
+            <textarea id="items" name="items" rows="4" required aria-describedby="items-hint items-err"></textarea>
+            <p class="err" id="items-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="note">A note <span class="opt">(optional)</span></label>
+            <textarea id="note" name="note" rows="3"></textarea>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Send my pre-order</button>
+        </form>
+
+        <div id="success" class="success" role="status" tabindex="-1" hidden>
+          <h3 id="success-title">Thank you, <span id="s-name"></span>.</h3>
+          <p>Your pre-order for <strong id="s-date"></strong> is noted:</p>
+          <blockquote id="s-items"></blockquote>
+          <p class="success-note">This website’s form doesn’t send anything yet, so please call us on <a href="tel:5550142">555 0142</a> to make sure we have it.</p>
+          <button class="btn btn-ghost" type="button" id="again">Start another pre-order</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="find" aria-labelledby="find-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <h2 id="find-title">Find us</h2>
+          <p>Pop in, say hello, take something warm home.</p>
+        </header>
+        <div class="find reveal">
+          <address class="find-address">14 Mill Lane,<br>Harbourtown</address>
+          <div class="actions">
+            <a class="btn btn-primary" href="tel:5550142">Call 555 0142</a>
+            <a class="btn btn-ghost" href="mailto:hello@saltandember.example">Email us</a>
+          </div>
+          <p class="find-mail">hello@saltandember.example</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="finale" aria-hidden="true">Salt <em>&amp;</em> Ember</p>
+      <p class="foot-line">Salt &amp; Ember Bakehouse · 14 Mill Lane, Harbourtown · <a href="tel:5550142">555 0142</a></p>
+      <p class="foot-line">Tuesday to Friday 7:30 to 16:00 · Saturday 8:00 to 15:00 · Sunday 8:00 to 13:00 · Closed Monday</p>
+      <p class="fine">A fictional business created for evaluation.</p>
+    </div>
+  </footer>
+
+  <nav class="dock" aria-label="Quick actions">
+    <a class="btn btn-ghost" href="tel:5550142">Call</a>
+    <a class="btn btn-primary" href="#preorder">Pre-order</a>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>

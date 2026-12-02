@@ -1,0 +1,238 @@
+{
+  "brief": "local-business",
+  "condition": "baseline",
+  "run": 1,
+  "fingerprint": {
+    "title": "Salt & Ember Bakehouse \u2013 Slow dough, hot oven",
+    "viewport": [
+      1440,
+      900
+    ],
+    "display": "system-ui",
+    "display_tier": "system",
+    "text": "Georgia",
+    "text_tier": "system",
+    "families": [
+      [
+        "Georgia",
+        836
+      ],
+      [
+        "system-ui",
+        362
+      ]
+    ],
+    "ground": {
+      "hex": "#fffaf3",
+      "lightness": 0.987,
+      "chroma": 0.011,
+      "hue": 76.6,
+      "mode": "light"
+    },
+    "accent": {
+      "hex": "#8a3b12",
+      "lightness": 0.453,
+      "chroma": 0.119,
+      "hue": 44.1,
+      "default_band": "peach, terracotta, and orange"
+    },
+    "sequence": [
+      "hero:stack",
+      "section:split",
+      "section:index",
+      "section:index",
+      "section:index",
+      "section:index",
+      "footer:band"
+    ],
+    "section_count": 7
+  },
+  "raw": {
+    "title": "Salt & Ember Bakehouse \u2013 Slow dough, hot oven",
+    "viewport": [
+      1440,
+      900
+    ],
+    "docHeight": 3362,
+    "display": "system-ui",
+    "displaySize": 57.6,
+    "text": "Georgia",
+    "families": [
+      [
+        "Georgia",
+        836
+      ],
+      [
+        "system-ui",
+        362
+      ]
+    ],
+    "colors": [
+      [
+        "#fffaf3",
+        9682627.5
+      ],
+      [
+        "#ffffff",
+        809696.804
+      ],
+      [
+        "#2b1d14",
+        534555.0960000001
+      ],
+      [
+        "#8a3b12",
+        42195.12295703125
+      ],
+      [
+        "#fbe9c9",
+        38984
+      ],
+      [
+        "#5a4638",
+        32645.760000000002
+      ],
+      [
+        "#6b5646",
+        7964
+      ],
+      [
+        "#d9c7b4",
+        7548.484375
+      ],
+      [
+        "#ffd9b8",
+        1920
+      ]
+    ],
+    "canvas": "#fffaf3",
+    "sections": [
+      {
+        "tag": "section",
+        "top": 60,
+        "px": 332,
+        "height": 0.37,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 57.6,
+        "chars": 146,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": true,
+        "heading": "Slow dough, hot oven."
+      },
+      {
+        "tag": "section",
+        "top": 392,
+        "px": 231,
+        "height": 0.26,
+        "cols": 2,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 20,
+        "chars": 94,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Find us"
+      },
+      {
+        "tag": "section",
+        "top": 623,
+        "px": 564,
+        "height": 0.63,
+        "cols": 2,
+        "repeat": 7,
+        "perRow": 1,
+        "rowPx": 55,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 27.2,
+        "chars": 176,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Opening hours"
+      },
+      {
+        "tag": "section",
+        "top": 1186,
+        "px": 558,
+        "height": 0.62,
+        "cols": 1,
+        "repeat": 6,
+        "perRow": 1,
+        "rowPx": 63,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 27.2,
+        "chars": 201,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Menu highlights"
+      },
+      {
+        "tag": "section",
+        "top": 1745,
+        "px": 1095,
+        "height": 1.22,
+        "cols": 1,
+        "repeat": 5,
+        "perRow": 1,
+        "rowPx": 145,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 27.2,
+        "chars": 313,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Pre-order for pick-up"
+      },
+      {
+        "tag": "section",
+        "top": 2840,
+        "px": 345,
+        "height": 0.38,
+        "cols": 1,
+        "repeat": 3,
+        "perRow": 1,
+        "rowPx": 64,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 27.2,
+        "chars": 98,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Find us & get in touch"
+      },
+      {
+        "tag": "footer",
+        "top": 3216,
+        "px": 146,
+        "height": 0.16,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": true,
+        "maxFont": 20,
+        "chars": 104,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": ""
+      }
+    ]
+  }
+}

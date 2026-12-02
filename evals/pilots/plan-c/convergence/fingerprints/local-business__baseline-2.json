@@ -1,0 +1,246 @@
+{
+  "brief": "local-business",
+  "condition": "baseline",
+  "run": 2,
+  "fingerprint": {
+    "title": "Salt & Ember Bakehouse \u00b7 Mill Lane, Harbourtown",
+    "viewport": [
+      1440,
+      900
+    ],
+    "display": "system-ui",
+    "display_tier": "system",
+    "text": "Georgia",
+    "text_tier": "system",
+    "families": [
+      [
+        "Georgia",
+        874
+      ],
+      [
+        "system-ui",
+        267
+      ]
+    ],
+    "ground": {
+      "hex": "#fbf6ee",
+      "lightness": 0.975,
+      "chroma": 0.012,
+      "hue": 79.8,
+      "mode": "light"
+    },
+    "accent": {
+      "hex": "#8a3b12",
+      "lightness": 0.453,
+      "chroma": 0.119,
+      "hue": 44.1,
+      "default_band": "peach, terracotta, and orange"
+    },
+    "sequence": [
+      "hero:stack",
+      "section:split",
+      "section:index",
+      "section:index",
+      "section:index",
+      "section:stack",
+      "footer:band"
+    ],
+    "section_count": 7
+  },
+  "raw": {
+    "title": "Salt & Ember Bakehouse \u00b7 Mill Lane, Harbourtown",
+    "viewport": [
+      1440,
+      900
+    ],
+    "docHeight": 3149,
+    "display": "system-ui",
+    "displaySize": 41.4,
+    "text": "Georgia",
+    "families": [
+      [
+        "Georgia",
+        874
+      ],
+      [
+        "system-ui",
+        267
+      ]
+    ],
+    "colors": [
+      [
+        "#fbf6ee",
+        9069795
+      ],
+      [
+        "#ffffff",
+        1189742.6295
+      ],
+      [
+        "#2b1d14",
+        456321.52800000017
+      ],
+      [
+        "#8a3b12",
+        45101.57833203125
+      ],
+      [
+        "#efe3d3",
+        43151.625
+      ],
+      [
+        "#5a463a",
+        25248.671999999995
+      ],
+      [
+        "#6b5a4d",
+        8791.8125
+      ],
+      [
+        "#000000",
+        8212.6025390625
+      ],
+      [
+        "#e6d6c6",
+        6928.415999999998
+      ],
+      [
+        "#d9c8b4",
+        3518.328125
+      ],
+      [
+        "#ffd9b8",
+        1555.1999999999998
+      ]
+    ],
+    "canvas": "#fbf6ee",
+    "sections": [
+      {
+        "tag": "section",
+        "top": 68,
+        "px": 315,
+        "height": 0.35,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 41.4,
+        "chars": 166,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": true,
+        "heading": "Salt & Ember Bakehouse"
+      },
+      {
+        "tag": "section",
+        "top": 384,
+        "px": 250,
+        "height": 0.28,
+        "cols": 2,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 21.6,
+        "chars": 93,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Address"
+      },
+      {
+        "tag": "section",
+        "top": 633,
+        "px": 543,
+        "height": 0.6,
+        "cols": 2,
+        "repeat": 7,
+        "perRow": 1,
+        "rowPx": 55,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 28.8,
+        "chars": 174,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Opening hours"
+      },
+      {
+        "tag": "section",
+        "top": 1176,
+        "px": 561,
+        "height": 0.62,
+        "cols": 1,
+        "repeat": 6,
+        "perRow": 1,
+        "rowPx": 66,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 28.8,
+        "chars": 190,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Menu highlights"
+      },
+      {
+        "tag": "section",
+        "top": 1738,
+        "px": 1003,
+        "height": 1.11,
+        "cols": 1,
+        "repeat": 5,
+        "perRow": 1,
+        "rowPx": 133,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 28.8,
+        "chars": 284,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Pre-order for pick-up"
+      },
+      {
+        "tag": "section",
+        "top": 2741,
+        "px": 248,
+        "height": 0.28,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 28.8,
+        "chars": 78,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Find us"
+      },
+      {
+        "tag": "footer",
+        "top": 3025,
+        "px": 125,
+        "height": 0.14,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": true,
+        "maxFont": 18,
+        "chars": 104,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": ""
+      }
+    ]
+  }
+}
