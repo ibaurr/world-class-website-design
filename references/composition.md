@@ -10,17 +10,18 @@ Each pattern is a small, working HTML and CSS skeleton. It uses the custom prope
 2. **Use at least three different section patterns** on any page with four or more sections, and make the hero a different pattern from the section that follows it.
 3. **Vary scale and density on purpose.** Follow a dense section with a sparse one, and a wide one with a narrow one. Rhythm comes from contrast.
 4. **Match the pattern to the content, not the other way round.** A list of projects wants a pattern built for lists. Do not make three features into a card grid just because card grids are what comes to mind.
-5. **Know the default so you can leave it on purpose.** The default page is: centered hero with a gradient, three feature cards, alternating image and text rows, a logo strip, a testimonial, a closing call to action. Use any piece of it only when the content calls for it.
+5. **Use the split sticky at most once on a page, and only for content it suits.** It is the pattern builds with this skill fall back on. In the [Plan A batch](../evals/pilots/plan-a/README.md) it appeared in 7 of 9 with-skill pages and in none of the baseline pages, including for opening hours and forms. A dealt option that every build takes is a new default, not a way out of the old one.
+6. **Know the default so you can leave it on purpose.** The default page is: centered hero with a gradient, three feature cards, alternating image and text rows, a logo strip, a testimonial, a closing call to action. Use any piece of it only when the content calls for it.
 
 ## Choosing by content
 
 | The content is | Patterns to consider |
 | --- | --- |
 | A list of projects, products, or documents | [Index list](#index-list-index-list), [Specimen grid](#specimen-grid-specimen-grid), [Offset gallery](#offset-gallery-offset-gallery) |
-| A story or explanation | [Split sticky](#split-sticky-split-sticky), [Marginalia](#marginalia-marginalia), [Two voice](#two-voice-two-voice) |
-| Steps, a process, or a history | [Timeline rail](#timeline-rail-timeline-rail), [Split sticky](#split-sticky-split-sticky), [Index list](#index-list-index-list) |
-| Real figures the brief supplies | [Big numbers](#big-numbers-big-numbers), [Ruled columns](#ruled-columns-ruled-columns) |
-| Several parallel points | [Ruled columns](#ruled-columns-ruled-columns) |
+| A story or explanation | [Long read](#long-read-long-read), [Split sticky](#split-sticky-split-sticky), [Marginalia](#marginalia-marginalia), [Two voice](#two-voice-two-voice) |
+| Steps, a process, or a history | [Timeline rail](#timeline-rail-timeline-rail), [Disclosure list](#disclosure-list-disclosure-list), [Split sticky](#split-sticky-split-sticky), [Index list](#index-list-index-list) |
+| Real figures the brief supplies | [Big numbers](#big-numbers-big-numbers), [Ruled columns](#ruled-columns-ruled-columns), [Spec table](#spec-table-spec-table) |
+| Several parallel points | [Ruled columns](#ruled-columns-ruled-columns), [Spec table](#spec-table-spec-table), [Disclosure list](#disclosure-list-disclosure-list) |
 | A pause, a claim, or a call to action | [Band](#band-band), [Pull statement](#pull-statement-pull-statement) |
 | A contact or booking form | [Sentence form](#sentence-form-sentence-form), [Ruled form](#ruled-form-ruled-form) |
 | The end of the page | [Finale footer](#finale-footer-finale-footer), [Quiet footer](#quiet-footer-quiet-footer) |
@@ -233,7 +234,7 @@ Rows with a title, a short line, and a year or tag, like a table of contents.
 A heading and short intro stay in view while longer content scrolls beside them.
 
 **Use when:** an explanation has a spine: steps, services, a three-part argument.
-**Avoid when:** the content is short, or the sticky side would be taller than the viewport.
+**Avoid when:** the content is short, the sticky side would be taller than the viewport, or the page already has one. For a set of named items with short definitions, a [spec table](#spec-table-spec-table) says the same thing without the sticky column.
 
 ```html
 <section class="split-sticky" aria-labelledby="ss-title">
@@ -681,6 +682,97 @@ A large wordmark and a short set of links to end the page.
 
 **Mobile:** the wordmark scales with the viewport; links wrap.
 **Accessibility:** the wordmark repeats the brand name, so it is hidden from assistive technology; the real name stays in the header. Links keep readable text and focus styles.
+
+### Long read (`long-read`)
+
+One reading column at a comfortable measure, with a larger opening paragraph and a quote that breaks out wider than the text.
+
+**Use when:** the section is an argument or a story that is meant to be read in order, and the words are good enough to carry it.
+**Avoid when:** the content is a set of parallel points or something to scan. A column of prose hides structure that a list would show.
+
+```html
+<section class="long-read" aria-labelledby="lr-title">
+  <h2 id="lr-title">The section in one line</h2>
+  <p class="long-read__lede">An opening paragraph, set larger, that says plainly what this part of the page is about.</p>
+  <p>A body paragraph that continues the explanation at a length people will actually read.</p>
+  <blockquote class="long-read__pull"><p>One sentence from the text that is worth saying twice.</p></blockquote>
+  <p>A closing paragraph that finishes the thought.</p>
+</section>
+```
+
+```css
+.long-read { display: grid; grid-template-columns: minmax(0, 1fr) min(36rem, 100%) minmax(0, 1fr); row-gap: var(--space-m); padding: var(--space-2xl) var(--gutter); }
+.long-read > * { grid-column: 2; margin: 0; }
+.long-read h2 { font: 400 var(--step-3)/var(--leading-tight) var(--font-display); }
+.long-read__lede { font-size: var(--step-1); line-height: var(--leading-heading); }
+.long-read__pull { grid-column: 1 / -1; justify-self: center; width: min(48rem, 100%); padding-block: var(--space-m); border-block: 1px solid var(--color-line); }
+.long-read__pull p { margin: 0; font: 400 var(--step-2)/var(--leading-tight) var(--font-display); }
+```
+
+**Mobile:** the column fills the width; the quote is the same width as the text.
+**Accessibility:** a real heading and real paragraphs, so reading order is the visual order. The pull quote repeats text from the section; if it is purely decorative, give it `aria-hidden="true"` so screen readers do not hear it twice.
+
+### Spec table (`spec-table`)
+
+Terms on the left and what each means on the right, ruled like a data sheet.
+
+**Use when:** the content is a set of named things with a short definition each: features, commands, terms, opening hours, specifications.
+**Avoid when:** the items need images, or each needs more than a couple of sentences.
+
+```html
+<section class="spec-table" aria-labelledby="st-title">
+  <h2 id="st-title">What it does</h2>
+  <dl class="spec-table__list">
+    <div><dt>First term</dt><dd>What the first thing is or does, in one plain sentence.</dd></div>
+    <div><dt>Second term</dt><dd>What the second thing is or does, in one plain sentence.</dd></div>
+    <div><dt>Third term</dt><dd>What the third thing is or does, in one plain sentence.</dd></div>
+  </dl>
+</section>
+```
+
+```css
+.spec-table { padding: var(--space-2xl) var(--gutter); }
+.spec-table h2 { margin: 0 0 var(--space-l); font: 400 var(--step-3)/var(--leading-tight) var(--font-display); }
+.spec-table__list { margin: 0; border-top: 2px solid var(--color-ink); }
+.spec-table__list > div { display: grid; gap: var(--space-2xs); padding-block: var(--space-s); border-bottom: 1px solid var(--color-line); }
+.spec-table dt { font: 500 var(--step-1)/var(--leading-heading) var(--font-text); }
+.spec-table dd { margin: 0; max-width: 40rem; color: var(--color-ink-muted); }
+@media (min-width: 48em) {
+  .spec-table__list > div { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-l); align-items: baseline; }
+}
+```
+
+**Mobile:** each term sits above its definition.
+**Accessibility:** a description list, so each term is announced with its definition. Wrapping each pair in a `div` is valid HTML and keeps the pairs together for styling.
+
+### Disclosure list (`disclosure-list`)
+
+Each item is a heading that opens to show its detail, built on the native `details` element.
+
+**Use when:** there are several steps, questions, or features and readers want one or two of them, not all of them.
+**Avoid when:** readers need to compare or scan every item, or the content is short. Never hide what most visitors came for (prices, opening hours, the install command) behind a click.
+
+```html
+<section class="disclosure-list" aria-labelledby="dl-title">
+  <h2 id="dl-title">How it works</h2>
+  <details open><summary>First step</summary><p>What happens in the first step, in a sentence or two.</p></details>
+  <details><summary>Second step</summary><p>What happens in the second step, in a sentence or two.</p></details>
+  <details><summary>Third step</summary><p>What happens in the third step, in a sentence or two.</p></details>
+</section>
+```
+
+```css
+.disclosure-list { max-width: 52rem; padding: var(--space-2xl) var(--gutter); }
+.disclosure-list h2 { margin: 0 0 var(--space-l); font: 400 var(--step-3)/var(--leading-tight) var(--font-display); }
+.disclosure-list details { border-top: 1px solid var(--color-line); }
+.disclosure-list details:last-of-type { border-bottom: 1px solid var(--color-line); }
+.disclosure-list summary { cursor: pointer; padding-block: var(--space-s); font: 500 var(--step-1)/var(--leading-heading) var(--font-text); }
+.disclosure-list summary:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.disclosure-list details p { margin: 0 0 var(--space-m); max-width: 40rem; color: var(--color-ink-muted); }
+```
+
+**Mobile:** unchanged; the rows are already full width.
+**Accessibility:** `details` and `summary` are keyboard-operable and announce their open state without JavaScript. Open the first item so the pattern is visibly interactive, and keep the summary text meaningful on its own.
 
 ## How these are kept honest
 

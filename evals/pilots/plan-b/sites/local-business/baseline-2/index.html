@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salt &amp; Ember Bakehouse · Mill Lane, Harbourtown</title>
+<meta name="description" content="Salt &amp; Ember Bakehouse, a neighbourhood bakery with a small seated cafe at 14 Mill Lane, Harbourtown. Opening hours, menu and pre-orders.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">Salt &amp; Ember <span>Bakehouse</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#hours">Hours</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#preorder">Pre-order</a></li>
+        <li><a href="#find-us">Find us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow">Neighbourhood bakery &amp; small cafe</p>
+      <h1 id="hero-title">Slow dough, hot oven.</h1>
+      <p class="lead">Bread, buns and tarts from 14 Mill Lane, with a few seats and a hot cup of coffee if you fancy staying.</p>
+      <ul class="quick" aria-label="Quick actions">
+        <li><a class="btn" href="#preorder">Pre-order for pick-up</a></li>
+        <li><a class="btn btn-alt" href="tel:+5550142">Call 555 0142</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="info-band" aria-label="At a glance">
+    <div class="wrap info-grid">
+      <div class="card" id="hours">
+        <h2>Opening hours</h2>
+        <table>
+          <caption class="sr-only">Opening hours by day</caption>
+          <thead class="sr-only"><tr><th scope="col">Day</th><th scope="col">Hours</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Monday</th><td>Closed</td></tr>
+            <tr><th scope="row">Tuesday to Friday</th><td>7:30 to 16:00</td></tr>
+            <tr><th scope="row">Saturday</th><td>8:00 to 15:00</td></tr>
+            <tr><th scope="row">Sunday</th><td>8:00 to 13:00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card" id="find-us">
+        <h2>Find us</h2>
+        <address>
+          14 Mill Lane<br>Harbourtown
+        </address>
+        <p><a class="big-link" href="tel:+5550142">Phone: 555 0142</a></p>
+        <p><a class="big-link" href="mailto:hello@saltandember.example">hello@saltandember.example</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <h2 id="menu-title">Menu highlights</h2>
+      <p class="section-intro">A few favourites. Prices are per item.</p>
+      <ul class="menu">
+        <li><div><h3>Sourdough loaf</h3><p>24-hour ferment</p></div><span class="price">6.50</span></li>
+        <li><div><h3>Cardamom bun</h3></div><span class="price">3.75</span></li>
+        <li><div><h3>Seeded rye</h3></div><span class="price">7.00</span></li>
+        <li><div><h3>Salted caramel tart</h3></div><span class="price">4.50</span></li>
+        <li><div><h3>Filter coffee</h3></div><span class="price">3.00</span></li>
+        <li><div><h3>Flat white</h3></div><span class="price">3.80</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-tint" id="preorder" aria-labelledby="pre-title">
+    <div class="wrap narrow">
+      <h2 id="pre-title">Pre-order for pick-up</h2>
+      <p class="section-intro">Pre-orders are collected until <strong>18:00 the day before</strong> you pick up. We are closed on Mondays.</p>
+
+      <div id="success" class="success" role="status" tabindex="-1" hidden></div>
+
+      <form id="order-form" novalidate>
+        <div id="error-summary" class="error-summary" role="alert" hidden></div>
+
+        <div class="field">
+          <label for="name">Your name <span class="req">(required)</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err">
+          <p class="error" id="name-err" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number <span class="req">(required)</span></label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="phone-err">
+          <p class="error" id="phone-err" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="date">Pick-up date <span class="req">(required)</span></label>
+          <input id="date" name="date" type="date" required aria-describedby="date-hint date-err">
+          <p class="hint" id="date-hint">Tuesday to Sunday. Order by 18:00 the day before.</p>
+          <p class="error" id="date-err" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="items">What would you like? <span class="req">(required)</span></label>
+          <textarea id="items" name="items" rows="4" required aria-describedby="items-hint items-err"></textarea>
+          <p class="hint" id="items-hint">For example: 1 sourdough loaf, 2 cardamom buns.</p>
+          <p class="error" id="items-err" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="note">A note for us <span class="opt">(optional)</span></label>
+          <textarea id="note" name="note" rows="3"></textarea>
+        </div>
+
+        <button class="btn" type="submit">Send my pre-order</button>
+        <p class="hint demo">This is a demonstration form: nothing is actually sent from this page. To place an order for real, call 555 0142.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Salt &amp; Ember Bakehouse</strong> · 14 Mill Lane, Harbourtown</p>
+    <p><a href="tel:+5550142">555 0142</a> · <a href="mailto:hello@saltandember.example">hello@saltandember.example</a></p>
+    <p class="small">Tue to Fri 7:30 to 16:00 · Sat 8:00 to 15:00 · Sun 8:00 to 13:00 · Closed Monday</p>
+    <p class="small">Salt &amp; Ember is a fictional business created for evaluation.</p>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

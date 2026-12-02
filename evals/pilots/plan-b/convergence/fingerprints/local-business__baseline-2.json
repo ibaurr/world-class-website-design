@@ -1,0 +1,195 @@
+{
+  "brief": "local-business",
+  "condition": "baseline",
+  "run": 2,
+  "fingerprint": {
+    "title": "Salt & Ember Bakehouse \u00b7 Mill Lane, Harbourtown",
+    "viewport": [
+      1440,
+      900
+    ],
+    "display": "Georgia",
+    "display_tier": "system",
+    "text": "Georgia",
+    "text_tier": "system",
+    "families": [
+      [
+        "Georgia",
+        1296
+      ]
+    ],
+    "ground": {
+      "hex": "#fbf6ee",
+      "lightness": 0.975,
+      "chroma": 0.012,
+      "hue": 79.8,
+      "mode": "light"
+    },
+    "accent": {
+      "hex": "#9c3a12",
+      "lightness": 0.481,
+      "chroma": 0.14,
+      "hue": 39.8,
+      "default_band": "peach, terracotta, and orange"
+    },
+    "sequence": [
+      "hero:statement",
+      "section:index",
+      "section:grid2",
+      "section:index",
+      "footer:stack"
+    ],
+    "section_count": 5
+  },
+  "raw": {
+    "title": "Salt & Ember Bakehouse \u00b7 Mill Lane, Harbourtown",
+    "viewport": [
+      1440,
+      900
+    ],
+    "docHeight": 2678,
+    "display": "Georgia",
+    "displaySize": 72,
+    "text": "Georgia",
+    "families": [
+      [
+        "Georgia",
+        1296
+      ]
+    ],
+    "colors": [
+      [
+        "#fbf6ee",
+        7804777.5
+      ],
+      [
+        "#f2e6d3",
+        2324745
+      ],
+      [
+        "#ffffff",
+        832524.9295000001
+      ],
+      [
+        "#2b1d14",
+        525228.9770000001
+      ],
+      [
+        "#5a4637",
+        80427.648
+      ],
+      [
+        "#9c3a12",
+        33242.615375
+      ],
+      [
+        "#e0d2bc",
+        21504
+      ],
+      [
+        "#7a2b0a",
+        12715.392
+      ],
+      [
+        "#f5ead9",
+        12000
+      ],
+      [
+        "#d9c6aa",
+        10281.125
+      ],
+      [
+        "#6b5846",
+        6924
+      ]
+    ],
+    "canvas": "#fbf6ee",
+    "sections": [
+      {
+        "tag": "section",
+        "top": 64,
+        "px": 392,
+        "height": 0.44,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 72,
+        "chars": 191,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": true
+      },
+      {
+        "tag": "section",
+        "top": 456,
+        "px": 330,
+        "height": 0.37,
+        "cols": 5,
+        "repeat": 4,
+        "perRow": 1,
+        "rowPx": 52,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 27.2,
+        "chars": 194,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 786,
+        "px": 466,
+        "height": 0.52,
+        "cols": 1,
+        "repeat": 6,
+        "perRow": 2,
+        "rowPx": 74,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 40,
+        "chars": 170,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 1252,
+        "px": 1223,
+        "height": 1.36,
+        "cols": 1,
+        "repeat": 5,
+        "perRow": 1,
+        "rowPx": 147,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 40,
+        "chars": 451,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "footer",
+        "top": 2475,
+        "px": 203,
+        "height": 0.23,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": true,
+        "maxFont": 20,
+        "chars": 224,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      }
+    ]
+  }
+}

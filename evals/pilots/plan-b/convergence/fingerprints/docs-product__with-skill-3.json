@@ -1,0 +1,183 @@
+{
+  "brief": "docs-product",
+  "condition": "with-skill",
+  "run": 3,
+  "fingerprint": {
+    "title": "Tern \u2014 bulk file renaming from a plain-text rules file",
+    "viewport": [
+      1440,
+      900
+    ],
+    "display": "Azeret Mono",
+    "display_tier": "other",
+    "text": "Literata",
+    "text_tier": "other",
+    "families": [
+      [
+        "Literata",
+        1329
+      ],
+      [
+        "Azeret Mono",
+        780
+      ]
+    ],
+    "ground": {
+      "hex": "#f6f3ea",
+      "lightness": 0.964,
+      "chroma": 0.012,
+      "hue": 91.5,
+      "mode": "light"
+    },
+    "accent": {
+      "hex": "#e9c98f",
+      "lightness": 0.85,
+      "chroma": 0.083,
+      "hue": 82.0,
+      "default_band": null
+    },
+    "sequence": [
+      "hero:split",
+      "section:split-sticky",
+      "footer:band"
+    ],
+    "section_count": 3
+  },
+  "raw": {
+    "title": "Tern \u2014 bulk file renaming from a plain-text rules file",
+    "viewport": [
+      1440,
+      900
+    ],
+    "docHeight": 3359,
+    "display": "Azeret Mono",
+    "displaySize": 80,
+    "text": "Literata",
+    "families": [
+      [
+        "Literata",
+        1329
+      ],
+      [
+        "Azeret Mono",
+        780
+      ]
+    ],
+    "colors": [
+      [
+        "#f6f3ea",
+        9763162.5
+      ],
+      [
+        "#1d1c18",
+        781937.8514231252
+      ],
+      [
+        "#1b1a16",
+        225363.36083984375
+      ],
+      [
+        "#ece8db",
+        127892.47021484375
+      ],
+      [
+        "#5b574b",
+        25928.968058880004
+      ],
+      [
+        "#a39f90",
+        15058.560000000001
+      ],
+      [
+        "#d6d0be",
+        9225.71875
+      ],
+      [
+        "#2c2b25",
+        7205.625
+      ],
+      [
+        "#e9c98f",
+        5590.302720000001
+      ],
+      [
+        "#f4f1e6",
+        4758.650879999999
+      ],
+      [
+        "#e8e4d6",
+        3770.2041600000002
+      ],
+      [
+        "#c3d68a",
+        2730.1478400000005
+      ],
+      [
+        "#d8e3b4",
+        2138.3999999999996
+      ],
+      [
+        "#3f5220",
+        1262.9759999999999
+      ],
+      [
+        "#6d6a5d",
+        300.140625
+      ]
+    ],
+    "canvas": "#f6f3ea",
+    "sections": [
+      {
+        "tag": "section",
+        "top": 54,
+        "px": 789,
+        "height": 0.88,
+        "cols": 2,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 54.4,
+        "chars": 558,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": true
+      },
+      {
+        "tag": "div",
+        "top": 843,
+        "px": 2222,
+        "height": 2.47,
+        "cols": 2,
+        "repeat": 5,
+        "perRow": 1,
+        "rowPx": 374,
+        "stickySide": true,
+        "band": false,
+        "maxFont": 30.4,
+        "chars": 1388,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "footer",
+        "top": 3065,
+        "px": 275,
+        "height": 0.31,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": true,
+        "maxFont": 80,
+        "chars": 101,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      }
+    ]
+  }
+}

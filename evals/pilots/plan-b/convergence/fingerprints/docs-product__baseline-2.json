@@ -1,0 +1,167 @@
+{
+  "brief": "docs-product",
+  "condition": "baseline",
+  "run": 2,
+  "fingerprint": {
+    "title": "Tern CLI documentation",
+    "viewport": [
+      1440,
+      900
+    ],
+    "display": "system-ui",
+    "display_tier": "system",
+    "text": "system-ui",
+    "text_tier": "system",
+    "families": [
+      [
+        "system-ui",
+        1423
+      ],
+      [
+        "ui-monospace",
+        411
+      ]
+    ],
+    "ground": {
+      "hex": "#fbfbfa",
+      "lightness": 0.988,
+      "chroma": 0.001,
+      "hue": 106.4,
+      "mode": "light"
+    },
+    "accent": {
+      "hex": "#0b5cad",
+      "lightness": 0.478,
+      "chroma": 0.147,
+      "hue": 254.3,
+      "default_band": null
+    },
+    "sequence": [
+      "hero:stack",
+      "section:rows-split",
+      "footer:stack"
+    ],
+    "section_count": 3
+  },
+  "raw": {
+    "title": "Tern CLI documentation",
+    "viewport": [
+      1440,
+      900
+    ],
+    "docHeight": 2717,
+    "display": "system-ui",
+    "displaySize": 36,
+    "text": "system-ui",
+    "families": [
+      [
+        "system-ui",
+        1423
+      ],
+      [
+        "ui-monospace",
+        411
+      ]
+    ],
+    "colors": [
+      [
+        "#fbfbfa",
+        7883722.778808594
+      ],
+      [
+        "#14181d",
+        261707.791015625
+      ],
+      [
+        "#1c1f23",
+        239286.14400000015
+      ],
+      [
+        "#f0f1f2",
+        144492.17578125
+      ],
+      [
+        "#555b63",
+        22531.967999999997
+      ],
+      [
+        "#d9dbde",
+        18779.421875
+      ],
+      [
+        "#e8ecf0",
+        18714.239999999998
+      ],
+      [
+        "#2a313a",
+        15552
+      ],
+      [
+        "#f2f5f8",
+        2663.424
+      ],
+      [
+        "#0b5cad",
+        2304
+      ],
+      [
+        "#4a525c",
+        648
+      ]
+    ],
+    "canvas": "#fbfbfa",
+    "sections": [
+      {
+        "tag": "section",
+        "top": 94,
+        "px": 291,
+        "height": 0.32,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 36,
+        "chars": 210,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": true
+      },
+      {
+        "tag": "div",
+        "top": 417,
+        "px": 2101,
+        "height": 2.33,
+        "cols": 3,
+        "repeat": 5,
+        "perRow": 1,
+        "rowPx": 395,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 22.4,
+        "chars": 1431,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "footer",
+        "top": 2565,
+        "px": 135,
+        "height": 0.15,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 16,
+        "chars": 127,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      }
+    ]
+  }
+}

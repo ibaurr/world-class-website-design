@@ -1,0 +1,185 @@
+{
+  "checks": [
+    {
+      "id": "load",
+      "status": "pass",
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "console-errors",
+      "status": "pass",
+      "detail": "No console errors."
+    },
+    {
+      "id": "page-errors",
+      "status": "pass",
+      "detail": "No uncaught errors."
+    },
+    {
+      "id": "failed-requests",
+      "status": "pass",
+      "detail": "No failed requests."
+    },
+    {
+      "id": "lang",
+      "status": "pass",
+      "detail": "lang='en'"
+    },
+    {
+      "id": "title",
+      "status": "pass",
+      "detail": "title='Salt & Ember Bakehouse \u00b7 Mill Lane, Harbourtown'"
+    },
+    {
+      "id": "viewport-meta",
+      "status": "pass",
+      "detail": "Viewport meta present."
+    },
+    {
+      "id": "h1",
+      "status": "pass",
+      "detail": "Exactly one <h1>."
+    },
+    {
+      "id": "heading-order",
+      "status": "pass",
+      "detail": "No skipped heading levels."
+    },
+    {
+      "id": "main-landmark",
+      "status": "pass",
+      "detail": "A <main> landmark exists."
+    },
+    {
+      "id": "img-alt",
+      "status": "pass",
+      "detail": "No image(s) without an alt attribute."
+    },
+    {
+      "id": "control-names",
+      "status": "pass",
+      "detail": "No link(s) or button(s) with no accessible name."
+    },
+    {
+      "id": "form-labels",
+      "status": "pass",
+      "detail": "No form field(s) with no label."
+    },
+    {
+      "id": "placeholder-links",
+      "status": "pass",
+      "detail": "No link(s) with a missing, '#', or javascript: href."
+    },
+    {
+      "id": "tabindex",
+      "status": "pass",
+      "detail": "No positive tabindex values."
+    },
+    {
+      "id": "image-dimensions",
+      "status": "pass",
+      "detail": "All images declare dimensions."
+    },
+    {
+      "id": "contrast",
+      "status": "pass",
+      "detail": "66 measured text elements meet WCAG contrast.",
+      "failures": []
+    },
+    {
+      "id": "focus-visible",
+      "status": "pass",
+      "detail": "All 13 tab stops change appearance when focused (heuristic)."
+    },
+    {
+      "id": "links-valid",
+      "status": "pass",
+      "detail": "All 6 internal link(s) resolve."
+    },
+    {
+      "id": "page-weight",
+      "status": "pass",
+      "detail": "0.02 MB across 3 requests."
+    },
+    {
+      "id": "overflow-320",
+      "status": "pass",
+      "detail": "No sideways scrolling at 320px."
+    },
+    {
+      "id": "word-break-320",
+      "status": "warn",
+      "detail": "1 word(s) split across lines at 320px (heuristic; breaks at hyphens, slashes and in unspaced scripts are ignored): \"hello@saltandember.example\" in a.big-link.",
+      "words": [
+        "hello@saltandember.example"
+      ]
+    },
+    {
+      "id": "overflow-768",
+      "status": "pass",
+      "detail": "No sideways scrolling at 768px."
+    },
+    {
+      "id": "word-break-768",
+      "status": "warn",
+      "detail": "1 word(s) split across lines at 768px (heuristic; breaks at hyphens, slashes and in unspaced scripts are ignored): \"hello@saltandember.example\" in a.big-link.",
+      "words": [
+        "hello@saltandember.example"
+      ]
+    },
+    {
+      "id": "overflow-1440",
+      "status": "pass",
+      "detail": "No sideways scrolling at 1440px."
+    },
+    {
+      "id": "word-break-1440",
+      "status": "pass",
+      "detail": "No word is split mid-word at 1440px (179 words checked)."
+    },
+    {
+      "id": "touch-targets",
+      "status": "pass",
+      "detail": "No block-level controls under 24x24 CSS px on a phone."
+    },
+    {
+      "id": "no-js-content",
+      "status": "pass",
+      "detail": "94% of the page's text is visible with JavaScript off."
+    },
+    {
+      "id": "reduced-motion-animations",
+      "status": "pass",
+      "detail": "No infinite animations run with reduced motion on."
+    },
+    {
+      "id": "reduced-motion-movement",
+      "status": "pass",
+      "detail": "Nothing moved on its own with reduced motion on."
+    },
+    {
+      "id": "smooth-scroll-reduced",
+      "status": "pass",
+      "detail": "scroll-behavior is not smooth with reduced motion on."
+    }
+  ],
+  "metrics": {
+    "text_length": 1386,
+    "web_fonts_loaded": 0,
+    "requests": 3,
+    "transfer_bytes": 15710,
+    "largest_asset": "index.html",
+    "visible_text_ratio_without_js": 0.94
+  },
+  "screenshots": [
+    "screens/320.png",
+    "screens/768.png",
+    "screens/1440.png",
+    "screens/frame-0.png",
+    "screens/frame-1.png",
+    "screens/frame-2.png",
+    "screens/frame-3.png",
+    "screens/frame-4.png"
+  ],
+  "blockers": []
+}

@@ -1,0 +1,173 @@
+{
+  "brief": "studio-portfolio",
+  "condition": "baseline",
+  "run": 2,
+  "fingerprint": {
+    "title": "Hollow Oak Studio \u2014 We make quiet things that are hard to forget",
+    "viewport": [
+      1440,
+      900
+    ],
+    "display": "Georgia",
+    "display_tier": "system",
+    "text": "Iowan Old Style",
+    "text_tier": "system",
+    "families": [
+      [
+        "Iowan Old Style",
+        839
+      ],
+      [
+        "system-ui",
+        357
+      ],
+      [
+        "Georgia",
+        37
+      ]
+    ],
+    "ground": {
+      "hex": "#f1e9da",
+      "lightness": 0.936,
+      "chroma": 0.022,
+      "hue": 83.3,
+      "mode": "light"
+    },
+    "accent": {
+      "hex": "#a4401f",
+      "lightness": 0.504,
+      "chroma": 0.14,
+      "hue": 38.0,
+      "default_band": "peach, terracotta, and orange"
+    },
+    "sequence": [
+      "hero:split",
+      "section:rows-split",
+      "section:band",
+      "footer:band"
+    ],
+    "section_count": 4
+  },
+  "raw": {
+    "title": "Hollow Oak Studio \u2014 We make quiet things that are hard to forget",
+    "viewport": [
+      1440,
+      900
+    ],
+    "docHeight": 4905,
+    "display": "Georgia",
+    "displaySize": 190,
+    "text": "Iowan Old Style",
+    "families": [
+      [
+        "Iowan Old Style",
+        839
+      ],
+      [
+        "system-ui",
+        357
+      ],
+      [
+        "Georgia",
+        37
+      ]
+    ],
+    "colors": [
+      [
+        "#f1e9da",
+        14413695.170000002
+      ],
+      [
+        "#1d1a15",
+        1737473.78
+      ],
+      [
+        "#2f3a2a",
+        886522.5
+      ],
+      [
+        "#a4401f",
+        32345.088000000003
+      ],
+      [
+        "#e08a5c",
+        27876.864
+      ],
+      [
+        "#4a443a",
+        12798.259199999997
+      ]
+    ],
+    "canvas": "#f1e9da",
+    "sections": [
+      {
+        "tag": "section",
+        "top": 62,
+        "px": 830,
+        "height": 0.92,
+        "cols": 2,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 102.4,
+        "chars": 259,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": true
+      },
+      {
+        "tag": "section",
+        "top": 892,
+        "px": 2728,
+        "height": 3.03,
+        "cols": 3,
+        "repeat": 4,
+        "perRow": 1,
+        "rowPx": 512,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 190,
+        "chars": 576,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 3619,
+        "px": 616,
+        "height": 0.68,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": true,
+        "maxFont": 54.4,
+        "chars": 148,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "footer",
+        "top": 4235,
+        "px": 670,
+        "height": 0.74,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": true,
+        "maxFont": 88,
+        "chars": 193,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      }
+    ]
+  }
+}

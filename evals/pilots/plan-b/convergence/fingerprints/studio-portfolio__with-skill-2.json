@@ -1,0 +1,259 @@
+{
+  "brief": "studio-portfolio",
+  "condition": "with-skill",
+  "run": 2,
+  "fingerprint": {
+    "title": "Hollow Oak Studio \u2014 identity, websites and editorial design",
+    "viewport": [
+      1440,
+      900
+    ],
+    "display": "Libre Caslon Display",
+    "display_tier": "other",
+    "text": "Libre Caslon Text",
+    "text_tier": "other",
+    "families": [
+      [
+        "Libre Caslon Text",
+        1434
+      ],
+      [
+        "Libre Caslon Display",
+        343
+      ]
+    ],
+    "ground": {
+      "hex": "#100f0d",
+      "lightness": 0.169,
+      "chroma": 0.004,
+      "hue": 84.6,
+      "mode": "dark"
+    },
+    "accent": {
+      "hex": "#8fb386",
+      "lightness": 0.728,
+      "chroma": 0.075,
+      "hue": 139.4,
+      "default_band": null
+    },
+    "sequence": [
+      "hero:split",
+      "section:split-sticky",
+      "section:index",
+      "section:statement",
+      "footer:statement"
+    ],
+    "section_count": 5
+  },
+  "raw": {
+    "title": "Hollow Oak Studio \u2014 identity, websites and editorial design",
+    "viewport": [
+      1440,
+      900
+    ],
+    "docHeight": 5646,
+    "display": "Libre Caslon Display",
+    "displaySize": 273.6,
+    "text": "Libre Caslon Text",
+    "families": [
+      [
+        "Libre Caslon Text",
+        1434
+      ],
+      [
+        "Libre Caslon Display",
+        343
+      ]
+    ],
+    "colors": [
+      [
+        "#100f0d",
+        16263842.04
+      ],
+      [
+        "#8fb386",
+        925458.9656
+      ],
+      [
+        "#c8d1bb",
+        910307.625
+      ],
+      [
+        "#0d1a24",
+        588001.5
+      ],
+      [
+        "#dbd7cd",
+        482894.2387349999
+      ],
+      [
+        "#676663",
+        452655.47875
+      ],
+      [
+        "#f0eee4",
+        430546.125
+      ],
+      [
+        "#e6d9c0",
+        425441.625
+      ],
+      [
+        "#e3e8d8",
+        369667.220703125
+      ],
+      [
+        "#2a1f14",
+        270844.77696
+      ],
+      [
+        "#17210f",
+        178496.7834343375
+      ],
+      [
+        "#0b1409",
+        166596.14687406248
+      ],
+      [
+        "#efe4cf",
+        164538.095703125
+      ],
+      [
+        "#08121a",
+        140536.96655273438
+      ],
+      [
+        "#1f3a5f",
+        81968.67072
+      ],
+      [
+        "#d4e6ee",
+        68194.16064
+      ],
+      [
+        "#9a978c",
+        58507.25375999999
+      ],
+      [
+        "#17303f",
+        12997.5791015625
+      ],
+      [
+        "#2e2e2c",
+        5634.34375
+      ],
+      [
+        "#e3d0ae",
+        4154.17578125
+      ],
+      [
+        "#cfb48c",
+        4154.17578125
+      ],
+      [
+        "#a98a63",
+        4154.17578125
+      ],
+      [
+        "#6f5638",
+        4154.17578125
+      ],
+      [
+        "#2c4b5c",
+        2376.8125
+      ],
+      [
+        "#8fd6c0",
+        2203.670166015625
+      ]
+    ],
+    "canvas": "#100f0d",
+    "sections": [
+      {
+        "tag": "section",
+        "top": 84,
+        "px": 828,
+        "height": 0.92,
+        "cols": 2,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 118.08,
+        "chars": 177,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": true
+      },
+      {
+        "tag": "section",
+        "top": 912,
+        "px": 3036,
+        "height": 3.37,
+        "cols": 4,
+        "repeat": 4,
+        "perRow": 1,
+        "rowPx": 598,
+        "stickySide": true,
+        "band": false,
+        "maxFont": 250,
+        "chars": 1367,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 3948,
+        "px": 774,
+        "height": 0.86,
+        "cols": 2,
+        "repeat": 3,
+        "perRow": 1,
+        "rowPx": 107,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 80,
+        "chars": 229,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 4722,
+        "px": 517,
+        "height": 0.57,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 92.16,
+        "chars": 97,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "footer",
+        "top": 5240,
+        "px": 407,
+        "height": 0.45,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 273.6,
+        "chars": 96,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      }
+    ]
+  }
+}

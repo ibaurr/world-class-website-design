@@ -1,0 +1,237 @@
+{
+  "brief": "docs-product",
+  "condition": "with-skill",
+  "run": 2,
+  "fingerprint": {
+    "title": "Tern: bulk file renaming from a plain-text rules file",
+    "viewport": [
+      1440,
+      900
+    ],
+    "display": "Azeret Mono",
+    "display_tier": "other",
+    "text": "Literata",
+    "text_tier": "other",
+    "families": [
+      [
+        "Literata",
+        1336
+      ],
+      [
+        "Azeret Mono",
+        567
+      ]
+    ],
+    "ground": {
+      "hex": "#f6f3ec",
+      "lightness": 0.965,
+      "chroma": 0.01,
+      "hue": 87.5,
+      "mode": "light"
+    },
+    "accent": {
+      "hex": "#0b5c6b",
+      "lightness": 0.438,
+      "chroma": 0.074,
+      "hue": 214.5,
+      "default_band": null
+    },
+    "sequence": [
+      "hero:index",
+      "section:index",
+      "section:index",
+      "section:index",
+      "section:band",
+      "footer:statement"
+    ],
+    "section_count": 6
+  },
+  "raw": {
+    "title": "Tern: bulk file renaming from a plain-text rules file",
+    "viewport": [
+      1440,
+      900
+    ],
+    "docHeight": 3429,
+    "display": "Azeret Mono",
+    "displaySize": 256,
+    "text": "Literata",
+    "families": [
+      [
+        "Literata",
+        1336
+      ],
+      [
+        "Azeret Mono",
+        567
+      ]
+    ],
+    "colors": [
+      [
+        "#f6f3ec",
+        9939279.039076563
+      ],
+      [
+        "#ece8dd",
+        1102358.0083007812
+      ],
+      [
+        "#0b5c6b",
+        409983.3902890625
+      ],
+      [
+        "#17191a",
+        377906.082904
+      ],
+      [
+        "#14181a",
+        192518.9970703125
+      ],
+      [
+        "#85847a",
+        158130.025
+      ],
+      [
+        "#585d5f",
+        57182.76096
+      ],
+      [
+        "#e6e2d6",
+        10823.270400000001
+      ],
+      [
+        "#000000",
+        7651.5029296875
+      ],
+      [
+        "#e2c98a",
+        6604.799999999999
+      ],
+      [
+        "#d6d1c3",
+        6297.453125
+      ],
+      [
+        "#7fc4d0",
+        3225.6
+      ],
+      [
+        "#2c3336",
+        3137.296875
+      ],
+      [
+        "#9aa2a4",
+        863.9999999999999
+      ],
+      [
+        "#7d878a",
+        638.34375
+      ]
+    ],
+    "canvas": "#f6f3ec",
+    "sections": [
+      {
+        "tag": "section",
+        "top": 54,
+        "px": 748,
+        "height": 0.83,
+        "cols": 2,
+        "repeat": 4,
+        "perRow": 1,
+        "rowPx": 83,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 62.4,
+        "chars": 637,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": true
+      },
+      {
+        "tag": "section",
+        "top": 802,
+        "px": 756,
+        "height": 0.84,
+        "cols": 1,
+        "repeat": 3,
+        "perRow": 1,
+        "rowPx": 114,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 36,
+        "chars": 546,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 1558,
+        "px": 690,
+        "height": 0.77,
+        "cols": 2,
+        "repeat": 5,
+        "perRow": 1,
+        "rowPx": 70,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 36,
+        "chars": 334,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 2248,
+        "px": 532,
+        "height": 0.59,
+        "cols": 2,
+        "repeat": 3,
+        "perRow": 1,
+        "rowPx": 64,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 36,
+        "chars": 164,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "section",
+        "top": 2779,
+        "px": 269,
+        "height": 0.3,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": true,
+        "maxFont": 36,
+        "chars": 67,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      },
+      {
+        "tag": "footer",
+        "top": 3049,
+        "px": 379,
+        "height": 0.42,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 256,
+        "chars": 89,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false
+      }
+    ]
+  }
+}

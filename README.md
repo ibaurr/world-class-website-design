@@ -186,7 +186,7 @@ python3 evals/check_site.py path/to/site --out evals/out/my-run     # needs Play
 python3 evals/aggregate.py evals/results
 ```
 
-The tooling is built and tested. One single-run pilot has been done (see [`evals/pilots/studio-portfolio`](evals/pilots/studio-portfolio/README.md)), and one 18-build convergence batch (see [`evals/pilots/plan-a`](evals/pilots/plan-a/README.md)). Neither scored the sites, so there is still no measured evidence that the skill improves results.
+The tooling is built and tested. One single-run pilot has been done (see [`evals/pilots/studio-portfolio`](evals/pilots/studio-portfolio/README.md)), and two 18-build convergence batches, before and after fixing what the first found (see [`evals/pilots/plan-a`](evals/pilots/plan-a/README.md) and [`evals/pilots/plan-b`](evals/pilots/plan-b/README.md)). Neither scored the sites, so there is still no measured evidence that the skill improves results.
 
 ## Testing and verification
 

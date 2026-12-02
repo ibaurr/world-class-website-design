@@ -249,6 +249,43 @@
       "needs": [],
       "density": "low",
       "summary": "A plain footer: name, a few links, and the fine print."
+    },
+    {
+      "id": "long-read",
+      "name": "Long read",
+      "kind": "section",
+      "suits": [
+        "narrative",
+        "statement"
+      ],
+      "needs": [],
+      "density": "low",
+      "summary": "One reading column with a larger opening paragraph and a quote that breaks out wider."
+    },
+    {
+      "id": "spec-table",
+      "name": "Spec table",
+      "kind": "section",
+      "suits": [
+        "features",
+        "facts",
+        "compare"
+      ],
+      "needs": [],
+      "density": "high",
+      "summary": "Terms on the left, what each means on the right, ruled like a data sheet."
+    },
+    {
+      "id": "disclosure-list",
+      "name": "Disclosure list",
+      "kind": "section",
+      "suits": [
+        "steps",
+        "features"
+      ],
+      "needs": [],
+      "density": "medium",
+      "summary": "Each item opens to show its detail, on the native details element."
     }
   ]
 }
