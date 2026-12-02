@@ -43,7 +43,7 @@ For each useful reference, consider:
 - **`scripts/analyze_site.py`** renders the page in a real browser and measures what a visitor sees. Use it whenever a shell with Python and Playwright is available, on two or three of the real sites you chose.
 - **A browser** you can drive shows everything, including interaction.
 
-In the [Plan B batch](../evals/pilots/plan-b/README.md), builders that only fetched pages said themselves that they could not see type or colour, and five of nine cited gallery pages instead of sites.
+In the [Plan B batch](../evals/pilots/plan-b/README.md), builders that only fetched pages said themselves that they could not see type or colour, and five of nine fetched gallery pages instead of sites.
 
 ## Measuring a reference
 

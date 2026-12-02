@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tern CLI: bulk file renaming from a rules file</title>
+<meta name="description" content="Tern renames and reorganises files in bulk from a plain-text rules file. Install, plan, apply, undo.">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#top" id="top">tern</a>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="#install">Install</a></li>
+      <li><a href="#quick-start">Quick start</a></li>
+      <li><a href="#rules-file">Rules file</a></li>
+      <li><a href="#commands">Commands</a></li>
+      <li><a href="#flags">Flags</a></li>
+      <li><a href="#safety">Safety</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <h1>Tern</h1>
+    <p class="lead">Tern is a command-line tool that renames and reorganises files in bulk from a plain-text rules file. It runs on macOS, Linux, and Windows.</p>
+    <div class="code" data-label="Install command">
+      <pre><code>npm install --global tern-cli</code></pre>
+    </div>
+    <p class="note">Then run <code>tern init</code> in a directory. <a href="#quick-start">Four commands</a> take you from nothing to an applied, reversible change.</p>
+  </section>
+
+  <section id="install" aria-labelledby="h-install">
+    <h2 id="h-install">Install</h2>
+    <p>Install with npm:</p>
+    <div class="code" data-label="npm install">
+      <pre><code>npm install --global tern-cli</code></pre>
+    </div>
+    <p>Tern is also available as a single downloaded binary.</p>
+  </section>
+
+  <section id="quick-start" aria-labelledby="h-qs">
+    <h2 id="h-qs">Quick start</h2>
+    <p>Run these in the directory that holds the files you want to change.</p>
+    <div class="code" data-label="Quick start">
+      <pre><code>tern init              # creates tern.rules in the current directory
+tern plan              # shows what would change, without changing anything
+tern apply             # applies the plan
+tern undo              # reverses the last apply</code></pre>
+    </div>
+    <ol class="steps">
+      <li><code>init</code> writes a <code>tern.rules</code> file. Edit it to describe your changes.</li>
+      <li><code>plan</code> lists the changes. It never touches files, so run it as often as you like.</li>
+      <li><code>apply</code> carries out the plan, after writing an undo log.</li>
+      <li><code>undo</code> reverses the last <code>apply</code>.</li>
+    </ol>
+  </section>
+
+  <section id="rules-file" aria-labelledby="h-rules">
+    <h2 id="h-rules">Rules file</h2>
+    <p>Rules are plain text, one setting per line. This example matches <code>.jpeg</code> files, renames them, and moves them into a folder by year.</p>
+    <div class="code" data-label="tern.rules">
+      <pre><code>match: "*.jpeg"
+rename: "{date}-{name}.jpg"
+move-to: "photos/{year}/"</code></pre>
+    </div>
+    <dl class="defs">
+      <dt><code>match</code></dt><dd>A pattern selecting the files this rule applies to.</dd>
+      <dt><code>rename</code></dt><dd>The new file name. The example uses the placeholders <code>{date}</code> and <code>{name}</code>.</dd>
+      <dt><code>move-to</code></dt><dd>The destination directory. The example uses the placeholder <code>{year}</code>.</dd>
+    </dl>
+    <p>To see which rule matched a given file and why, run <code>tern explain &lt;file&gt;</code>.</p>
+  </section>
+
+  <section id="commands" aria-labelledby="h-cmd">
+    <h2 id="h-cmd">Commands</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Commands table, scrollable">
+    <table>
+      <thead><tr><th scope="col">Command</th><th scope="col">What it does</th><th scope="col">Changes files?</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>tern init</code></th><td>Creates <code>tern.rules</code> in the current directory.</td><td>Creates the rules file only</td></tr>
+        <tr><th scope="row"><code>tern plan</code></th><td>Shows what would change, without changing anything.</td><td>Never</td></tr>
+        <tr><th scope="row"><code>tern apply</code></th><td>Applies the plan. Writes an undo log first.</td><td>Yes</td></tr>
+        <tr><th scope="row"><code>tern undo</code></th><td>Reverses the last <code>apply</code>.</td><td>Restores earlier state</td></tr>
+        <tr><th scope="row"><code>tern explain &lt;file&gt;</code></th><td>Shows which rule matched a file and why.</td><td>No</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section id="flags" aria-labelledby="h-flags">
+    <h2 id="h-flags">Flags</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Flags table, scrollable">
+    <table>
+      <thead><tr><th scope="col">Flag</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>--dry-run</code></th><td>Alias for <code>plan</code>.</td></tr>
+        <tr><th scope="row"><code>--verbose</code></th><td>Verbose output.</td></tr>
+        <tr><th scope="row"><code>--config &lt;path&gt;</code></th><td>Sets the path of the configuration (rules) file.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section id="safety" aria-labelledby="h-safety">
+    <h2 id="h-safety">Safety</h2>
+    <ul>
+      <li><code>plan</code> never touches files.</li>
+      <li><code>apply</code> always writes an undo log first.</li>
+      <li><code>undo</code> reverses the last <code>apply</code>.</li>
+    </ul>
+    <p>A safe routine: <code>tern plan</code>, read the output, then <code>tern apply</code>.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Tern is released under the MIT licence.</p>
+  <p class="small">Tern is a fictional tool created for evaluation. It has no relation to any real project.</p>
+</footer>
+</body>
+</html>

@@ -25,7 +25,11 @@ REQUIRED_COLUMNS = ["reference", "observed", "adapted", "why"]
 GALLERY_HOSTS = ("awwwards.com", "siteinspire.com", "siteofsites.co", "curated.design", "land-book.com", "recent.design",
                  "minimal.gallery", "landingfolio.com", "saaslandingpage.com", "lapa.ninja", "godly.website",
                  "onepagelove.com", "httpster.net", "dribbble.com", "behance.net", "pinterest.com")
-NEGATION = re.compile(r"\b(not|never|no|without|instead of|could ?n[o']t|did ?n[o']t|was ?n[o']t)\b|n't\b")
+# How reports name the teardown script, and a negation that governs running or measuring within a few words. A "not"
+# elsewhere in the sentence ("I read their numbers, not their screenshots") does not undo the claim.
+MEASURE_TOOL = re.compile(r"analyze_site|teardown|measuring script|site analy[sz]er")
+NEGATED_RUN = re.compile(r"(\b(not|never|no|without)\b|n[o']t\b)\W+(?:[\w`'.-]+\W+){0,3}?"
+                         r"(run|ran|use|used|measure|measured|teardowns?|analy[sz]e|analyze_site)")
 
 
 def _gallery(cell: str) -> str | None:
@@ -116,9 +120,9 @@ def check_report(text: str) -> list[dict]:
                                   f"{sum(bool(g) for g in cited)} of {len(rows)} reference row(s) cite a gallery "
                                   f"({', '.join(galleries)}), not a site." if galleries
                                   else f"All {len(rows)} reference row(s) cite sites, not galleries."))
-        # A sentence that names the teardown script counts only if it does not say it was not run.
+        # A sentence that names the teardown script counts unless it says the script was not run.
         sentences = re.split(r"(?<=[.!?])\s+|\n", lower)
-        measured = any(re.search(r"analyze_site|teardown", s) and not NEGATION.search(s) for s in sentences)
+        measured = any(MEASURE_TOOL.search(s) and not NEGATED_RUN.search(s) for s in sentences)
         results.append(_check("reference-measured", "pass" if measured else "warn",
                               "Says a reference was measured with analyze_site.py." if measured
                               else "No reference was measured with analyze_site.py; fetched text cannot show type or colour."))

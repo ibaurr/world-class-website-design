@@ -1,0 +1,219 @@
+{
+  "brief": "local-business",
+  "condition": "with-skill",
+  "run": 3,
+  "fingerprint": {
+    "title": "Salt & Ember Bakehouse \u00b7 14 Mill Lane, Harbourtown",
+    "viewport": [
+      1440,
+      900
+    ],
+    "display": "Sorts Mill Goudy",
+    "display_tier": "other",
+    "text": "Wix Madefor Text",
+    "text_tier": "other",
+    "families": [
+      [
+        "Wix Madefor Text",
+        1047
+      ],
+      [
+        "Sorts Mill Goudy",
+        383
+      ]
+    ],
+    "ground": {
+      "hex": "#eef4fa",
+      "lightness": 0.964,
+      "chroma": 0.01,
+      "hue": 247.9,
+      "mode": "light"
+    },
+    "accent": {
+      "hex": "#936071",
+      "lightness": 0.549,
+      "chroma": 0.07,
+      "hue": 358.1,
+      "default_band": null
+    },
+    "sequence": [
+      "hero:grid3",
+      "section:index",
+      "section:index",
+      "section:band",
+      "section:split-sticky",
+      "footer:stack"
+    ],
+    "section_count": 6
+  },
+  "raw": {
+    "title": "Salt & Ember Bakehouse \u00b7 14 Mill Lane, Harbourtown",
+    "viewport": [
+      1440,
+      900
+    ],
+    "docHeight": 5177,
+    "display": "Sorts Mill Goudy",
+    "displaySize": 152,
+    "text": "Wix Madefor Text",
+    "families": [
+      [
+        "Wix Madefor Text",
+        1047
+      ],
+      [
+        "Sorts Mill Goudy",
+        383
+      ]
+    ],
+    "colors": [
+      [
+        "#eef4fa",
+        15282727.46875
+      ],
+      [
+        "#f6fbff",
+        2042104.4189453125
+      ],
+      [
+        "#262f37",
+        1873305.767609063
+      ],
+      [
+        "#ffffff",
+        215167.52513671876
+      ],
+      [
+        "#5b656f",
+        61919.82964726562
+      ],
+      [
+        "#936071",
+        52745.15625
+      ],
+      [
+        "#7a4a5c",
+        28167.135749999998
+      ],
+      [
+        "#878d92",
+        6418.390625
+      ],
+      [
+        "#ccd2d7",
+        2460.859375
+      ]
+    ],
+    "canvas": "#eef4fa",
+    "sections": [
+      {
+        "tag": "section",
+        "top": 68,
+        "px": 1101,
+        "height": 1.22,
+        "cols": 3,
+        "repeat": 3,
+        "perRow": 3,
+        "rowPx": 139,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 152,
+        "chars": 250,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": true,
+        "heading": "Slow dough, hot oven."
+      },
+      {
+        "tag": "section",
+        "top": 1169,
+        "px": 1021,
+        "height": 1.13,
+        "cols": 1,
+        "repeat": 6,
+        "perRow": 1,
+        "rowPx": 88,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 70.4,
+        "chars": 172,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "The menu"
+      },
+      {
+        "tag": "section",
+        "top": 2190,
+        "px": 1310,
+        "height": 1.46,
+        "cols": 2,
+        "repeat": 5,
+        "perRow": 1,
+        "rowPx": 152,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 70.4,
+        "chars": 605,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Pre-order for pick-up"
+      },
+      {
+        "tag": "section",
+        "top": 3499,
+        "px": 737,
+        "height": 0.82,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": true,
+        "maxFont": 96,
+        "chars": 70,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": ""
+      },
+      {
+        "tag": "section",
+        "top": 4236,
+        "px": 655,
+        "height": 0.73,
+        "cols": 5,
+        "repeat": 4,
+        "perRow": 1,
+        "rowPx": 78,
+        "stickySide": true,
+        "band": false,
+        "maxFont": 70.4,
+        "chars": 212,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Come in"
+      },
+      {
+        "tag": "footer",
+        "top": 4891,
+        "px": 286,
+        "height": 0.32,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 41.6,
+        "chars": 241,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": ""
+      }
+    ]
+  }
+}

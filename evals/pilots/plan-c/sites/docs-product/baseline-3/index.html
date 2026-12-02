@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tern CLI: bulk file renaming from a rules file</title>
+<meta name="description" content="Tern renames and reorganises files in bulk from a plain-text rules file. Install, preview with plan, apply, and undo.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Tern CLI, top of page">tern</a>
+    <nav aria-label="Page sections">
+      <ul>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#quick-start">Quick start</a></li>
+        <li><a href="#rules-file">Rules file</a></li>
+        <li><a href="#commands">Commands</a></li>
+        <li><a href="#flags">Flags</a></li>
+        <li><a href="#safety">Safety</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero" id="top">
+    <h1>Tern</h1>
+    <p class="lede">Tern is a command-line tool that renames and reorganises files in bulk from a plain-text rules file. It runs on macOS, Linux, and Windows.</p>
+
+    <h2 id="install" class="sr-only">Install</h2>
+    <div class="code" data-label="Install command">
+      <div class="code-head"><span>Install (shell)</span></div>
+<pre tabindex="0"><code>npm install --global tern-cli</code></pre>
+    </div>
+    <p class="note">Tern is also available as a single downloaded binary.</p>
+    <p class="jump"><a href="#quick-start">Then run the four quick-start commands &darr;</a></p>
+  </section>
+
+  <section class="wrap" id="quick-start" aria-labelledby="qs-h">
+    <h2 id="qs-h">Quick start</h2>
+    <p>Run these in a directory containing the files you want to reorganise. Nothing changes on disk until <code>tern apply</code>.</p>
+    <div class="code" data-label="Quick start commands">
+      <div class="code-head"><span>Shell</span></div>
+<pre tabindex="0"><code>tern init              # creates tern.rules in the current directory
+tern plan              # shows what would change, without changing anything
+tern apply             # applies the plan
+tern undo              # reverses the last apply</code></pre>
+    </div>
+    <ol class="steps">
+      <li><code>init</code> writes a starter <code>tern.rules</code> file. Edit it to describe your files.</li>
+      <li><code>plan</code> prints the changes it would make. It never touches files.</li>
+      <li><code>apply</code> performs them, after writing an undo log.</li>
+      <li><code>undo</code> reverses the last <code>apply</code>.</li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="rules-file" aria-labelledby="rf-h">
+    <h2 id="rf-h">Rules file</h2>
+    <p>Rules live in a plain-text file, <code>tern.rules</code>. This rule matches <code>.jpeg</code> files, renames them using the file's date and name, and moves them into a folder by year.</p>
+    <div class="code" data-label="Rules file example">
+      <div class="code-head"><span>tern.rules</span></div>
+<pre tabindex="0"><code>match: "*.jpeg"
+rename: "{date}-{name}.jpg"
+move-to: "photos/{year}/"</code></pre>
+    </div>
+    <dl class="defs">
+      <dt><code>match</code></dt>
+      <dd>A pattern selecting which files the rule applies to.</dd>
+      <dt><code>rename</code></dt>
+      <dd>The new file name. <code>{date}</code> and <code>{name}</code> are placeholders filled in per file.</dd>
+      <dt><code>move-to</code></dt>
+      <dd>The destination folder. <code>{year}</code> is a placeholder filled in per file.</dd>
+    </dl>
+    <p class="note">To see which rule matched a given file and why, run <code>tern explain &lt;file&gt;</code>.</p>
+  </section>
+
+  <section class="wrap" id="commands" aria-labelledby="cmd-h">
+    <h2 id="cmd-h">Commands</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="cmd-h">
+      <table>
+        <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>tern init</code></th><td>Creates <code>tern.rules</code> in the current directory.</td></tr>
+          <tr><th scope="row"><code>tern plan</code></th><td>Shows what would change, without changing anything.</td></tr>
+          <tr><th scope="row"><code>tern apply</code></th><td>Applies the plan. Writes an undo log first.</td></tr>
+          <tr><th scope="row"><code>tern undo</code></th><td>Reverses the last apply.</td></tr>
+          <tr><th scope="row"><code>tern explain &lt;file&gt;</code></th><td>Shows which rule matched a file, and why.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap" id="flags" aria-labelledby="fl-h">
+    <h2 id="fl-h">Flags</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="fl-h">
+      <table>
+        <thead><tr><th scope="col">Flag</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>--dry-run</code></th><td>Alias for <code>plan</code>.</td></tr>
+          <tr><th scope="row"><code>--verbose</code></th><td>Prints more detail while running.</td></tr>
+          <tr><th scope="row"><code>--config &lt;path&gt;</code></th><td>Uses the rules file at <code>&lt;path&gt;</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap" id="safety" aria-labelledby="sf-h">
+    <h2 id="sf-h">Safety</h2>
+    <ul class="plain">
+      <li><code>plan</code> never touches files.</li>
+      <li><code>apply</code> always writes an undo log first.</li>
+      <li><code>undo</code> reverses the last <code>apply</code>.</li>
+    </ul>
+    <p>Run <code>tern plan</code> before every <code>tern apply</code>.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Tern is released under the MIT licence.</p>
+  </div>
+</footer>
+</body>
+</html>

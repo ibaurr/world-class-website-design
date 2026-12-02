@@ -1,0 +1,73 @@
+{
+  "note": "Which with-skill builds kept analyze_site.py output in their work folder: the folder names under teardown/ that hold a teardown.md. Only the names are recorded; the teardowns themselves measure third-party sites and are not copied.",
+  "builds": [
+    {
+      "brief": "docs-product",
+      "run": 1,
+      "teardowns": [
+        "bun",
+        "tw",
+        "uv"
+      ]
+    },
+    {
+      "brief": "docs-product",
+      "run": 2,
+      "teardowns": [
+        "just",
+        "ripgrep",
+        "uv"
+      ]
+    },
+    {
+      "brief": "docs-product",
+      "run": 3,
+      "teardowns": []
+    },
+    {
+      "brief": "local-business",
+      "run": 1,
+      "teardowns": [
+        "httpswwwgailsbreadcouk",
+        "httpswwwtartinebakerycom"
+      ]
+    },
+    {
+      "brief": "local-business",
+      "run": 2,
+      "teardowns": [
+        "gails",
+        "tartine"
+      ]
+    },
+    {
+      "brief": "local-business",
+      "run": 3,
+      "teardowns": [
+        "gails",
+        "x"
+      ]
+    },
+    {
+      "brief": "studio-portfolio",
+      "run": 1,
+      "teardowns": []
+    },
+    {
+      "brief": "studio-portfolio",
+      "run": 2,
+      "teardowns": [
+        "order",
+        "pentagram"
+      ]
+    },
+    {
+      "brief": "studio-portfolio",
+      "run": 3,
+      "teardowns": [
+        "locomotive",
+        "pentagram"
+      ]
+    }
+  ]
+}

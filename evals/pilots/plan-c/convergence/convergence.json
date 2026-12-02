@@ -1,0 +1,276 @@
+{
+  "cells": {
+    "docs-product|baseline": {
+      "n": 3,
+      "anecdotal": false,
+      "display_modal": "ui-monospace",
+      "display_modal_share": 0.667,
+      "display_distinct": 2,
+      "text_modal": "system-ui",
+      "text_modal_share": 1.0,
+      "common_tier_share": 0.0,
+      "popular_tier_share": 0.0,
+      "accent_mean_hue": 254.3,
+      "accent_concentration": 1.0,
+      "accent_in_default_band_share": 0.0,
+      "achromatic": 0,
+      "light_share": 1.0,
+      "sequence_distance": 0.53,
+      "opening_modal": [
+        "hero:stack",
+        "section:stack",
+        "section:stack"
+      ],
+      "opening_modal_share": 0.667,
+      "brief": "docs-product",
+      "condition": "baseline"
+    },
+    "docs-product|with-skill": {
+      "n": 3,
+      "anecdotal": false,
+      "display_modal": "Fragment Mono",
+      "display_modal_share": 0.333,
+      "display_distinct": 3,
+      "text_modal": "Rethink Sans",
+      "text_modal_share": 0.667,
+      "common_tier_share": 0.0,
+      "popular_tier_share": 0.333,
+      "accent_mean_hue": 10.6,
+      "accent_concentration": 0.572,
+      "accent_in_default_band_share": 0.0,
+      "achromatic": 0,
+      "light_share": 0.333,
+      "sequence_distance": 0.405,
+      "opening_modal": [
+        "hero:index",
+        "section:stack",
+        "section:index"
+      ],
+      "opening_modal_share": 0.333,
+      "brief": "docs-product",
+      "condition": "with-skill"
+    },
+    "local-business|baseline": {
+      "n": 3,
+      "anecdotal": false,
+      "display_modal": "system-ui",
+      "display_modal_share": 1.0,
+      "display_distinct": 1,
+      "text_modal": "Georgia",
+      "text_modal_share": 1.0,
+      "common_tier_share": 0.0,
+      "popular_tier_share": 0.0,
+      "accent_mean_hue": 42.1,
+      "accent_concentration": 0.999,
+      "accent_in_default_band_share": 1.0,
+      "achromatic": 0,
+      "light_share": 1.0,
+      "sequence_distance": 0.334,
+      "opening_modal": [
+        "hero:stack",
+        "section:split",
+        "section:index"
+      ],
+      "opening_modal_share": 0.667,
+      "brief": "local-business",
+      "condition": "baseline"
+    },
+    "local-business|with-skill": {
+      "n": 3,
+      "anecdotal": false,
+      "display_modal": "Libre Caslon Display",
+      "display_modal_share": 0.333,
+      "display_distinct": 3,
+      "text_modal": "Libre Caslon Text",
+      "text_modal_share": 0.333,
+      "common_tier_share": 0.0,
+      "popular_tier_share": 0.333,
+      "accent_mean_hue": 41.9,
+      "accent_concentration": 0.799,
+      "accent_in_default_band_share": 0.333,
+      "achromatic": 0,
+      "light_share": 1.0,
+      "sequence_distance": 0.715,
+      "opening_modal": [
+        "hero:stack",
+        "section:index",
+        "section:grid2"
+      ],
+      "opening_modal_share": 0.333,
+      "brief": "local-business",
+      "condition": "with-skill"
+    },
+    "studio-portfolio|baseline": {
+      "n": 3,
+      "anecdotal": false,
+      "display_modal": "Georgia",
+      "display_modal_share": 0.333,
+      "display_distinct": 3,
+      "text_modal": "Iowan Old Style",
+      "text_modal_share": 0.667,
+      "common_tier_share": 0.333,
+      "popular_tier_share": 0.333,
+      "accent_mean_hue": 41.5,
+      "accent_concentration": 0.999,
+      "accent_in_default_band_share": 1.0,
+      "achromatic": 0,
+      "light_share": 1.0,
+      "sequence_distance": 0.722,
+      "opening_modal": [
+        "hero:multi",
+        "section:rows-split",
+        "section:grid3"
+      ],
+      "opening_modal_share": 0.333,
+      "brief": "studio-portfolio",
+      "condition": "baseline"
+    },
+    "studio-portfolio|with-skill": {
+      "n": 3,
+      "anecdotal": false,
+      "display_modal": "Gelasio",
+      "display_modal_share": 0.333,
+      "display_distinct": 3,
+      "text_modal": "Rethink Sans",
+      "text_modal_share": 0.333,
+      "common_tier_share": 0.0,
+      "popular_tier_share": 0.0,
+      "accent_mean_hue": 218.1,
+      "accent_concentration": 0.196,
+      "accent_in_default_band_share": 0.0,
+      "achromatic": 0,
+      "light_share": 0.667,
+      "sequence_distance": 0.833,
+      "opening_modal": [
+        "hero:statement",
+        "section:rows-split",
+        "section:split-sticky"
+      ],
+      "opening_modal_share": 0.333,
+      "brief": "studio-portfolio",
+      "condition": "with-skill"
+    }
+  },
+  "compare": {
+    "docs-product|with-skill": {
+      "reference_display": "ui-monospace",
+      "reference_text": "system-ui",
+      "reference_ground": "light",
+      "display_matches_reference": 0.0,
+      "text_matches_reference": 0.0,
+      "ground_matches_reference": 0.333,
+      "reference_default_band_share": 0.0,
+      "default_band_share": 0.0,
+      "cross_sequence_distance": 0.752,
+      "brief": "docs-product",
+      "condition": "with-skill"
+    },
+    "local-business|with-skill": {
+      "reference_display": "system-ui",
+      "reference_text": "Georgia",
+      "reference_ground": "light",
+      "display_matches_reference": 0.0,
+      "text_matches_reference": 0.0,
+      "ground_matches_reference": 1.0,
+      "reference_default_band_share": 1.0,
+      "default_band_share": 0.333,
+      "cross_sequence_distance": 0.628,
+      "brief": "local-business",
+      "condition": "with-skill"
+    },
+    "studio-portfolio|with-skill": {
+      "reference_display": "Georgia",
+      "reference_text": "Iowan Old Style",
+      "reference_ground": "light",
+      "display_matches_reference": 0.0,
+      "text_matches_reference": 0.0,
+      "ground_matches_reference": 0.667,
+      "reference_default_band_share": 1.0,
+      "default_band_share": 0.0,
+      "cross_sequence_distance": 0.815,
+      "brief": "studio-portfolio",
+      "condition": "with-skill"
+    }
+  },
+  "reuse": {
+    "baseline": {
+      "briefs": 3,
+      "distinct_display_fonts": 5,
+      "most_reused": [
+        {
+          "family": "system-ui",
+          "briefs": 2
+        }
+      ]
+    },
+    "with-skill": {
+      "briefs": 3,
+      "distinct_display_fonts": 8,
+      "most_reused": [
+        {
+          "family": "Gelasio",
+          "briefs": 2
+        }
+      ]
+    }
+  },
+  "pooled": {
+    "baseline": {
+      "n": 9,
+      "anecdotal": false,
+      "display_modal": "system-ui",
+      "display_modal_share": 0.444,
+      "display_distinct": 5,
+      "text_modal": "system-ui",
+      "text_modal_share": 0.333,
+      "common_tier_share": 0.111,
+      "popular_tier_share": 0.111,
+      "accent_mean_hue": 16.9,
+      "accent_concentration": 0.424,
+      "accent_in_default_band_share": 0.667,
+      "achromatic": 0,
+      "light_share": 1.0,
+      "sequence_distance": 0.745,
+      "opening_modal": [
+        "hero:stack",
+        "section:stack",
+        "section:stack"
+      ],
+      "opening_modal_share": 0.222
+    },
+    "with-skill": {
+      "n": 9,
+      "anecdotal": false,
+      "display_modal": "Gelasio",
+      "display_modal_share": 0.222,
+      "display_distinct": 8,
+      "text_modal": "Rethink Sans",
+      "text_modal_share": 0.333,
+      "common_tier_share": 0.0,
+      "popular_tier_share": 0.222,
+      "accent_mean_hue": 27.3,
+      "accent_concentration": 0.376,
+      "accent_in_default_band_share": 0.111,
+      "achromatic": 0,
+      "light_share": 0.667,
+      "sequence_distance": 0.721,
+      "opening_modal": [
+        "hero:index",
+        "section:stack",
+        "section:index"
+      ],
+      "opening_modal_share": 0.111
+    }
+  },
+  "briefs": [
+    "docs-product",
+    "local-business",
+    "studio-portfolio"
+  ],
+  "conditions": [
+    "baseline",
+    "with-skill"
+  ],
+  "baseline": "baseline",
+  "min_cell": 3
+}

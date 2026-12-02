@@ -1,0 +1,199 @@
+{
+  "brief": "studio-portfolio",
+  "condition": "baseline",
+  "run": 2,
+  "fingerprint": {
+    "title": "Hollow Oak Studio \u2014 We make quiet things that are hard to forget",
+    "viewport": [
+      1440,
+      900
+    ],
+    "display": "Iowan Old Style",
+    "display_tier": "system",
+    "text": "Iowan Old Style",
+    "text_tier": "system",
+    "families": [
+      [
+        "Iowan Old Style",
+        1267
+      ],
+      [
+        "Georgia",
+        23
+      ]
+    ],
+    "ground": {
+      "hex": "#efe6d4",
+      "lightness": 0.927,
+      "chroma": 0.026,
+      "hue": 84.6,
+      "mode": "light"
+    },
+    "accent": {
+      "hex": "#a23f18",
+      "lightness": 0.498,
+      "chroma": 0.141,
+      "hue": 39.8,
+      "default_band": "peach, terracotta, and orange"
+    },
+    "sequence": [
+      "hero:split",
+      "section:rows-split",
+      "section:grid3",
+      "section:stack",
+      "section:band",
+      "footer:stack"
+    ],
+    "section_count": 6
+  },
+  "raw": {
+    "title": "Hollow Oak Studio \u2014 We make quiet things that are hard to forget",
+    "viewport": [
+      1440,
+      900
+    ],
+    "docHeight": 5375,
+    "display": "Iowan Old Style",
+    "displaySize": 131.2,
+    "text": "Iowan Old Style",
+    "families": [
+      [
+        "Iowan Old Style",
+        1267
+      ],
+      [
+        "Georgia",
+        23
+      ]
+    ],
+    "colors": [
+      [
+        "#efe6d4",
+        15546605.805359375
+      ],
+      [
+        "#2a1f16",
+        1736324.5092890623
+      ],
+      [
+        "#a23f18",
+        778378.128
+      ],
+      [
+        "#ffffff",
+        134466.048
+      ]
+    ],
+    "canvas": "#efe6d4",
+    "sections": [
+      {
+        "tag": "section",
+        "top": 76,
+        "px": 973,
+        "height": 1.08,
+        "cols": 2,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 131.2,
+        "chars": 189,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": true,
+        "heading": "We make quiet things that are hard to fo"
+      },
+      {
+        "tag": "section",
+        "top": 1048,
+        "px": 2746,
+        "height": 3.05,
+        "cols": 4,
+        "repeat": 4,
+        "perRow": 1,
+        "rowPx": 541,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 104,
+        "chars": 1010,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Selected work"
+      },
+      {
+        "tag": "section",
+        "top": 3794,
+        "px": 467,
+        "height": 0.52,
+        "cols": 3,
+        "repeat": 3,
+        "perRow": 3,
+        "rowPx": 186,
+        "stickySide": false,
+        "band": true,
+        "maxFont": 48,
+        "chars": 58,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "What we do"
+      },
+      {
+        "tag": "section",
+        "top": 4261,
+        "px": 540,
+        "height": 0.6,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 48,
+        "chars": 222,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "The studio"
+      },
+      {
+        "tag": "section",
+        "top": 4801,
+        "px": 504,
+        "height": 0.56,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": true,
+        "maxFont": 86.4,
+        "chars": 69,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": "Start a project"
+      },
+      {
+        "tag": "footer",
+        "top": 5305,
+        "px": 70,
+        "height": 0.08,
+        "cols": 1,
+        "repeat": 0,
+        "perRow": 0,
+        "rowPx": 0,
+        "stickySide": false,
+        "band": false,
+        "maxFont": 14.4,
+        "chars": 81,
+        "vw": 1440,
+        "vh": 900,
+        "hasH1": false,
+        "heading": ""
+      }
+    ]
+  }
+}
