@@ -16,6 +16,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import skill_paths  # noqa: E402,F401  (puts the skill's scripts/ folder on sys.path)
 import blind_copy as bc  # noqa: E402
 
 try:

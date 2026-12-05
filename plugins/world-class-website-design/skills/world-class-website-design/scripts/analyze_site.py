@@ -10,7 +10,7 @@ references/design-research.md. It is a measurement of one render, not a
 template: learn the underlying decisions, do not copy layouts, copy, or assets.
 
 Usage:
-    python3 scripts/analyze_site.py https://example.com --out teardown/example
+    python3 <skill>/scripts/analyze_site.py https://example.com --out teardown/example
 
 Requires (only for this script, not for check_skill.py):
     pip install playwright && python3 -m playwright install chromium

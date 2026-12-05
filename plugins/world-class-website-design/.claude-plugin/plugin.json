@@ -1,0 +1,12 @@
+{
+  "name": "world-class-website-design",
+  "description": "Research, design, redesign, and implement distinctive, accessible websites, with measured references, dealt creative directions, browser-tested motion recipes, and a rendered-site checker.",
+  "author": {
+    "name": "ibaurr",
+    "url": "https://github.com/ibaurr"
+  },
+  "homepage": "https://github.com/ibaurr/world-class-website-design",
+  "repository": "https://github.com/ibaurr/world-class-website-design",
+  "license": "MIT",
+  "keywords": ["web-design", "frontend", "accessibility", "motion", "typography", "skill"]
+}

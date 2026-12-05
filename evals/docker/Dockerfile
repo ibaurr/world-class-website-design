@@ -4,7 +4,7 @@
 # Build (the Claude Code version is pinned so every build in a batch runs the same one; match it to `claude --version`):
 #   docker build -t wcwd-builder --build-arg CLAUDE_CODE_VERSION=2.1.332 evals/docker
 #
-# What a builder gets: Bash, Python 3 with Playwright and Chromium (so the skill's evals/check_site.py runs),
+# What a builder gets: Bash, Python 3 with Playwright and Chromium (so the skill's scripts/check_site.py runs),
 # Node.js, git, and internet access. What it does not get: your files, your ~/.claude (no CLAUDE.md, user skills,
 # plugins, or MCP servers), or this repository.
 FROM mcr.microsoft.com/playwright/python:v1.65.2-noble

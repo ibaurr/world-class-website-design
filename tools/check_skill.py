@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
 """Dependency-free contract check for the agent skill repository.
 
-This tests skill metadata and instruction coverage, not generated websites.
+This tests skill metadata, instruction coverage, and the plugin packaging, not generated websites.
 """
 from pathlib import Path
+import json
 import py_compile
 import re
 import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+PLUGIN_REL = "plugins/world-class-website-design"
+SKILL_REL = f"{PLUGIN_REL}/skills/world-class-website-design"
+SKILL_DIR = ROOT / SKILL_REL
 errors = []
 
 
@@ -21,39 +25,44 @@ def read(path: str) -> str:
     return file.read_text(encoding="utf-8")
 
 
+def sread(path: str) -> str:
+    """Read a file of the shipped skill, by its path inside the skill folder."""
+    return read(f"{SKILL_REL}/{path}")
+
+
 def require(label: str, text: str, items: list[str]) -> None:
     for item in items:
         if item.casefold() not in text.casefold():
             errors.append(f"{label}: missing required phrase: {item}")
 
 
-skill = read("SKILL.md")
+skill = sread("SKILL.md")
 readme = read("README.md")
-research = read("references/design-research.md")
-typography = read("references/typography.md")
-accessibility = read("references/accessibility.md")
-content = read("references/content-design.md")
-testing = read("references/testing-and-qa.md")
-ambition = read("references/creative-ambition.md")
-read("references/design-principles.md")
-read("references/motion-and-scrolling.md")
+research = sread("references/design-research.md")
+typography = sread("references/typography.md")
+accessibility = sread("references/accessibility.md")
+content = sread("references/content-design.md")
+testing = sread("references/testing-and-qa.md")
+ambition = sread("references/creative-ambition.md")
+sread("references/design-principles.md")
+sread("references/motion-and-scrolling.md")
 
 if not re.match(r"\A---\nname: world-class-website-design\ndescription: .+\n---\n", skill):
     errors.append("SKILL.md: invalid or missing Agent Skills frontmatter")
 
 for path in sorted(set(re.findall(r"references/[\w-]+\.md", skill))):
-    read(path)
+    sread(path)
 
 require("SKILL.md", skill, [
     "reference-comparison table", "references/typography.md",
     "references/accessibility.md", "references/content-design.md",
     "references/testing-and-qa.md", "references/creative-ambition.md",
     "ambition level", "big idea", "signature moment", "scripts/analyze_site.py",
-    "evals/check_site.py", "could not be measured",
+    "scripts/check_site.py", "could not be measured", "${CLAUDE_SKILL_DIR}", "Never write into the skill's folder",
     "references/art-direction.md", "references/templates/brief.md",
     "references/templates/final-report.md", "references/templates/tokens.css",
 ])
-require("Art direction", read("references/art-direction.md"), [
+require("Art direction", sread("references/art-direction.md"), [
     "SIL Open Font License", "letter-spacing", "recipes/procedural-texture.md", "Fontshare",
     "placeholder", "I did not verify",
 ])
@@ -78,15 +87,16 @@ require("Content design", content, [
     "empty", "loading", "error", "success", "validation", "microcopy",
 ])
 require("Testing", testing, [
-    "320px", "768px", "1440px", "python3 scripts/check_skill.py",
+    "320px", "768px", "1440px", "python3 tools/check_skill.py",
     "manual", "documentation contract test",
-    "evals/check_site.py", "could not be measured", "heuristics", "does **not** test whether forms work",
+    "scripts/check_site.py", "could not be measured", "heuristics", "does **not** test whether forms work",
     "page structure",
 ])
 require("README", readme, [
-    ".claude/skills/world-class-website-design",
-    ".agents/skills/world-class-website-design",
-    "python3 scripts/check_skill.py",
+    "/plugin install world-class-website-design --marketplace ibaurr/world-class-website-design",
+    "codex plugin marketplace add ibaurr/world-class-website-design",
+    "raw.githubusercontent.com/ibaurr/world-class-website-design/main/plugins/world-class-website-design/skills/",
+    "python3 tools/check_skill.py", "python3 tools/build_catalog.py",
     "verification", "scripts/analyze_site.py", "unittest discover",
     "references/recipes/README.md", "scripts/sync_recipes.py", "scripts.test_recipes",
 ])
@@ -94,7 +104,7 @@ require("SKILL.md recipes", skill, ["references/recipes/README.md"])
 
 # Recipe library: every recipe has the required sections, appears in the index,
 # has a demo page, and its code blocks match that demo exactly.
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(SKILL_DIR / "scripts"))
 import sync_recipes  # noqa: E402  (stdlib-only, so this check stays dependency-free)
 
 RECIPE_PARTS = [
@@ -102,17 +112,17 @@ RECIPE_PARTS = [
     "## Mobile and touch", "## Performance", "## Pitfalls",
     "**Demo:**", "**Dependencies:**", "**Verified:**",
 ]
-recipes_index = read("references/recipes/README.md")
-recipe_files = [p for p in sorted((ROOT / "references" / "recipes").glob("*.md")) if p.stem != "README"]
+recipes_index = sread("references/recipes/README.md")
+recipe_files = [p for p in sorted((SKILL_DIR / "references" / "recipes").glob("*.md")) if p.stem != "README"]
 if not recipe_files:
     errors.append("references/recipes: no recipes found")
 for recipe in recipe_files:
-    rel = recipe.relative_to(ROOT).as_posix()
+    rel = recipe.relative_to(SKILL_DIR).as_posix()
     require(rel, recipe.read_text(encoding="utf-8"), RECIPE_PARTS)
     if f"({recipe.name})" not in recipes_index:
         errors.append(f"references/recipes/README.md: index does not link {recipe.name}")
-for demo in sorted((ROOT / "references" / "recipes" / "demos").glob("*.html")):
-    if not (ROOT / "references" / "recipes" / f"{demo.stem}.md").is_file():
+for demo in sorted((SKILL_DIR / "references" / "recipes" / "demos").glob("*.html")):
+    if not (SKILL_DIR / "references" / "recipes" / f"{demo.stem}.md").is_file():
         errors.append(f"references/recipes/demos/{demo.name}: demo has no recipe write-up")
 errors += sync_recipes.run(write=False)
 
@@ -146,7 +156,7 @@ for plan in ("plan-b", "plan-c"):
         errors.append(f"Missing evals/pilots/{plan}/README.md")
 if not (ROOT / "evals" / "pilots" / "plan-a" / "README.md").is_file():
     errors.append("Missing evals/pilots/plan-a/README.md")
-if not (ROOT / "scripts" / "data" / "popular-fonts.json").is_file():
+if not (SKILL_DIR / "scripts" / "data" / "popular-fonts.json").is_file():
     errors.append("Missing scripts/data/popular-fonts.json")
 require("Eval judge prompt (blinding)", read("evals/judge-prompt.md"), ["blind_copy.py"])
 require("README evals", readme, ["evals/README.md"])
@@ -157,37 +167,74 @@ require("SKILL.md (divergence)", skill, ["references/divergence.md", "references
                                          "build the one it assigns", "preference is not a reason", "Do not pass `--seed`",
                                          "deals.jsonl", "never in `/tmp`"])
 require("SKILL.md (structure)", skill, ["page structure", "every structure warning"])
-require("Divergence", read("references/divergence.md"), [
+require("Divergence", sread("references/divergence.md"), [
     "obvious", "scripts/diverge.py", "scripts/refresh_font_pool.py", "common tier", "does not show how strong",
     "contrast", "has not yet been measured", "Build the assigned direction", "not reasons", "record every seed",
     "deals.jsonl", "do not pass `--seed`",
 ])
-require("Design research (evidence)", read("references/design-research.md"), ["Run it from the project folder", "--project"])
-require("Composition", read("references/composition.md"), [
+require("Design research (evidence)", sread("references/design-research.md"), ["Run it from the project folder", "--project"])
+require("Composition", sread("references/composition.md"), [
     "no two neighbouring sections share a pattern", "tokens.css", "test_composition", "checks rules 1 and 5",
 ])
 require("README (divergence)", readme, ["scripts/diverge.py", "references/divergence.md", "refresh_font_pool.py"])
-require("Brief template", read("references/templates/brief.md"), ["Directions considered", "Obvious default", "Assigned direction"])
-require("Final report template", read("references/templates/final-report.md"), ["Directions considered", "Obvious default"])
+require("Brief template", sread("references/templates/brief.md"), ["Directions considered", "Obvious default", "Assigned direction"])
+require("Final report template", sread("references/templates/final-report.md"), ["Directions considered", "Obvious default"])
 for data_file in ("font-pool.json", "font-pairs-source.json", "composition-patterns.json"):
-    if not (ROOT / "scripts" / "data" / data_file).is_file():
+    if not (SKILL_DIR / "scripts" / "data" / data_file).is_file():
         errors.append(f"Missing scripts/data/{data_file}")
 
 # Every Python script must at least compile, and the teardown script must keep
 # its optional dependency lazy so this check and CI stay dependency-free.
-for script in sorted([*(ROOT / "scripts").glob("*.py"), *(ROOT / "evals").glob("*.py")]):
+for script in sorted([*(SKILL_DIR / "scripts").glob("*.py"), *(ROOT / "evals").glob("*.py"), *(ROOT / "tools").glob("*.py")]):
     try:
         with tempfile.TemporaryDirectory() as tmp:
             py_compile.compile(str(script), cfile=str(Path(tmp) / "out.pyc"), doraise=True)
     except py_compile.PyCompileError as exc:
         errors.append(f"{script.name}: does not compile: {exc.msg}")
-analyze = read("scripts/analyze_site.py")
+analyze = sread("scripts/analyze_site.py")
 if re.search(r"^(import|from)\s+playwright", analyze, re.M):
     errors.append("scripts/analyze_site.py: playwright must be imported lazily inside capture()")
-if re.search(r"^(import|from)\s+playwright", read("evals/check_site.py"), re.M):
-    errors.append("evals/check_site.py: playwright must be imported lazily inside main()")
+if re.search(r"^(import|from)\s+playwright", sread("scripts/check_site.py"), re.M):
+    errors.append("scripts/check_site.py: playwright must be imported lazily inside main()")
 if not (ROOT / ".github/workflows/skill-checks.yml").is_file():
     errors.append("Missing GitHub Actions regression workflow")
+
+# Packaging: the marketplace names the plugin, the plugin holds the skill, and an install delivers only the plugin
+# folder, so nothing the skill links to may sit outside it.
+def load_json(path: str) -> dict:
+    try:
+        return json.loads(read(path) or "{}")
+    except json.JSONDecodeError as exc:
+        errors.append(f"{path}: invalid JSON: {exc}")
+        return {}
+
+
+market = load_json(".claude-plugin/marketplace.json")
+entries = [p for p in market.get("plugins", []) if p.get("name") == "world-class-website-design"]
+if not market.get("owner", {}).get("name") or len(entries) != 1:
+    errors.append(".claude-plugin/marketplace.json: needs an owner and exactly one world-class-website-design entry")
+elif entries[0].get("source") != f"./{PLUGIN_REL}":
+    errors.append(f".claude-plugin/marketplace.json: the plugin source must be ./{PLUGIN_REL}")
+manifest = load_json(f"{PLUGIN_REL}/.claude-plugin/plugin.json")
+if manifest.get("name") != "world-class-website-design":
+    errors.append(f"{PLUGIN_REL}/.claude-plugin/plugin.json: name must be world-class-website-design")
+if "version" in manifest or any("version" in e for e in entries):
+    errors.append("Plugin manifests: leave out version, so installs follow commits; a version pins users until it changes")
+if not (ROOT / PLUGIN_REL / "skills" / "index.json").is_file():
+    errors.append(f"Missing {PLUGIN_REL}/skills/index.json (the OpenCode catalog): run python3 tools/build_catalog.py")
+stub = read("SKILL.md")
+require("Legacy SKILL.md stub", stub, [f"{SKILL_REL}/SKILL.md", "--marketplace ibaurr/world-class-website-design"])
+if not re.match(r"\A---\nname: world-class-website-design\ndescription: .+\n---\n", stub):
+    errors.append("SKILL.md (legacy stub): invalid or missing Agent Skills frontmatter")
+
+LINK = re.compile(r"\]\(([^)\s]+)\)")
+for doc in sorted(SKILL_DIR.rglob("*.md")):
+    for target in LINK.findall(doc.read_text(encoding="utf-8")):
+        if re.match(r"[a-z][a-z0-9+.-]*:|#", target):
+            continue
+        dest = (doc.parent / target.split("#")[0]).resolve()
+        if SKILL_DIR.resolve() not in (dest, *dest.parents) or not dest.exists():
+            errors.append(f"{doc.relative_to(ROOT).as_posix()}: link {target} does not resolve inside the installed skill folder")
 
 if errors:
     print("Skill contract check FAILED:")

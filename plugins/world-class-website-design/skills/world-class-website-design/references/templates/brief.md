@@ -18,7 +18,7 @@ Big idea: This site feels like ___ because ___.
 Signature moment: <trigger / change / timing / reduced-motion alternative / mobile alternative / performance budget>
 (Required for expressive and experimental projects. One, or two at most. See [creative ambition](../creative-ambition.md).)
 
-Directions considered (at least three that differ in type, colour, and composition, from `python3 scripts/diverge.py`, run without `--seed`, or by hand; see [diverging from the defaults](../divergence.md)), seed <number> (every seed in `deals.jsonl`, re-deals included):
+Directions considered (at least three that differ in type, colour, and composition, from `python3 <skill>/scripts/diverge.py`, run without `--seed`, or by hand; see [diverging from the defaults](../divergence.md)), seed <number> (every seed in `deals.jsonl`, re-deals included):
 1. <one line>
 2. <one line>
 3. <one line>

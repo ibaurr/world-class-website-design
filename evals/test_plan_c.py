@@ -13,6 +13,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import skill_paths  # noqa: E402,F401  (puts the skill's scripts/ folder on sys.path)
 import aggregate  # noqa: E402
 import check_report as cr  # noqa: E402
 import convergence as cv  # noqa: E402
