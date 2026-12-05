@@ -30,10 +30,10 @@ The seed is not the builder's to choose either. Each draw is appended to a log (
 their own, and nothing showed whether they had tried others first. The brief and the final report quote the log.
 
 Usage:
-    python3 scripts/diverge.py --sections list,narrative,facts,cta,footer
-    python3 scripts/diverge.py --tone calm,literary --n 3
-    python3 scripts/diverge.py --scripts latin,arabic --has two-sides --json
-    python3 scripts/diverge.py --seed 1234567          # repeat a draw that is already in deals.jsonl
+    python3 <skill>/scripts/diverge.py --sections list,narrative,facts,cta,footer
+    python3 <skill>/scripts/diverge.py --tone calm,literary --n 3
+    python3 <skill>/scripts/diverge.py --scripts latin,arabic --has two-sides --json
+    python3 <skill>/scripts/diverge.py --seed 1234567          # repeat a draw that is already in deals.jsonl
 """
 from __future__ import annotations
 

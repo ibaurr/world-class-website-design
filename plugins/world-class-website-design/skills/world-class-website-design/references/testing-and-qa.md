@@ -20,11 +20,11 @@ A critical blocker includes an inaccessible primary flow, a broken route/form, m
 
 ## Run the site checker
 
-`evals/check_site.py` (in this skill's folder) automates the measurable parts of steps 2, 4, and 5. Run it once the first version renders, fix what it finds, and run it again.
+`<skill>/scripts/check_site.py` automates the measurable parts of steps 2, 4, and 5. Run it once the first version renders, fix what it finds, and run it again.
 
 ```bash
-python3 evals/check_site.py path/to/site --out qa/site-check            # a folder containing index.html
-python3 evals/check_site.py http://localhost:3000 --out qa/site-check   # a running dev server
+python3 <skill>/scripts/check_site.py path/to/site --out qa/site-check            # a folder containing index.html
+python3 <skill>/scripts/check_site.py http://localhost:3000 --out qa/site-check   # a running dev server
 ```
 
 It needs Playwright (`pip install playwright && python3 -m playwright install chromium`). If it cannot be installed, say so in the report and perform those checks by hand; do not claim they passed.
@@ -47,7 +47,7 @@ In the final report, list which checks failed and what you changed, which result
 From this repository's root, run:
 
 ```bash
-python3 scripts/check_skill.py
+python3 tools/check_skill.py
 ```
 
 The checker uses the Python standard library. It validates the skill frontmatter, required reference paths, the design-research table contract, expected accessibility cases, and documented agent installation paths. GitHub Actions runs it for every pull request and pushes to main.

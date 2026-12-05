@@ -6,8 +6,8 @@
 
 Plan B found three problems. Plan C ran with a fix for each:
 
-1. **Builders chose by taste among the dealt directions.** Young Serif came back in 4 of 9 builds, paired with three different text faces. The fix: [`diverge.py`](../../../scripts/diverge.py) still deals three directions, but the seed now assigns the one to build. The builder may override it, whole or one axis, only with a written reason from the brief, and takes the replacement from the next direction in order.
-2. **Guidance alone did not stop the sticky split.** It was on 6 of 9 pages, one of them with four in a row. The fix: [`check_site.py`](../../check_site.py) now warns when neighbouring sections share a layout or when a page has more than one sticky split, naming the sections by heading. Plan B showed that builders fix what the checker reports.
+1. **Builders chose by taste among the dealt directions.** Young Serif came back in 4 of 9 builds, paired with three different text faces. The fix: [`diverge.py`](../../../plugins/world-class-website-design/skills/world-class-website-design/scripts/diverge.py) still deals three directions, but the seed now assigns the one to build. The builder may override it, whole or one axis, only with a written reason from the brief, and takes the replacement from the next direction in order.
+2. **Guidance alone did not stop the sticky split.** It was on 6 of 9 pages, one of them with four in a row. The fix: [`check_site.py`](../../../plugins/world-class-website-design/skills/world-class-website-design/scripts/check_site.py) now warns when neighbouring sections share a layout or when a page has more than one sticky split, naming the sections by heading. Plan B showed that builders fix what the checker reports.
 3. **Research was shallow.** Builders fetched text, cited gallery pages, and only one measured a site. The fix: [`SKILL.md`](../../../SKILL.md) now says a gallery page is not a reference and fetched text cannot show type or colour. It asks for `analyze_site.py` on two or three real sites, and for their measured fonts and colours in the table.
 
 The builds installed the skill from commit `643dd41` (`skill_commit` in [`plan.json`](plan.json)), with no uncommitted changes. Everything else matches Plans A and B:
@@ -103,7 +103,7 @@ What it does not say:
 ## What to try next
 
 1. **Score quality.** Done after this page was first written; see [Quality, scored blind](#quality-scored-blind). A human check of a sample of the scores is still to do.
-2. **Take the seed out of the builder's hands.** Done since: [`diverge.py`](../../../scripts/diverge.py) refuses a seed the builder chooses unless it repeats a logged draw, and appends every draw to `deals.jsonl` in the project.
+2. **Take the seed out of the builder's hands.** Done since: [`diverge.py`](../../../plugins/world-class-website-design/skills/world-class-website-design/scripts/diverge.py) refuses a seed the builder chooses unless it repeats a logged draw, and appends every draw to `deals.jsonl` in the project.
 3. **Keep the evidence.** Done since: the skill asks for teardowns in the project folder, and `check_report.py --project` compares a report's seeds and measurement claims with the files kept. Run on this batch, it flags the same two builds that [`research.json`](research.json) lists without teardowns.
 4. **Separate the method from the effort.** A baseline told to take as long, research, and check its work would show how much of the score difference is the skill's method.
 

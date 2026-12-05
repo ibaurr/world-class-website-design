@@ -45,13 +45,12 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from skill_paths import REPO as ROOT, SCRIPTS  # noqa: E402  (puts the skill's scripts/ folder on sys.path)
 from diverge import DEFAULT_ACCENT_BANDS, default_band  # noqa: E402  (one definition of the default hue bands)
 from check_site import SECTIONS_JS, classify_section  # noqa: E402,F401  (one section classifier, shared with the site checker)
 
-POPULAR = ROOT / "scripts" / "data" / "popular-fonts.json"
+POPULAR = SCRIPTS / "data" / "popular-fonts.json"
 ACCENT_MIN_CHROMA = 0.04     # OKLCH chroma at or above this counts as a colour, not a neutral
 MIN_CELL = 3                 # fewer builds than this per brief and condition is anecdotal
 SECTION_CAP = 14

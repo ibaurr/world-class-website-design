@@ -10,7 +10,7 @@ Plan A found three problems. Plan B ran with a fix for each:
    - **Pool:** 21 more verified pairings, so every tone now has at least five.
    - **Weight:** a match is now about three times likelier, so no pairing gets more than 9% of the deals under any tone.
 2. **The sticky split was dealt in every direction for the default sections.** Stories and features each had only two patterns that need no extra assets. The fix:
-   - **Patterns:** three new ones ([long read, spec table, disclosure list](../../../references/composition.md#long-read-long-read)), which bring it down to about 40% of directions.
+   - **Patterns:** three new ones ([long read, spec table, disclosure list](../../../plugins/world-class-website-design/skills/world-class-website-design/references/composition.md#long-read-long-read)), which bring it down to about 40% of directions.
    - **Page rule:** use it at most once on a page.
 3. **No builder did the reference research.** The skill let "browsing unavailable" stand in for "I chose not to". The fix: [`SKILL.md`](../../../SKILL.md) now says that web search, web fetch, a browser, or a networked shell all count, and that time or cost is not a reason to skip.
 

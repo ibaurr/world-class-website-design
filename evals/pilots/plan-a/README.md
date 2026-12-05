@@ -1,6 +1,6 @@
 # Plan A: convergence across three briefs, three runs per condition
 
-**This measures how alike the builds are, not whether they are good.** No judge scored these sites. It answers one question from the [divergence guidance](../../../references/divergence.md): do builds made with the skill still land on the fonts, accent, and page structure that baseline builds converge on? It is three builds per cell on one model, so it is a first measurement, not a verdict.
+**This measures how alike the builds are, not whether they are good.** No judge scored these sites. It answers one question from the [divergence guidance](../../../plugins/world-class-website-design/skills/world-class-website-design/references/divergence.md): do builds made with the skill still land on the fonts, accent, and page structure that baseline builds converge on? It is three builds per cell on one model, so it is a first measurement, not a verdict.
 
 ## What was run
 
@@ -13,7 +13,7 @@
 - **Isolation:** each build ran in its own throwaway container ([`evals/docker/Dockerfile`](../../docker/Dockerfile)). The container held an empty folder, Python with Playwright and Chromium, Node, internet access, and an unrestricted shell. No denied commands were possible, so none were recorded.
   - **The skill:** for with-skill builds it was installed at `.claude/skills/` from commit `5f8854d`, without the rubric, briefs, judge prompt, or pilot.
   - **Uncommitted changes:** `plan.json` records that the repository had them when the batch was prepared. They were runner changes only; the installed skill is that commit.
-- **Measurement:** [`check_site.py`](../../check_site.py) on every site, then [`convergence.py`](../../convergence.py) on all 18. I checked the convergence classifier's section tokens against the annotated screenshots for three builds (two with-skill, one baseline), and they matched what the pages show.
+- **Measurement:** [`check_site.py`](../../../plugins/world-class-website-design/skills/world-class-website-design/scripts/check_site.py) on every site, then [`convergence.py`](../../convergence.py) on all 18. I checked the convergence classifier's section tokens against the annotated screenshots for three builds (two with-skill, one baseline), and they matched what the pages show.
 - **Kept here:**
   - [`sites/`](sites/): the 18 sites as built.
   - [`reports/`](reports/): each builder's final message.

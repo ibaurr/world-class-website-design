@@ -15,7 +15,7 @@ import convergence as cv  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 BATCH = ROOT / "evals" / "pilots" / "plan-a"
-POOL = json.loads((ROOT / "scripts" / "data" / "font-pool.json").read_text(encoding="utf-8"))
+POOL = json.loads((cv.SCRIPTS / "data" / "font-pool.json").read_text(encoding="utf-8"))
 POOL_FAMILIES = {f["family"] for p in POOL["pairs"] for f in (p["display"], p["text"])}
 
 

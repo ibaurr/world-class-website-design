@@ -3,6 +3,7 @@
 import contextlib
 import io
 import json
+import subprocess
 import sys
 import tempfile
 import textwrap
@@ -207,17 +208,30 @@ class Isolation(unittest.TestCase):
                 (home / "CLAUDE.md").write_text("x")  # a CLAUDE.md in a folder above is project memory, even at home
                 self.assertEqual(rb.config_above(home / "runs" / "a")[0].name, "CLAUDE.md")
 
-    def test_the_skill_copy_has_the_skill_and_none_of_the_scoring_material(self):
+    def test_the_skill_copy_is_the_plugin_skill_folder_and_nothing_else(self):
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp) / "skill"
-            n = rb.install_skill(dest, "HEAD")
+            n, source = rb.install_skill(dest, "HEAD")
+            self.assertEqual(source, rb.SKILL_REL)
             self.assertGreater(n, 20)
             for present in ("SKILL.md", "references/composition.md", "scripts/diverge.py", "scripts/data/font-pool.json",
-                            "evals/check_site.py"):
+                            "scripts/check_site.py", "scripts/check_report.py"):
                 self.assertTrue((dest / present).is_file(), present)
-            for absent in ("evals/rubric.md", "evals/briefs", "evals/judge-prompt.md", "evals/pilots", "evals/fixtures",
-                           "evals/convergence.py", "evals/run_builds.py"):
+            for absent in ("evals", "plugins", ".claude-plugin", "README.md", "tools", ".github"):
                 self.assertFalse((dest / absent).exists(), absent)
+
+    def test_a_commit_from_before_the_plugin_layout_installs_its_root_minus_the_scoring_material(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "old"
+            for name in ("SKILL.md", "scripts/diverge.py", "evals/check_site.py", "evals/rubric.md", "evals/briefs/a.md"):
+                (repo / name).parent.mkdir(parents=True, exist_ok=True)
+                (repo / name).write_text("x", encoding="utf-8")
+            for args in (["init", "-q"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "old"]):
+                subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True)
+            dest = Path(tmp) / "skill"
+            n, source = rb.install_skill(dest, "HEAD", repo=repo)
+            self.assertEqual(n, 3)
+            self.assertIn("before the plugin", source)
             self.assertEqual(sorted(p.name for p in (dest / "evals").iterdir()), ["check_site.py"])
 
 

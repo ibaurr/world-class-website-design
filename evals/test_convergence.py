@@ -525,7 +525,6 @@ class CompositionGroundTruth(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        sys.path.insert(0, str(ROOT / "scripts"))
         import test_composition as tc
         cls.patterns = tc.PATTERNS
         cls.page_for = tc.SkeletonsRender.page_for

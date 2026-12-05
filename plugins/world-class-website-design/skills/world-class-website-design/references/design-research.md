@@ -40,22 +40,22 @@ For each useful reference, consider:
 
 - **Web search** finds candidates. Snippets and thumbnails are not an inspection.
 - **Web fetch** returns a page's text, usually without its styles or images. It can show content, structure, and copy. It cannot show typography, colour, spacing, or layout, so never fill `Observed` with fonts or colours from fetched text.
-- **`scripts/analyze_site.py`** renders the page in a real browser and measures what a visitor sees. Use it whenever a shell with Python and Playwright is available, on two or three of the real sites you chose.
+- **`<skill>/scripts/analyze_site.py`** renders the page in a real browser and measures what a visitor sees. Use it whenever a shell with Python and Playwright is available, on two or three of the real sites you chose.
 - **A browser** you can drive shows everything, including interaction.
 
-In the [Plan B batch](../evals/pilots/plan-b/README.md), builders that only fetched pages said themselves that they could not see type or colour, and five of nine fetched gallery pages instead of sites.
+In the [Plan B batch](https://github.com/ibaurr/world-class-website-design/blob/main/evals/pilots/plan-b/README.md), builders that only fetched pages said themselves that they could not see type or colour, and five of nine fetched gallery pages instead of sites.
 
 ## Measuring a reference
 
-Looking at a page tells you what it feels like; measuring it tells you what makes it feel that way. Use `scripts/analyze_site.py` to capture one rendered page:
+Looking at a page tells you what it feels like; measuring it tells you what makes it feel that way. Use `<skill>/scripts/analyze_site.py` to capture one rendered page:
 
 ```bash
 pip install playwright && python3 -m playwright install chromium   # once
-python3 scripts/analyze_site.py https://example.com --out teardown/example
-python3 scripts/analyze_site.py https://example.com --out teardown/example-rm --reduced-motion
+python3 <skill>/scripts/analyze_site.py https://example.com --out teardown/example
+python3 <skill>/scripts/analyze_site.py https://example.com --out teardown/example-rm --reduced-motion
 ```
 
-Run it from the project folder, so `teardown/` is kept with the project, not in `/tmp` or a scratch folder. A measurement whose output is gone cannot be checked: in [Plan C](../evals/pilots/plan-c/README.md) two of nine builders said they measured references and kept nothing, so their claims could not be told from invention. `python3 evals/check_report.py report.md --project <folder>` warns when a report says it measured and the folder holds no `teardown.md`.
+Run it from the project folder, so `teardown/` is kept with the project, not in `/tmp` or a scratch folder. A measurement whose output is gone cannot be checked: in [Plan C](https://github.com/ibaurr/world-class-website-design/blob/main/evals/pilots/plan-c/README.md) two of nine builders said they measured references and kept nothing, so their claims could not be told from invention. `python3 <skill>/scripts/check_report.py report.md --project <folder>` warns when a report says it measured and the folder holds no `teardown.md`.
 
 It writes `teardown.md`, `teardown.json`, and screenshots at successive scroll depths. The report covers the type scale and fonts, text and background colors, vertical rhythm and gaps, CSS transition timing and easing, detected libraries (GSAP, Lenis, Three.js, and others), WebGL canvases, and page structure.
 

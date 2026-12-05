@@ -17,7 +17,7 @@ manifest.json (paths are relative to the manifest file):
         {"condition": "with-skill", "run": 1, "site": "runs/skill-1/site",    "check": "out/skill-1"}
       ]
     }
-where `check` is the --out folder of evals/check_site.py (it holds site-check.json and screens/).
+where `check` is the --out folder of the skill's scripts/check_site.py (it holds site-check.json and screens/).
 
 Each judge gets ONE folder, judging/site-NN/, plus the judge prompt. The answer key is written next to the
 output folder (judging.key.json), never inside it. Open it only after every judge has reported.
@@ -438,7 +438,7 @@ def load_manifest(path: Path) -> dict:
         if not (run["site"] / "index.html").is_file():
             raise ManifestError(f"{run['site']} has no index.html")
         if not (run["check"] / "site-check.json").is_file():
-            raise ManifestError(f"{run['check']} has no site-check.json (run evals/check_site.py first)")
+            raise ManifestError(f"{run['check']} has no site-check.json (run the skill's scripts/check_site.py first)")
     return data
 
 

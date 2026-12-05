@@ -1,0 +1,17 @@
+{
+  "name": "world-class-website-design",
+  "owner": {
+    "name": "ibaurr",
+    "url": "https://github.com/ibaurr"
+  },
+  "description": "Research-led website design, redesign, and implementation for coding agents.",
+  "plugins": [
+    {
+      "name": "world-class-website-design",
+      "source": "./plugins/world-class-website-design",
+      "description": "Research, design, redesign, and implement distinctive, accessible websites, with measured references, dealt creative directions, browser-tested motion recipes, and a rendered-site checker.",
+      "category": "design",
+      "tags": ["web-design", "frontend", "accessibility", "motion", "typography"]
+    }
+  ]
+}
